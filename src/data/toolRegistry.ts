@@ -5,6 +5,7 @@ import type {
   ToolDefinition,
 } from '@/types/tool';
 import { EXPANDED_50_TOOLS } from './expandedTools50';
+import { QUICK_UTILITY_TOOLS } from './quickUtilityTools';
 
 export const CATEGORIES: CategoryDefinition[] = [
   { id: 'screenshots', name: 'Screenshots', shortName: 'Screenshots', description: 'Beautify, annotate, blur, and compare captures', color: 'mint', icon: 'MonitorSmartphone' },
@@ -14,6 +15,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   { id: 'mockups', name: 'Mockups', shortName: 'Mockups', description: 'Phone, laptop, browser & 3D device frames', color: 'yellow', icon: 'Smartphone' },
   { id: 'social-media', name: 'Social media', shortName: 'Social', description: 'YouTube thumbnails, IG posts, carousels & stories', color: 'pink', icon: 'Share2' },
   { id: 'presentations', name: 'Presentations', shortName: 'Slides', description: 'Animated decks, slideshows & PDF export', color: 'lavender', icon: 'Presentation' },
+  { id: 'pdf', name: 'PDF Tools', shortName: 'PDF', description: 'Merge, split, optimize & sign PDFs locally', color: 'peach', icon: 'FileText' },
   { id: 'graphic-design', name: 'Graphic design', shortName: 'Design', description: 'Posters, flyers, cards & freeform canvas', color: 'peach', icon: 'Palette' },
   { id: 'images', name: 'Images', shortName: 'Images', description: 'Background removal, compress, crop & resize', color: 'mint', icon: 'Image' },
   { id: 'audio', name: 'Audio', shortName: 'Audio', description: 'Record, trim, normalize & waveform visualizers', color: 'sky', icon: 'Headphones' },
@@ -1426,6 +1428,7 @@ export const RAW_TOOL_REGISTRY: ToolDefinition[] = [
 
 export const READY_TOOL_IDS = new Set([
   ...EXPANDED_50_TOOLS.map((t) => t.id),
+  ...QUICK_UTILITY_TOOLS.map((t) => t.id),
   'screenshot-beautifier',
   'screenshot-blur',
   'screenshot-annotations',
@@ -1496,6 +1499,7 @@ export const READY_TOOL_IDS = new Set([
 export const TOOL_REGISTRY: ToolDefinition[] = [
   ...RAW_TOOL_REGISTRY,
   ...EXPANDED_50_TOOLS,
+  ...QUICK_UTILITY_TOOLS,
 ].map((t) =>
   READY_TOOL_IDS.has(t.id)
     ? { ...t, status: 'ready', launchPhase: 'Ready now' }

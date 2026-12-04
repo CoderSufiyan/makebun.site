@@ -160,6 +160,14 @@ export function App() {
   };
 
   const handleNavigateSection = (sectionId: string) => {
+    if (activeEditorTool) {
+      handleExitTool();
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      return;
+    }
     const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -174,6 +182,9 @@ export function App() {
     if (view === 'contact') {
       handleOpenContact();
       return;
+    }
+    if (activeEditorTool) {
+      handleExitTool();
     }
     setActiveView(view);
     if (view === 'templates' || view === 'collections') {
@@ -210,16 +221,6 @@ export function App() {
 
   const activeCategoryMeta = CATEGORIES.find((c) => c.id === activeView);
 
-  if (activeEditorTool) {
-    return (
-      <ToolWorkspaceRouter
-        tool={activeEditorTool}
-        initialFile={handoffFile}
-        onBack={handleExitTool}
-      />
-    );
-  }
-
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
       <Header
@@ -227,14 +228,17 @@ export function App() {
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
-        onSelectCategory={(catId) => setActiveView(catId)}
+        onSelectCategory={(catId) => {
+          if (activeEditorTool) handleExitTool();
+          setActiveView(catId);
+        }}
         onNavigateSection={handleNavigateSection}
         onOpenContact={handleOpenContact}
       />
 
       <div className="flex flex-1">
         <Sidebar
-          activeView={activeView}
+          activeView={activeEditorTool ? activeEditorTool.category : activeView}
           onSelectView={handleSidebarSelect}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -244,7 +248,16 @@ export function App() {
           recentCount={recentIds.length}
         />
 
-        {/* Main Content Area */}
+        {activeEditorTool ? (
+          <div className="flex-1 min-w-0">
+            <ToolWorkspaceRouter
+              tool={activeEditorTool}
+              initialFile={handoffFile}
+              onBack={handleExitTool}
+            />
+          </div>
+        ) : (
+        /* Main Content Area */
         <main className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-8 max-w-[1440px] mx-auto">
           {/* COMPACT ILLUSTRATED HERO */}
           <section className="bun-card rounded-3xl bg-[var(--bun-hero-bg)] text-[var(--bun-hero-text)] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
@@ -793,6 +806,7 @@ export function App() {
             </div>
           </footer>
         </main>
+        )}
       </div>
 
       {/* Cmd/Ctrl + K Palette */}

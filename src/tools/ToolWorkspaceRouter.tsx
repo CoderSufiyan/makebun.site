@@ -2,6 +2,28 @@ import React, { Suspense, lazy } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { BunMascot } from '@/components/mascot/BunMascot';
 import { EXPANDED_50_TOOLS } from '@/data/expandedTools50';
+import { QUICK_UTILITY_TOOLS } from '@/data/quickUtilityTools';
+
+const PdfQuickPackTool = lazy(() =>
+  import('@/tools/pdf/PdfQuickPackTool').then((m) => ({
+    default: m.PdfQuickPackTool,
+  }))
+);
+const VideoCompressorTool = lazy(() =>
+  import('@/tools/video/VideoCompressorTool').then((m) => ({
+    default: m.VideoCompressorTool,
+  }))
+);
+const CarouselSplitterTool = lazy(() =>
+  import('@/tools/social/CarouselSplitterTool').then((m) => ({
+    default: m.CarouselSplitterTool,
+  }))
+);
+const FaviconPackTool = lazy(() =>
+  import('@/tools/brand/FaviconPackTool').then((m) => ({
+    default: m.FaviconPackTool,
+  }))
+);
 
 const BeautifierAndMockupStudio = lazy(() =>
   import('@/tools/screenshots/BeautifierAndMockupStudio').then((m) => ({
@@ -191,6 +213,7 @@ const LocalAiStudioTools = lazy(() =>
 
 export const WORKING_TOOL_IDS = new Set([
   ...EXPANDED_50_TOOLS.map((t) => t.id),
+  ...QUICK_UTILITY_TOOLS.map((t) => t.id),
   'screenshot-beautifier',
   'screenshot-blur',
   'screenshot-annotations',
@@ -560,6 +583,41 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'ai-image-classifier':
         return (
           <LocalAiStudioTools
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'merge-pdf':
+      case 'split-pdf':
+      case 'compress-pdf':
+      case 'sign-pdf':
+        return (
+          <PdfQuickPackTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'video-compressor':
+        return (
+          <VideoCompressorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'carousel-splitter':
+        return (
+          <CarouselSplitterTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'favicon-pack-generator':
+        return (
+          <FaviconPackTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

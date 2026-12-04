@@ -6,6 +6,7 @@ export type ToolCategoryId =
   | 'screenshots'
   | 'social-media'
   | 'presentations'
+  | 'pdf'
   | 'graphic-design'
   | 'images'
   | 'audio'

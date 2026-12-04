@@ -30,24 +30,27 @@ function detectToolsForFile(file: File): DetectedFile {
   let ids: string[] = [];
   let kindLabel = 'Creative File';
 
-  if (type === 'image/svg+xml' || ext === 'svg') {
+  if (type === 'application/pdf' || ext === 'pdf') {
+    kindLabel = 'PDF Document';
+    ids = ['merge-pdf', 'split-pdf', 'compress-pdf', 'sign-pdf'];
+  } else if (type === 'image/svg+xml' || ext === 'svg') {
     kindLabel = 'SVG Vector';
-    ids = ['logo-animator', 'screenshot-beautifier', 'gradient-text'];
+    ids = ['favicon-pack-generator', 'logo-animator', 'screenshot-beautifier', 'gradient-text'];
   } else if (type.startsWith('image/')) {
     kindLabel = ext ? `${ext.toUpperCase()} Image` : 'Image';
     ids = [
-      'screenshot-beautifier',
-      'background-remover',
       'image-compressor',
-      'phone-mockup',
+      'screenshot-blur',
+      'carousel-splitter',
+      'favicon-pack-generator',
     ];
   } else if (type.startsWith('video/') || ['mp4', 'webm', 'mov'].includes(ext)) {
     kindLabel = ext ? `${ext.toUpperCase()} Video` : 'Video';
     ids = [
+      'video-compressor',
       'video-trimmer',
       'video-to-gif',
       'animated-captions',
-      'recording-beautifier',
     ];
   } else if (type.startsWith('audio/') || ['mp3', 'wav', 'm4a', 'ogg'].includes(ext)) {
     kindLabel = ext ? `${ext.toUpperCase()} Audio` : 'Audio';

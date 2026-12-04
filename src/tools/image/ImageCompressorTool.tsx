@@ -32,6 +32,8 @@ export const ImageCompressorTool: React.FC<{
   const [format, setFormat] = useState<ImageExportFormat>('webp');
   const [quality, setQuality] = useState(80);
   const [maxWidth, setMaxWidth] = useState(1920);
+  const [targetKb, setTargetKb] = useState<number | null>(null);
+  const [isTargeting, setIsTargeting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const handleUpload = async (file: File) => {
@@ -96,6 +98,58 @@ export const ImageCompressorTool: React.FC<{
       ? Math.round(((originalBytes - compressedBytes) / originalBytes) * 100)
       : 0;
 
+  const applyTargetKb = async (kb: number) => {
+    setIsTargeting(true);
+    setTargetKb(kb);
+    const targetBytes = kb * 1024;
+    const outFormat: ImageExportFormat = format === 'png' ? 'webp' : format;
+    if (format === 'png') setFormat('webp');
+
+    try {
+      let currentWidth = Math.min(sourceCanvas.width, maxWidth);
+      let bestBlob: Blob | null = null;
+      let bestQuality = 80;
+
+      for (let scaleStep = 0; scaleStep < 4; scaleStep++) {
+        const targetH = Math.round((currentWidth / sourceCanvas.width) * sourceCanvas.height);
+        const off = document.createElement('canvas');
+        off.width = currentWidth;
+        off.height = targetH;
+        off.getContext('2d')?.drawImage(sourceCanvas, 0, 0, currentWidth, targetH);
+
+        let low = 8;
+        let high = 96;
+        for (let i = 0; i < 7; i++) {
+          const mid = Math.round((low + high) / 2);
+          const blob = await canvasToBlob(off, outFormat, mid / 100);
+          if (blob.size <= targetBytes) {
+            bestBlob = blob;
+            bestQuality = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+
+        if (bestBlob && bestBlob.size <= targetBytes) {
+          setMaxWidth(currentWidth);
+          setQuality(bestQuality);
+          setCompressedBlob(bestBlob);
+          setCompressedBytes(bestBlob.size);
+          setStatusMessage(
+            `Hit ${formatFileSize(bestBlob.size)} (under ${kb} KB) at ${bestQuality}% quality.`
+          );
+          return;
+        }
+        currentWidth = Math.max(320, Math.round(currentWidth * 0.72));
+      }
+
+      setStatusMessage(`Compressed as small as possible — try lowering Max Width for < ${kb} KB.`);
+    } finally {
+      setIsTargeting(false);
+    }
+  };
+
   const handleExport = () => {
     if (!compressedBlob) return;
     const outName = `${fileName}-compressed.${format}`;
@@ -126,6 +180,29 @@ export const ImageCompressorTool: React.FC<{
             </span>
           </div>
         </div>
+      </ControlSection>
+
+      <ControlSection title="Target File Size (1-Click)">
+        <div className="grid grid-cols-4 gap-1.5">
+          {[50, 100, 200, 500].map((kb) => (
+            <button
+              key={kb}
+              type="button"
+              disabled={isTargeting}
+              onClick={() => void applyTargetKb(kb)}
+              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] transition-colors ${
+                targetKb === kb
+                  ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)] text-[var(--bun-text)]'
+                  : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30 text-[var(--bun-text-secondary)] hover:border-[var(--bun-border)]'
+              }`}
+            >
+              &lt;{kb}KB
+            </button>
+          ))}
+        </div>
+        <p className="text-[11px] text-[var(--bun-text-secondary)] mt-1.5">
+          EXIF &amp; GPS metadata are automatically stripped on export.
+        </p>
       </ControlSection>
 
       <ControlSection title="Output Format">

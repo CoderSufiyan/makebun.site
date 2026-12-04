@@ -52,9 +52,9 @@ export const EditorShell: React.FC<EditorShellProps> = ({
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
+    <div className="min-h-[calc(100vh-4rem)] flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
       {/* Top Studio Bar */}
-      <header className="sticky top-0 z-30 h-14 px-3 sm:px-5 bg-[var(--bun-surface)] border-b-[1.5px] border-[var(--bun-border)] flex items-center justify-between gap-2">
+      <header className="sticky top-16 z-20 h-14 px-3 sm:px-5 bg-[var(--bun-surface)] border-b-[1.5px] border-[var(--bun-border)] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
