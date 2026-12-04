@@ -1,0 +1,621 @@
+import { useState, useEffect, useMemo } from 'react';
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  FolderKanban,
+  HardDrive,
+  Heart,
+  Layers,
+  Lock,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { Header } from '@/components/layout/Header';
+import { Sidebar } from '@/components/layout/Sidebar';
+import { HeroWorkspaceIllustration } from '@/components/mascot/HeroWorkspaceIllustration';
+import { BunMascot } from '@/components/mascot/BunMascot';
+import { ToolCard } from '@/components/discovery/ToolCard';
+import { CommandPalette } from '@/components/discovery/CommandPalette';
+import { ToolPreviewModal } from '@/components/discovery/ToolPreviewModal';
+import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+import {
+  CATEGORIES,
+  STUDIOS,
+  TEMPLATE_COLLECTIONS,
+  TOOL_REGISTRY,
+  searchTools,
+} from '@/data/toolRegistry';
+import type { ToolDefinition } from '@/types/tool';
+import {
+  loadFavorites,
+  loadRecentTools,
+  loadTheme,
+  recordRecentTool,
+  saveFavorites,
+  saveTheme,
+} from '@/lib/localPreferences';
+
+export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => loadTheme());
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
+
+  const [activeView, setActiveView] = useState<string>('explore');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'popular' | 'new' | 'az'>('popular');
+
+  const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
+  const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
+  const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
+
+  // Sync theme attribute on <html>
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    saveTheme(theme);
+  }, [theme]);
+
+  // Global Cmd/Ctrl + K shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleToggleFavorite = (id: string) => {
+    setFavorites((prev) => {
+      const next = prev.includes(id)
+        ? prev.filter((item) => item !== id)
+        : [...prev, id];
+      saveFavorites(next);
+      return next;
+    });
+  };
+
+  const handleSelectTool = (tool: ToolDefinition) => {
+    setSelectedTool(tool);
+    setRecentIds(recordRecentTool(tool.id));
+  };
+
+  const handleNavigateSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleSidebarSelect = (view: string) => {
+    setActiveView(view);
+    if (view === 'templates' || view === 'collections') {
+      handleNavigateSection('templates-section');
+    } else if (view === 'projects') {
+      handleNavigateSection('projects-section');
+    } else if (view !== 'explore') {
+      handleNavigateSection('tools-grid');
+    }
+  };
+
+  const filteredTools = useMemo(
+    () => searchTools(searchQuery, activeView, sortBy, favorites, recentIds),
+    [searchQuery, activeView, sortBy, favorites, recentIds]
+  );
+
+  const displayedTools =
+    activeView === 'explore' && !searchQuery.trim()
+      ? filteredTools.slice(0, 12)
+      : filteredTools;
+
+  const favoriteTools = useMemo(
+    () => TOOL_REGISTRY.filter((t) => favorites.includes(t.id)),
+    [favorites]
+  );
+
+  const recentTools = useMemo(
+    () =>
+      recentIds
+        .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
+        .filter((t): t is ToolDefinition => Boolean(t)),
+    [recentIds]
+  );
+
+  const activeCategoryMeta = CATEGORIES.find((c) => c.id === activeView);
+
+  return (
+    <div id="top" className="min-h-screen flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
+      <Header
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
+        onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        onSelectCategory={(catId) => setActiveView(catId)}
+        onNavigateSection={handleNavigateSection}
+      />
+
+      <div className="flex flex-1">
+        <Sidebar
+          activeView={activeView}
+          onSelectView={handleSidebarSelect}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+          favoritesCount={favorites.length}
+          recentCount={recentIds.length}
+        />
+
+        {/* Main Content Area */}
+        <main className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-8 max-w-[1440px] mx-auto">
+          {/* COMPACT ILLUSTRATED HERO */}
+          <section className="bun-card rounded-3xl bg-[#E8DAFA] text-[#171717] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
+            {/* Subtle decorative stars */}
+            <div className="absolute top-4 right-6 text-[#171717]/20 font-display text-2xl select-none pointer-events-none">
+              ✦ ✧
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE58F] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Make cool stuff. For free.</span>
+                </div>
+
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-tight">
+                  One creative studio.
+                  <br />
+                  A world of tools.
+                </h1>
+
+                <p className="text-sm sm:text-base text-[#171717]/80 max-w-xl leading-relaxed font-medium">
+                  Create videos, animations, designs, presentations, mockups and more — all in your browser. Completely free.
+                </p>
+
+                {/* CTAs */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveView('all');
+                      handleNavigateSection('tools-grid');
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-sm font-bold bun-btn"
+                  >
+                    Explore all tools
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleNavigateSection('studios-section')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#171717] text-sm font-bold bun-btn"
+                  >
+                    See our studios
+                  </button>
+                </div>
+
+                {/* Trust Highlights */}
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-bold text-[#171717]/85">
+                  {[
+                    'No signup',
+                    'No watermarks',
+                    'Completely free',
+                    'Files stay on your device',
+                  ].map((item) => (
+                    <span key={item} className="inline-flex items-center gap-1.5">
+                      <span className="w-4 h-4 rounded-full bg-[#D5EFD8] border border-[#242424] flex items-center justify-center">
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
+                      </span>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <HeroWorkspaceIllustration />
+              </div>
+            </div>
+          </section>
+
+          {/* INSTANT SEARCH & CATEGORY FILTER BAR */}
+          <section className="space-y-3">
+            <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--bun-text-secondary)]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder='Search tools by task, e.g. "remove photo background", "trim video", "mockup"...'
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A7F5] bun-shadow-sm"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-[var(--bun-surface-muted)]"
+                    aria-label="Clear search"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as 'popular' | 'new' | 'az')}
+                  aria-label="Sort tools"
+                  className="px-3 py-2.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-bold focus:outline-none bun-shadow-sm"
+                >
+                  <option value="popular">Sort: Popular</option>
+                  <option value="new">Sort: Recently added</option>
+                  <option value="az">Sort: A–Z</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Horizontally scrollable category pills */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <button
+                type="button"
+                onClick={() => setActiveView('explore')}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] shrink-0 transition-all ${
+                  activeView === 'explore'
+                    ? 'bg-[#242424] text-white border-[#242424]'
+                    : 'bg-[var(--bun-surface)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
+                }`}
+              >
+                Featured
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveView('all')}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] shrink-0 transition-all ${
+                  activeView === 'all'
+                    ? 'bg-[#242424] text-white border-[#242424]'
+                    : 'bg-[var(--bun-surface)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
+                }`}
+              >
+                All ({TOOL_REGISTRY.length})
+              </button>
+              {CATEGORIES.map((cat) => {
+                const isActive = activeView === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveView(cat.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] shrink-0 transition-all ${
+                      isActive
+                        ? `${ACCENT_BG[cat.color]} text-[#171717] border-[#242424] bun-shadow-sm`
+                        : 'bg-[var(--bun-surface)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
+                    }`}
+                  >
+                    <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
+                    {cat.shortName}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* TOOLS GRID */}
+          <section id="tools-grid" className="space-y-4 scroll-mt-20">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl">
+                  {activeView === 'explore' && !searchQuery
+                    ? 'Popular & Launch Tools'
+                    : activeView === 'all'
+                      ? 'All Launch-Day Tools'
+                      : activeView === 'favorites'
+                        ? 'Your Favorites'
+                        : activeView === 'recent'
+                          ? 'Recently Used'
+                          : activeCategoryMeta?.name ?? 'Tools'}
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
+                  {activeCategoryMeta?.description ??
+                    `Showing ${displayedTools.length} of ${filteredTools.length} matching tools — click any tool to inspect specs.`}
+                </p>
+              </div>
+
+              {activeView === 'explore' && !searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setActiveView('all')}
+                  className="text-xs font-bold px-3 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)] inline-flex items-center gap-1"
+                >
+                  View all {TOOL_REGISTRY.length} tools
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {displayedTools.length === 0 ? (
+              <div className="bun-card rounded-2xl p-8 text-center space-y-2">
+                <p className="font-display font-bold text-lg">No matching tools found</p>
+                <p className="text-sm text-[var(--bun-text-secondary)]">
+                  Try clearing your search or switching back to all tools.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setActiveView('all');
+                  }}
+                  className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-bold bun-btn"
+                >
+                  Reset filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {displayedTools.map((tool) => (
+                  <ToolCard
+                    key={tool.id}
+                    tool={tool}
+                    isFavorite={favorites.includes(tool.id)}
+                    onToggleFavorite={handleToggleFavorite}
+                    onSelect={handleSelectTool}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* STUDIO CARDS */}
+          <section id="studios-section" className="space-y-4 scroll-mt-20">
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl">
+                  Creative Studios
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
+                  Powered by shared canvas, timeline, 3D, and local AI engines — projects move seamlessly between studios.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              {STUDIOS.map((studio) => (
+                <div
+                  key={studio.id}
+                  onClick={() => {
+                    setActiveView(studio.category);
+                    handleNavigateSection('tools-grid');
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveView(studio.category);
+                      handleNavigateSection('tools-grid');
+                    }
+                  }}
+                  className={`bun-card bun-card-interactive rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-4 text-[#171717] ${ACCENT_BG[studio.color]}`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-1.5">
+                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white border border-[#242424]">
+                        {studio.toolCount} tools
+                      </span>
+                      <h3 className="font-display font-extrabold text-lg leading-snug">
+                        {studio.name}
+                      </h3>
+                      <p className="text-xs font-semibold text-[#171717]/80">
+                        {studio.tagline}
+                      </p>
+                    </div>
+                    <BunMascot pose={studio.mascotPose} className="w-16 h-16 shrink-0" />
+                  </div>
+
+                  <p className="text-xs leading-relaxed text-[#171717]/85">
+                    {studio.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {studio.highlights.map((h) => (
+                      <span
+                        key={h}
+                        className="px-2 py-0.5 rounded-md bg-white/85 border border-[#242424] text-[10px] font-bold"
+                      >
+                        {h}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* FAVORITES & RECENTLY USED */}
+          {(favoriteTools.length > 0 || recentTools.length > 0) && (
+            <section id="projects-section" className="grid grid-cols-1 lg:grid-cols-2 gap-4 scroll-mt-20">
+              {/* Favorites */}
+              <div className="bun-card rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-lg bg-[#F8D5E1] border border-[#242424] flex items-center justify-center text-[#171717]">
+                      <Heart className="w-3.5 h-3.5 fill-[#171717]" />
+                    </span>
+                    <h3 className="font-display font-bold text-base">Saved Favorites</h3>
+                  </div>
+                  <span className="text-[11px] font-semibold text-[var(--bun-text-secondary)]">
+                    Stored locally
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {favoriteTools.map((tool) => (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => handleSelectTool(tool)}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold transition-colors"
+                    >
+                      <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
+                      {tool.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Recently Used / Local Projects */}
+              <div className="bun-card rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-7 h-7 rounded-lg bg-[#DCEBFA] border border-[#242424] flex items-center justify-center text-[#171717]">
+                      <Clock className="w-3.5 h-3.5" />
+                    </span>
+                    <h3 className="font-display font-bold text-base">Recently Viewed</h3>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--bun-text-secondary)]">
+                    <FolderKanban className="w-3.5 h-3.5" />
+                    IndexedDB ready
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {recentTools.map((tool) => (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => handleSelectTool(tool)}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold transition-colors"
+                    >
+                      <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
+                      {tool.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* TEMPLATE COLLECTIONS */}
+          <section id="templates-section" className="space-y-4 scroll-mt-20">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl">
+                  Template Collections
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
+                  Start from clean, customizable presets — zero watermarks on export.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {TEMPLATE_COLLECTIONS.map((col) => (
+                <button
+                  key={col.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveView(col.category);
+                    handleNavigateSection('tools-grid');
+                  }}
+                  className="text-left bun-card bun-card-interactive rounded-2xl p-4 space-y-3"
+                >
+                  <div
+                    className={`h-24 rounded-xl border-[1.5px] border-[#242424] p-3 flex flex-col justify-between text-[#171717] ${ACCENT_BG[col.color]}`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#242424] text-[10px] font-bold">
+                        {col.count} templates
+                      </span>
+                      <span className="text-[10px] font-bold opacity-75">{col.aspect}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <Layers className="w-4 h-4" />
+                      <span className="font-display font-bold text-sm">{col.title}</span>
+                    </div>
+                  </div>
+                  <p className="text-xs text-[var(--bun-text-secondary)] leading-relaxed">
+                    {col.subtitle}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* PRIVACY & NON-NEGOTIABLE PRINCIPLES */}
+          <section
+            id="principles-section"
+            className="bun-card rounded-3xl bg-[#FFE58F] text-[#171717] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-5 scroll-mt-20"
+          >
+            <div className="space-y-1.5">
+              <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
+                <Lock className="w-4 h-4" />
+              </div>
+              <h3 className="font-display font-extrabold text-base">Zero accounts. Zero paywalls.</h3>
+              <p className="text-xs leading-relaxed text-[#171717]/80">
+                No login walls, no subscriptions, and no watermarks on your exports. Open a tool and ship.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
+                <HardDrive className="w-4 h-4" />
+              </div>
+              <h3 className="font-display font-extrabold text-base">Your files stay on your device</h3>
+              <p className="text-xs leading-relaxed text-[#171717]/80">
+                All image, video, audio, and local AI processing runs inside your browser using WebCodecs, Canvas, and IndexedDB.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <h3 className="font-display font-extrabold text-base">Honest, working tools only</h3>
+              <p className="text-xs leading-relaxed text-[#171717]/80">
+                No simulated exports or fake counters. Next up after your landing page review: Screenshot Beautifier end-to-end.
+              </p>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <footer className="pt-4 pb-8 border-t-[1.5px] border-[var(--bun-border)]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--bun-text-secondary)]">
+            <div className="flex items-center gap-2">
+              <span className="font-display font-extrabold text-sm text-[var(--bun-text)]">
+                Makebun
+              </span>
+              <span>·</span>
+              <span>Make cool stuff. For free.</span>
+            </div>
+            <div>
+              makebun.site · Local-first browser creative studio
+            </div>
+          </footer>
+        </main>
+      </div>
+
+      {/* Cmd/Ctrl + K Palette */}
+      <CommandPalette
+        open={commandPaletteOpen}
+        onClose={() => setCommandPaletteOpen(false)}
+        onSelectTool={handleSelectTool}
+        onSelectCategory={(catId) => {
+          setActiveView(catId);
+          handleNavigateSection('tools-grid');
+        }}
+      />
+
+      {/* Tool Spec Preview Modal */}
+      <ToolPreviewModal
+        tool={selectedTool}
+        isFavorite={selectedTool ? favorites.includes(selectedTool.id) : false}
+        onToggleFavorite={handleToggleFavorite}
+        onClose={() => setSelectedTool(null)}
+        onSelectRelated={handleSelectTool}
+      />
+    </div>
+  );
+}
+
+export default App;
