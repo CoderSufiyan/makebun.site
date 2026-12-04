@@ -70,18 +70,34 @@ export function App() {
   const [savedProjects, setSavedProjects] = useState<MakebunProject[]>([]);
   const dropFileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Sync dynamic per-tool SEO title & meta description
+  // Sync dynamic per-tool SEO title, canonical, OpenGraph & meta description
   useEffect(() => {
     const defaultTitle = 'Makebun: One creative studio. A world of tools.';
     const defaultDesc =
-      'Make cool stuff. For free. Create videos, animations, designs, presentations, mockups and more — all in your browser. No signup, no watermarks, files stay on your device.';
-    document.title = activeEditorTool
+      'Make cool stuff. For free. 133+ browser-local creative, PDF, video, image, and AI tools. No signup, no watermarks, files stay on your device.';
+    const pageTitle = activeEditorTool
       ? `${activeEditorTool.name} — Free Browser-Local Tool | Makebun`
       : defaultTitle;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute('content', activeEditorTool ? activeEditorTool.description : defaultDesc);
-    }
+    const pageDesc = activeEditorTool
+      ? `${activeEditorTool.description} 100% free, no signup, no watermarks.`
+      : defaultDesc;
+    const pageUrl = activeEditorTool
+      ? `https://makebun.site/tools/${activeEditorTool.slug}`
+      : 'https://makebun.site/';
+
+    document.title = pageTitle;
+    const setMeta = (selector: string, val: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', val);
+    };
+    setMeta('meta[name="description"]', pageDesc);
+    setMeta('meta[property="og:title"]', pageTitle);
+    setMeta('meta[property="og:description"]', pageDesc);
+    setMeta('meta[property="og:url"]', pageUrl);
+    setMeta('meta[name="twitter:title"]', pageTitle);
+    setMeta('meta[name="twitter:description"]', pageDesc);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', pageUrl);
   }, [activeEditorTool]);
 
   // Sync browser back/forward navigation
@@ -272,12 +288,68 @@ export function App() {
         />
 
         {activeEditorTool ? (
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 flex flex-col">
             <ToolWorkspaceRouter
               tool={activeEditorTool}
               initialFile={handoffFile}
               onBack={handleExitTool}
             />
+            <section
+              aria-label={`About ${activeEditorTool.name}`}
+              className="border-t-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] px-4 sm:px-8 py-8 space-y-6"
+            >
+              <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <h2 className="font-display font-extrabold text-lg">
+                    Free {activeEditorTool.name} — 100% Browser-Local
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)] leading-relaxed">
+                    {activeEditorTool.description} Runs directly inside your browser with zero file uploads, zero accounts, and zero watermarks.
+                  </p>
+                  <p className="text-xs font-semibold text-[var(--bun-text-secondary)]">
+                    Supports: {activeEditorTool.inputFormats.join(', ')} → {activeEditorTool.outputFormats.join(', ')}
+                  </p>
+                </div>
+                <div className="space-y-2 text-xs">
+                  <h3 className="font-display font-bold text-sm">Frequently Asked Questions</h3>
+                  <div>
+                    <p className="font-bold">Are my files uploaded to a server?</p>
+                    <p className="text-[var(--bun-text-secondary)]">
+                      No. Everything in {activeEditorTool.name} executes locally on your device.
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-bold">Is there any watermark or signup wall?</p>
+                    <p className="text-[var(--bun-text-secondary)]">
+                      Never. Every export is completely free and watermark-free.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              {activeEditorTool.relatedTools.length > 0 && (
+                <div className="max-w-5xl mx-auto pt-4 border-t border-[var(--bun-border)]/20 flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)] mr-1">
+                    Related Tools:
+                  </span>
+                  {activeEditorTool.relatedTools
+                    .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
+                    .filter((t): t is ToolDefinition => Boolean(t))
+                    .map((rel) => (
+                      <a
+                        key={rel.id}
+                        href={`/tools/${rel.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleSelectTool(rel);
+                        }}
+                        className="px-3 py-1 rounded-full text-xs font-bold border border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-yellow)] transition-colors"
+                      >
+                        {rel.name}
+                      </a>
+                    ))}
+                </div>
+              )}
+            </section>
           </div>
         ) : (
         /* Main Content Area */
