@@ -262,7 +262,7 @@ export function App() {
         <Sidebar
           activeView={activeEditorTool ? activeEditorTool.category : activeView}
           onSelectView={handleSidebarSelect}
-          onSelectTool={(t) => handleSelectTool(t)}
+          onOpenCommandPalette={() => setCommandPaletteOpen(true)}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           mobileOpen={mobileMenuOpen}
