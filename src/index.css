@@ -21,11 +21,11 @@
   }
 
   [data-theme="dark"] {
-    --bun-bg: #17161B;
-    --bun-surface: #211F27;
-    --bun-surface-muted: #2B2833;
+    --bun-bg: #141318;
+    --bun-surface: #1E1C24;
+    --bun-surface-muted: #292632;
     --bun-lavender: #C9A7F5;
-    --bun-lavender-light: #352C47;
+    --bun-lavender-light: #2B233E;
     --bun-peach: #FFC5A8;
     --bun-yellow: #FFE58F;
     --bun-mint: #D5EFD8;
@@ -33,8 +33,17 @@
     --bun-sky: #DCEBFA;
     --bun-text: #F7F4ED;
     --bun-text-secondary: #B8B2A6;
-    --bun-border: #3E3A4A;
-    --bun-shadow: #0D0C10;
+    --bun-border: #4E495E;
+    --bun-shadow: #09080C;
+    --bun-hero-bg: #29223B;
+    --bun-hero-text: #F7F4ED;
+    --bun-hero-muted: rgba(247, 244, 237, 0.82);
+  }
+
+  :root {
+    --bun-hero-bg: #E8DAFA;
+    --bun-hero-text: #171717;
+    --bun-hero-muted: rgba(23, 23, 23, 0.8);
   }
 
   html {
@@ -51,45 +60,47 @@
 }
 
 /* Soft Neo-Brutalist Surfaces & Controls */
-.bun-card {
-  background-color: var(--bun-surface);
-  border: 1.5px solid var(--bun-border);
-  box-shadow: 3px 3px 0px 0px var(--bun-shadow);
-  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
-}
+@layer components {
+  .bun-card {
+    background-color: var(--bun-surface);
+    border: 1.5px solid var(--bun-border);
+    box-shadow: 3px 3px 0px 0px var(--bun-shadow);
+    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
+  }
 
-.bun-card-interactive:hover {
-  transform: translate(-1.5px, -1.5px);
-  box-shadow: 5px 5px 0px 0px var(--bun-shadow);
-}
+  .bun-card-interactive:hover {
+    transform: translate(-1.5px, -1.5px);
+    box-shadow: 5px 5px 0px 0px var(--bun-shadow);
+  }
 
-.bun-card-interactive:active {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: 1.5px 1.5px 0px 0px var(--bun-shadow);
-}
+  .bun-card-interactive:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1.5px 1.5px 0px 0px var(--bun-shadow);
+  }
 
-.bun-btn {
-  border: 1.5px solid var(--bun-border);
-  box-shadow: 2.5px 2.5px 0px 0px var(--bun-shadow);
-  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 120ms ease;
-}
+  .bun-btn {
+    border: 1.5px solid var(--bun-border);
+    box-shadow: 2.5px 2.5px 0px 0px var(--bun-shadow);
+    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 120ms ease;
+  }
 
-.bun-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px 0px var(--bun-shadow);
-}
+  .bun-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px 0px var(--bun-shadow);
+  }
 
-.bun-btn:active {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: 1px 1px 0px 0px var(--bun-shadow);
-}
+  .bun-btn:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1px 1px 0px 0px var(--bun-shadow);
+  }
 
-.bun-shadow-sm {
-  box-shadow: 2px 2px 0px 0px var(--bun-shadow);
-}
+  .bun-shadow-sm {
+    box-shadow: 2px 2px 0px 0px var(--bun-shadow);
+  }
 
-.bun-shadow-md {
-  box-shadow: 4px 4px 0px 0px var(--bun-shadow);
+  .bun-shadow-md {
+    box-shadow: 4px 4px 0px 0px var(--bun-shadow);
+  }
 }
 
 /* Subtle dot-grid background for the hero studio canvas */

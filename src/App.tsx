@@ -153,15 +153,15 @@ export function App() {
         {/* Main Content Area */}
         <main className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-8 max-w-[1440px] mx-auto">
           {/* COMPACT ILLUSTRATED HERO */}
-          <section className="bun-card rounded-3xl bg-[#E8DAFA] text-[#171717] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
+          <section className="bun-card rounded-3xl bg-[var(--bun-hero-bg)] text-[var(--bun-hero-text)] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
             {/* Subtle decorative stars */}
-            <div className="absolute top-4 right-6 text-[#171717]/20 font-display text-2xl select-none pointer-events-none">
+            <div className="absolute top-4 right-6 opacity-25 font-display text-2xl select-none pointer-events-none">
               ✦ ✧
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE58F] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE58F] text-[#171717] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Make cool stuff. For free.</span>
                 </div>
@@ -172,7 +172,7 @@ export function App() {
                   A world of tools.
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#171717]/80 max-w-xl leading-relaxed font-medium">
+                <p className="text-sm sm:text-base text-[var(--bun-hero-muted)] max-w-xl leading-relaxed font-medium">
                   Create videos, animations, designs, presentations, mockups and more — all in your browser. Completely free.
                 </p>
 
@@ -200,7 +200,7 @@ export function App() {
                 </div>
 
                 {/* Trust Highlights */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-bold text-[#171717]/85">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-bold text-[var(--bun-hero-muted)]">
                   {[
                     'No signup',
                     'No watermarks',
@@ -208,7 +208,7 @@ export function App() {
                     'Files stay on your device',
                   ].map((item) => (
                     <span key={item} className="inline-flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-[#D5EFD8] border border-[#242424] flex items-center justify-center">
+                      <span className="w-4 h-4 rounded-full bg-[#D5EFD8] text-[#171717] border border-[#242424] flex items-center justify-center">
                         <Check className="w-2.5 h-2.5 stroke-[3]" />
                       </span>
                       {item}
