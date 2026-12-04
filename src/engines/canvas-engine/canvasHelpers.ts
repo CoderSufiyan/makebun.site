@@ -305,36 +305,150 @@ export function createSampleScreenshotCanvas(): HTMLCanvasElement {
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, c.width, c.height);
 
-  // Sample clean UI mockup for immediate zero-friction editing
-  ctx.fillStyle = '#FAF7F2';
-  ctx.fillRect(0, 0, 220, 600);
-  ctx.fillStyle = '#E8DAFA';
-  ctx.fillRect(24, 28, 172, 42);
-  ctx.fillStyle = '#FFE58F';
-  ctx.fillRect(256, 36, 220, 32);
-  ctx.fillStyle = '#171717';
-  ctx.font = '800 28px sans-serif';
-  ctx.fillText('Makebun Studio', 256, 120);
-  ctx.fillStyle = '#626262';
-  ctx.font = '500 18px sans-serif';
-  ctx.fillText('Drop your own screenshot or click "Upload Image" above.', 256, 155);
+  // Left sidebar
+  ctx.fillStyle = '#F8FAFC';
+  ctx.fillRect(0, 0, 210, 600);
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(210, 0);
+  ctx.lineTo(210, 600);
+  ctx.stroke();
 
-  const cardColors = ['#D5EFD8', '#FFC5A8', '#DCEBFA'];
-  cardColors.forEach((col, i) => {
-    const x = 256 + i * 226;
-    drawRoundedRectPath(ctx, x, 200, 204, 160, 16);
-    ctx.fillStyle = col;
-    ctx.fill();
-    ctx.strokeStyle = '#242424';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+  // Brand pill in sidebar
+  drawRoundedRectPath(ctx, 20, 24, 34, 34, 10);
+  ctx.fillStyle = '#FDE68A';
+  ctx.fill();
+  ctx.strokeStyle = '#171717';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = '#171717';
+  ctx.font = '800 17px "Bricolage Grotesque", sans-serif';
+  ctx.fillText('Makebun', 64, 47);
+
+  const navItems = [
+    { label: 'Overview', active: true },
+    { label: 'Analytics', active: false },
+    { label: 'Campaigns', active: false },
+    { label: 'Assets', active: false },
+    { label: 'Settings', active: false },
+  ];
+  navItems.forEach((item, idx) => {
+    const y = 86 + idx * 42;
+    if (item.active) {
+      drawRoundedRectPath(ctx, 16, y, 178, 34, 10);
+      ctx.fillStyle = '#EDE9FE';
+      ctx.fill();
+      ctx.strokeStyle = '#7C3AED';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    ctx.fillStyle = item.active ? '#171717' : '#64748B';
+    ctx.font = `${item.active ? '700' : '600'} 13px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(item.label, 34, y + 22);
   });
 
-  drawRoundedRectPath(ctx, 256, 390, 656, 160, 16);
-  ctx.fillStyle = '#F3EFE7';
+  // Top bar
+  drawRoundedRectPath(ctx, 236, 22, 280, 36, 10);
+  ctx.fillStyle = '#F8FAFC';
   ctx.fill();
-  ctx.strokeStyle = '#242424';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 1.2;
   ctx.stroke();
+  ctx.fillStyle = '#94A3B8';
+  ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Search metrics, exports, or projects...', 252, 44);
+
+  // Live pill + CTA button
+  drawRoundedRectPath(ctx, 730, 22, 84, 36, 10);
+  ctx.fillStyle = '#DCFCE7';
+  ctx.fill();
+  ctx.fillStyle = '#166534';
+  ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('● LIVE', 750, 44);
+
+  drawRoundedRectPath(ctx, 826, 22, 110, 36, 10);
+  ctx.fillStyle = '#171717';
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('+ New Export', 842, 44);
+
+  // Page heading
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '800 24px "Bricolage Grotesque", sans-serif';
+  ctx.fillText('Studio Analytics', 236, 104);
+  ctx.fillStyle = '#64748B';
+  ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('Drop your own screenshot or click "Upload Image" to replace this preview.', 236, 128);
+
+  // 3 KPI Cards
+  const kpis = [
+    { label: 'Active Creators', value: '14,820', delta: '+24.8%', bg: '#F0FDF4', badgeBg: '#DCFCE7', badgeText: '#166534' },
+    { label: 'Assets Exported', value: '48,390', delta: '+18.2%', bg: '#FFF7ED', badgeBg: '#FFEDD5', badgeText: '#9A3412' },
+    { label: 'Server Latency', value: '0 ms', delta: '100% Local', bg: '#EFF6FF', badgeBg: '#DBEAFE', badgeText: '#1E40AF' },
+  ];
+  kpis.forEach((k, i) => {
+    const x = 236 + i * 238;
+    drawRoundedRectPath(ctx, x, 154, 222, 116, 14);
+    ctx.fillStyle = k.bg;
+    ctx.fill();
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(k.label, x + 18, 182);
+
+    ctx.fillStyle = '#0F172A';
+    ctx.font = '800 26px "Bricolage Grotesque", sans-serif';
+    ctx.fillText(k.value, x + 18, 222);
+
+    drawRoundedRectPath(ctx, x + 18, 236, 86, 22, 999);
+    ctx.fillStyle = k.badgeBg;
+    ctx.fill();
+    ctx.fillStyle = k.badgeText;
+    ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(k.delta, x + 28, 251);
+  });
+
+  // Chart card
+  drawRoundedRectPath(ctx, 236, 292, 698, 276, 16);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = '#E2E8F0';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '700 15px "Bricolage Grotesque", sans-serif';
+  ctx.fillText('Weekly Export Volume', 260, 326);
+  ctx.fillStyle = '#64748B';
+  ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('PNG · WebP · MP4 · PDF', 260, 346);
+
+  // Horizontal grid lines
+  for (let g = 0; g < 4; g++) {
+    const gy = 382 + g * 40;
+    ctx.strokeStyle = '#F1F5F9';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(260, gy);
+    ctx.lineTo(910, gy);
+    ctx.stroke();
+  }
+
+  // Bar chart + smooth line
+  const barHeights = [72, 108, 88, 134, 118, 152, 140, 166, 148, 178, 162, 192];
+  const barColors = ['#DDD6FE', '#C4B5FD', '#A78BFA', '#8B5CF6'];
+  barHeights.forEach((bh, idx) => {
+    const bx = 270 + idx * 54;
+    const by = 528 - bh;
+    drawRoundedRectPath(ctx, bx, by, 32, bh, 8);
+    ctx.fillStyle = idx === barHeights.length - 1 ? '#7C3AED' : barColors[idx % barColors.length];
+    ctx.fill();
+  });
+
   return c;
 }
