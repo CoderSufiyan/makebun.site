@@ -160,6 +160,11 @@ const BrandAndAssetTools = lazy(() =>
     default: m.BrandAndAssetTools,
   }))
 );
+const LogoMakerTool = lazy(() =>
+  import('@/tools/brand/LogoMakerTool').then((m) => ({
+    default: m.LogoMakerTool,
+  }))
+);
 const ChartStudioTool = lazy(() =>
   import('@/tools/creative/DataVizAndDrawingTools').then((m) => ({
     default: m.ChartStudioTool,
@@ -491,6 +496,7 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
           />
         );
       case 'logo-maker':
+        return <LogoMakerTool tool={tool} onBack={onBack} />;
       case 'favicon-generator':
       case 'colour-palettes':
       case 'mesh-gradients':
