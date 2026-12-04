@@ -9,6 +9,7 @@ import {
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
+  drawArrow,
   drawRoundedRectPath,
   paintBackdrop,
   wrapCanvasText,
@@ -19,6 +20,16 @@ import {
   loadImageFromFile,
   type ImageExportFormat,
 } from '@/engines/export-engine/imageExport';
+
+type CreativeStyleId = 'brutalist' | 'creator-bold' | 'editorial' | 'cyber' | 'split';
+
+const CREATIVE_STYLES: { id: CreativeStyleId; label: string; backdrop: string }[] = [
+  { id: 'creator-bold', label: 'Creator High-CTR', backdrop: 'sunset-pro' },
+  { id: 'brutalist', label: 'Neo-Brutalist', backdrop: 'peach-sunrise' },
+  { id: 'cyber', label: 'Midnight Pop', backdrop: 'midnight' },
+  { id: 'editorial', label: 'Clean Editorial', backdrop: 'warm-cream' },
+  { id: 'split', label: 'Split Spotlight', backdrop: 'lavender-dream' },
+];
 
 export const SocialGraphicStudio: React.FC<{
   tool: ToolDefinition;
@@ -31,23 +42,28 @@ export const SocialGraphicStudio: React.FC<{
   const isThumb = tool.id === 'youtube-thumbnail-maker';
   const isQuote = tool.id === 'quote-card-maker';
 
+  const [styleId, setStyleId] = useState<CreativeStyleId>(
+    isThumb ? 'creator-bold' : 'brutalist'
+  );
   const [backdropId, setBackdropId] = useState(
-    isThumb ? 'peach-sunrise' : isStory ? 'berry-pop' : 'lavender-dream'
+    isThumb ? 'sunset-pro' : isStory ? 'berry-pop' : 'lavender-dream'
   );
   const [badgeText, setBadgeText] = useState(
-    isThumb ? 'NEW VIDEO' : isQuote ? 'TESTIMONIAL' : 'MAKEBUN'
+    isThumb ? '🔥 NO SIGNUP' : isQuote ? 'VERIFIED' : 'MAKEBUN'
   );
   const [headline, setHeadline] = useState(
     isQuote
       ? '“Makebun replaced three paid subscriptions for our whole design team.”'
       : isThumb
-        ? 'How I Built 20 Tools in 1 Day'
+        ? 'I Built 65 Free Creative Tools!'
         : 'Create Cool Stuff. For Free.'
   );
   const [subtext, setSubtext] = useState(
-    isQuote ? 'Sufiyan Khan · @makebun_site' : 'No signup. No watermarks. 100% browser.'
+    isQuote ? 'Sufiyan Khan · @makebun_site' : '100% browser · zero watermarks'
   );
-  const [fontSize, setFontSize] = useState(isThumb ? 76 : isQuote ? 44 : 64);
+  const [stickerEmoji, setStickerEmoji] = useState(isThumb ? '🚀' : '✨');
+  const [showArrow, setShowArrow] = useState(isThumb);
+  const [fontSize, setFontSize] = useState(isThumb ? 82 : isQuote ? 44 : 64);
   const [showSafeZone, setShowSafeZone] = useState(false);
   const [aspect, setAspect] = useState<'16:9' | '1:1' | '4:5' | '9:16'>(
     isThumb ? '16:9' : isStory ? '9:16' : '1:1'
@@ -92,9 +108,46 @@ export const SocialGraphicStudio: React.FC<{
 
       paintBackdrop(ctx, w, h, backdrop);
 
-      if (uploadedImg && !isQuote) {
+      const isDarkBg = backdropId === 'midnight' || backdropId === 'ocean-deep';
+
+      // Subtle radial spotlight & decorative grid for creative depth
+      ctx.save();
+      const rad = ctx.createRadialGradient(w * 0.72, h * 0.45, 30, w * 0.72, h * 0.45, w * 0.55);
+      rad.addColorStop(0, 'rgba(255, 229, 143, 0.32)');
+      rad.addColorStop(1, 'rgba(255, 229, 143, 0)');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Decorative corner dot pattern
+      ctx.fillStyle = isDarkBg ? 'rgba(255,255,255,0.12)' : 'rgba(23,23,23,0.08)';
+      for (let gx = 40; gx < w; gx += 48) {
+        for (let gy = 40; gy < h; gy += 48) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      if (styleId === 'split' && !isQuote) {
         ctx.save();
-        ctx.globalAlpha = 0.28;
+        ctx.fillStyle = '#FFE58F';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.58, 0);
+        ctx.lineTo(w, 0);
+        ctx.lineTo(w, h);
+        ctx.lineTo(w * 0.46, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#242424';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (uploadedImg && !isQuote && !isThumb) {
+        ctx.save();
+        ctx.globalAlpha = 0.25;
         const scale = Math.max(w / uploadedImg.width, h / uploadedImg.height);
         const dw = uploadedImg.width * scale;
         const dh = uploadedImg.height * scale;
@@ -107,8 +160,7 @@ export const SocialGraphicStudio: React.FC<{
         const cardW = w - cardPad * 2;
         const cardH = h - cardPad * 2;
 
-        // Neo-brutalist offset shadow
-        drawRoundedRectPath(ctx, cardPad + 10, cardPad + 10, cardW, cardH, 32);
+        drawRoundedRectPath(ctx, cardPad + 12, cardPad + 12, cardW, cardH, 32);
         ctx.fillStyle = '#242424';
         ctx.fill();
 
@@ -119,7 +171,6 @@ export const SocialGraphicStudio: React.FC<{
         ctx.strokeStyle = '#242424';
         ctx.stroke();
 
-        // Badge
         if (badgeText.trim()) {
           ctx.font = '800 20px "Plus Jakarta Sans", sans-serif';
           const bw = ctx.measureText(badgeText).width + 36;
@@ -134,7 +185,6 @@ export const SocialGraphicStudio: React.FC<{
           ctx.fillText(badgeText, cardPad + 72, cardPad + 76);
         }
 
-        // Quote text
         ctx.fillStyle = '#171717';
         ctx.font = `800 ${fontSize}px "Bricolage Grotesque", sans-serif`;
         ctx.textBaseline = 'top';
@@ -145,7 +195,6 @@ export const SocialGraphicStudio: React.FC<{
           y += fontSize * 1.24;
         }
 
-        // Author row
         const authorY = cardPad + cardH - 96;
         if (uploadedImg) {
           ctx.save();
@@ -159,68 +208,109 @@ export const SocialGraphicStudio: React.FC<{
         ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
         ctx.fillText(subtext, uploadedImg ? cardPad + 120 : cardPad + 54, authorY + 6);
       } else {
-        const padX = Math.round(w * 0.08);
-        const maxTextW = uploadedImg && isThumb ? w * 0.56 : w - padX * 2;
+        const padX = Math.round(w * 0.065);
+        const maxTextW = isThumb ? w * 0.54 : w - padX * 2;
 
-        // Thumbnail / Social side card for uploaded image
-        if (uploadedImg && isThumb) {
-          const imgBoxW = w * 0.34;
+        // Right-side tilted hero card for YouTube Thumbnails (even before photo upload!)
+        if (isThumb) {
+          const imgBoxW = w * 0.35;
           const imgBoxH = h * 0.72;
           const ix = w - padX - imgBoxW;
           const iy = (h - imgBoxH) / 2;
-          drawRoundedRectPath(ctx, ix + 8, iy + 8, imgBoxW, imgBoxH, 24);
+
+          ctx.save();
+          ctx.translate(ix + imgBoxW / 2, iy + imgBoxH / 2);
+          ctx.rotate(0.045);
+
+          drawRoundedRectPath(ctx, -imgBoxW / 2 + 12, -imgBoxH / 2 + 12, imgBoxW, imgBoxH, 28);
           ctx.fillStyle = '#242424';
           ctx.fill();
+
           ctx.save();
-          drawRoundedRectPath(ctx, ix, iy, imgBoxW, imgBoxH, 24);
+          drawRoundedRectPath(ctx, -imgBoxW / 2, -imgBoxH / 2, imgBoxW, imgBoxH, 28);
           ctx.clip();
-          const s = Math.max(imgBoxW / uploadedImg.width, imgBoxH / uploadedImg.height);
-          ctx.drawImage(
-            uploadedImg,
-            ix + (imgBoxW - uploadedImg.width * s) / 2,
-            iy + (imgBoxH - uploadedImg.height * s) / 2,
-            uploadedImg.width * s,
-            uploadedImg.height * s
-          );
+          if (uploadedImg) {
+            const s = Math.max(imgBoxW / uploadedImg.width, imgBoxH / uploadedImg.height);
+            ctx.drawImage(
+              uploadedImg,
+              (-uploadedImg.width * s) / 2,
+              (-uploadedImg.height * s) / 2,
+              uploadedImg.width * s,
+              uploadedImg.height * s
+            );
+          } else {
+            ctx.fillStyle = '#E8DAFA';
+            ctx.fillRect(-imgBoxW / 2, -imgBoxH / 2, imgBoxW, imgBoxH);
+            ctx.font = '140px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(stickerEmoji || '🚀', 0, 10);
+          }
           ctx.restore();
-          drawRoundedRectPath(ctx, ix, iy, imgBoxW, imgBoxH, 24);
-          ctx.lineWidth = 4;
+
+          drawRoundedRectPath(ctx, -imgBoxW / 2, -imgBoxH / 2, imgBoxW, imgBoxH, 28);
+          ctx.lineWidth = 6;
           ctx.strokeStyle = '#242424';
           ctx.stroke();
+          ctx.restore();
+
+          if (showArrow) {
+            drawArrow(ctx, w * 0.48, h * 0.72, w * 0.61, h * 0.58, '#FFE58F', 8);
+          }
         }
 
-        // Badge pill
-        let cursorY = Math.round(h * 0.24);
+        // Tilted Sticker Badge
+        let cursorY = Math.round(h * 0.19);
         if (badgeText.trim()) {
-          ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+          ctx.save();
+          ctx.font = '900 24px "Plus Jakarta Sans", sans-serif';
           const bw = ctx.measureText(badgeText).width + 44;
-          drawRoundedRectPath(ctx, padX, cursorY, bw, 52, 26);
+          ctx.translate(padX + bw / 2, cursorY + 26);
+          ctx.rotate(-0.04);
+          drawRoundedRectPath(ctx, -bw / 2 + 4, -26 + 4, bw, 52, 16);
+          ctx.fillStyle = '#242424';
+          ctx.fill();
+          drawRoundedRectPath(ctx, -bw / 2, -26, bw, 52, 16);
           ctx.fillStyle = '#FFE58F';
           ctx.fill();
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 3.5;
           ctx.strokeStyle = '#242424';
           ctx.stroke();
           ctx.fillStyle = '#171717';
+          ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(badgeText, padX + 22, cursorY + 26);
-          cursorY += 80;
+          ctx.fillText(badgeText, 0, 1);
+          ctx.restore();
+          cursorY += 86;
         }
 
-        // Bold Headline
-        ctx.fillStyle = '#171717';
-        ctx.font = `800 ${fontSize}px "Bricolage Grotesque", sans-serif`;
+        // High-CTR Bold Headline with crisp stroke & hard shadow
+        ctx.font = `900 ${fontSize}px "Bricolage Grotesque", sans-serif`;
+        ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         const lines = wrapCanvasText(ctx, headline, maxTextW);
         for (const line of lines) {
-          ctx.fillText(line, padX, cursorY);
-          cursorY += fontSize * 1.12;
+          if (styleId === 'creator-bold' || styleId === 'cyber') {
+            ctx.fillStyle = '#242424';
+            ctx.fillText(line, padX + 5, cursorY + 6);
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = '#242424';
+            ctx.lineJoin = 'round';
+            ctx.strokeText(line, padX, cursorY);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(line, padX, cursorY);
+          } else {
+            ctx.fillStyle = isDarkBg ? '#F7F4ED' : '#171717';
+            ctx.fillText(line, padX, cursorY);
+          }
+          cursorY += fontSize * 1.1;
         }
 
-        // Subtext
+        // Subtext pill
         if (subtext.trim()) {
-          ctx.fillStyle = 'rgba(23, 23, 23, 0.8)';
-          ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(subtext, padX, cursorY + 20, maxTextW);
+          ctx.fillStyle = isDarkBg ? 'rgba(247, 244, 237, 0.85)' : 'rgba(23, 23, 23, 0.82)';
+          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(subtext, padX, cursorY + 18, maxTextW);
         }
       }
 
@@ -238,12 +328,15 @@ export const SocialGraphicStudio: React.FC<{
     [
       getDimensions,
       backdropId,
+      styleId,
       uploadedImg,
       isQuote,
       isThumb,
       badgeText,
       headline,
       subtext,
+      stickerEmoji,
+      showArrow,
       fontSize,
       showSafeZone,
     ]
@@ -269,17 +362,39 @@ export const SocialGraphicStudio: React.FC<{
 
   const controls = (
     <>
+      <ControlSection title="Creative Style">
+        <div className="grid grid-cols-2 gap-1.5">
+          {CREATIVE_STYLES.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => {
+                setStyleId(s.id);
+                setBackdropId(s.backdrop);
+              }}
+              className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] ${
+                styleId === s.id
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </ControlSection>
+
       <ControlSection title="Backdrop">
         <BackdropPicker value={backdropId} onChange={setBackdropId} />
       </ControlSection>
 
-      <ControlSection title="Copy & Typography">
+      <ControlSection title="Copy & Callouts">
         <div className="space-y-2">
           <input
             type="text"
             value={badgeText}
             onChange={(e) => setBadgeText(e.target.value)}
-            placeholder="Badge text..."
+            placeholder="Sticker badge..."
             className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
           <textarea
@@ -296,11 +411,38 @@ export const SocialGraphicStudio: React.FC<{
             placeholder="Subtext / Author..."
             className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
           />
+          {isThumb && (
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex gap-1">
+                {['🚀', '🔥', '⚡', '🤯', '✨'].map((em) => (
+                  <button
+                    key={em}
+                    type="button"
+                    onClick={() => setStickerEmoji(em)}
+                    className={`w-7 h-7 rounded-lg border text-sm ${
+                      stickerEmoji === em ? 'bg-[#E8DAFA] border-[#242424]' : 'border-transparent'
+                    }`}
+                  >
+                    {em}
+                  </button>
+                ))}
+              </div>
+              <label className="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={showArrow}
+                  onChange={(e) => setShowArrow(e.target.checked)}
+                  className="accent-[#C9A7F5]"
+                />
+                Arrow
+              </label>
+            </div>
+          )}
           <RangeControl
             label="Headline Size"
             value={fontSize}
             min={28}
-            max={110}
+            max={120}
             unit="px"
             onChange={setFontSize}
           />

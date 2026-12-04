@@ -67,6 +67,66 @@ const VideoToGifTool = lazy(() =>
     default: m.VideoToGifTool,
   }))
 );
+const VideoStudioTools = lazy(() =>
+  import('@/tools/video/VideoStudioTools').then((m) => ({
+    default: m.VideoStudioTools,
+  }))
+);
+const ScreenAndWebcamRecorderTool = lazy(() =>
+  import('@/tools/screen/AdvancedScreenAndMotionTools').then((m) => ({
+    default: m.ScreenAndWebcamRecorderTool,
+  }))
+);
+const RecordingBeautifierTool = lazy(() =>
+  import('@/tools/screen/AdvancedScreenAndMotionTools').then((m) => ({
+    default: m.RecordingBeautifierTool,
+  }))
+);
+const ProductLaunchVideoMakerTool = lazy(() =>
+  import('@/tools/screen/AdvancedScreenAndMotionTools').then((m) => ({
+    default: m.ProductLaunchVideoMakerTool,
+  }))
+);
+const Mockup3DStudio = lazy(() =>
+  import('@/tools/mockups/Mockup3DStudio').then((m) => ({
+    default: m.Mockup3DStudio,
+  }))
+);
+const BackgroundTool = lazy(() =>
+  import('@/tools/captions/CaptionsAndBgTools').then((m) => ({
+    default: m.BackgroundTool,
+  }))
+);
+const CaptionStudioTools = lazy(() =>
+  import('@/tools/captions/CaptionsAndBgTools').then((m) => ({
+    default: m.CaptionStudioTools,
+  }))
+);
+const AudioStudioTools = lazy(() =>
+  import('@/tools/audio/AudioStudioTools').then((m) => ({
+    default: m.AudioStudioTools,
+  }))
+);
+const BrandAndAssetTools = lazy(() =>
+  import('@/tools/brand/BrandAndAssetTools').then((m) => ({
+    default: m.BrandAndAssetTools,
+  }))
+);
+const ChartStudioTool = lazy(() =>
+  import('@/tools/creative/DataVizAndDrawingTools').then((m) => ({
+    default: m.ChartStudioTool,
+  }))
+);
+const DigitalWhiteboardTool = lazy(() =>
+  import('@/tools/creative/DataVizAndDrawingTools').then((m) => ({
+    default: m.DigitalWhiteboardTool,
+  }))
+);
+const ImageEffectsStudio = lazy(() =>
+  import('@/tools/creative/DataVizAndDrawingTools').then((m) => ({
+    default: m.ImageEffectsStudio,
+  }))
+);
 
 export const WORKING_TOOL_IDS = new Set([
   'screenshot-beautifier',
@@ -77,6 +137,8 @@ export const WORKING_TOOL_IDS = new Set([
   'phone-mockup',
   'laptop-mockup',
   'browser-mockup',
+  'animated-device-mockup',
+  '3d-device-showcase',
   'youtube-thumbnail-maker',
   'instagram-post-maker',
   'instagram-story-maker',
@@ -86,6 +148,8 @@ export const WORKING_TOOL_IDS = new Set([
   'image-cropper',
   'image-resizer',
   'social-media-image-resizer',
+  'background-remover',
+  'background-replacer',
   'typewriter-animation',
   'gradient-text',
   'glitch-text',
@@ -97,13 +161,39 @@ export const WORKING_TOOL_IDS = new Set([
   'animated-announcements',
   'animated-backgrounds',
   'countdown-maker',
+  'product-launch-video-maker',
   'presentation-maker',
   'presentation-to-pdf',
   'animated-slideshow',
   'screen-recorder',
   'webcam-recorder',
+  'screen-and-webcam-recorder',
+  'recording-beautifier',
   'screen-recording-to-gif',
+  'video-trimmer',
+  'video-cropper',
+  'video-merger',
+  'video-resizer',
+  'video-speed-changer',
   'video-to-gif',
+  'automatic-transcription',
+  'subtitle-editor',
+  'animated-captions',
+  'audio-recorder',
+  'audio-trimmer',
+  'waveform-generator',
+  'voice-enhancement',
+  'logo-maker',
+  'favicon-generator',
+  'colour-palettes',
+  'mesh-gradients',
+  'svg-waves',
+  'bar-chart-maker',
+  'pie-chart-maker',
+  'digital-whiteboard',
+  'pixel-art-converter',
+  'ascii-art',
+  'duotone-effects',
 ]);
 
 interface ToolWorkspaceRouterProps {
@@ -222,6 +312,90 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'video-to-gif':
         return (
           <VideoToGifTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'video-trimmer':
+      case 'video-cropper':
+      case 'video-merger':
+      case 'video-resizer':
+      case 'video-speed-changer':
+        return (
+          <VideoStudioTools
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'screen-and-webcam-recorder':
+        return <ScreenAndWebcamRecorderTool tool={tool} onBack={onBack} />;
+      case 'recording-beautifier':
+        return (
+          <RecordingBeautifierTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'product-launch-video-maker':
+        return <ProductLaunchVideoMakerTool tool={tool} onBack={onBack} />;
+      case 'animated-device-mockup':
+      case '3d-device-showcase':
+        return (
+          <Mockup3DStudio
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'background-remover':
+      case 'background-replacer':
+        return (
+          <BackgroundTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'automatic-transcription':
+      case 'subtitle-editor':
+      case 'animated-captions':
+        return (
+          <CaptionStudioTools
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'audio-recorder':
+      case 'audio-trimmer':
+      case 'waveform-generator':
+      case 'voice-enhancement':
+        return (
+          <AudioStudioTools
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'logo-maker':
+      case 'favicon-generator':
+      case 'colour-palettes':
+      case 'mesh-gradients':
+      case 'svg-waves':
+        return <BrandAndAssetTools tool={tool} onBack={onBack} />;
+      case 'bar-chart-maker':
+      case 'pie-chart-maker':
+        return <ChartStudioTool tool={tool} onBack={onBack} />;
+      case 'digital-whiteboard':
+        return <DigitalWhiteboardTool tool={tool} onBack={onBack} />;
+      case 'pixel-art-converter':
+      case 'ascii-art':
+      case 'duotone-effects':
+        return (
+          <ImageEffectsStudio
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

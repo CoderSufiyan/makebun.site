@@ -2,18 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { READY_TOOL_IDS, TOOL_REGISTRY, searchTools } from './toolRegistry';
 
 describe('Makebun Tool Registry', () => {
-  it('contains 50 launch-day tools with unique IDs and slugs', () => {
+  it('contains 65 tools with unique IDs and slugs', () => {
     const ids = new Set(TOOL_REGISTRY.map((t) => t.id));
     const slugs = new Set(TOOL_REGISTRY.map((t) => t.slug));
-    expect(TOOL_REGISTRY.length).toBe(50);
-    expect(ids.size).toBe(50);
-    expect(slugs.size).toBe(50);
+    expect(TOOL_REGISTRY.length).toBe(65);
+    expect(ids.size).toBe(65);
+    expect(slugs.size).toBe(65);
   });
 
-  it('marks 35 working tools as ready', () => {
+  it('marks all 65 working tools as ready', () => {
     const readyTools = TOOL_REGISTRY.filter((t) => t.status === 'ready');
     expect(readyTools.length).toBe(READY_TOOL_IDS.size);
-    expect(readyTools.length).toBe(35);
+    expect(readyTools.length).toBe(65);
   });
 
   it('finds Background Remover when searching by task synonym', () => {
