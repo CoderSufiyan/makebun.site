@@ -10,10 +10,10 @@ describe('Makebun Tool Registry', () => {
     expect(slugs.size).toBe(50);
   });
 
-  it('marks 21 working tools as ready', () => {
+  it('marks 35 working tools as ready', () => {
     const readyTools = TOOL_REGISTRY.filter((t) => t.status === 'ready');
     expect(readyTools.length).toBe(READY_TOOL_IDS.size);
-    expect(readyTools.length).toBe(21);
+    expect(readyTools.length).toBe(35);
   });
 
   it('finds Background Remover when searching by task synonym', () => {

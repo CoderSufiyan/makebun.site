@@ -47,6 +47,26 @@ const ScreenRecorderTool = lazy(() =>
     default: m.ScreenRecorderTool,
   }))
 );
+const MotionExpansionTools = lazy(() =>
+  import('@/tools/motion/MotionExpansionTools').then((m) => ({
+    default: m.MotionExpansionTools,
+  }))
+);
+const PresentationAndCarouselStudio = lazy(() =>
+  import('@/tools/presentations/PresentationAndCarouselStudio').then((m) => ({
+    default: m.PresentationAndCarouselStudio,
+  }))
+);
+const WebcamRecorderTool = lazy(() =>
+  import('@/tools/screen/WebcamAndGifTools').then((m) => ({
+    default: m.WebcamRecorderTool,
+  }))
+);
+const VideoToGifTool = lazy(() =>
+  import('@/tools/screen/WebcamAndGifTools').then((m) => ({
+    default: m.VideoToGifTool,
+  }))
+);
 
 export const WORKING_TOOL_IDS = new Set([
   'screenshot-beautifier',
@@ -60,6 +80,7 @@ export const WORKING_TOOL_IDS = new Set([
   'youtube-thumbnail-maker',
   'instagram-post-maker',
   'instagram-story-maker',
+  'instagram-carousel-maker',
   'quote-card-maker',
   'image-compressor',
   'image-cropper',
@@ -68,8 +89,21 @@ export const WORKING_TOOL_IDS = new Set([
   'typewriter-animation',
   'gradient-text',
   'glitch-text',
+  '3d-text',
+  'text-reveal-animation',
+  'animated-text-maker',
+  'intro-maker',
+  'logo-animator',
+  'animated-announcements',
+  'animated-backgrounds',
   'countdown-maker',
+  'presentation-maker',
+  'presentation-to-pdf',
+  'animated-slideshow',
   'screen-recorder',
+  'webcam-recorder',
+  'screen-recording-to-gif',
+  'video-to-gif',
 ]);
 
 interface ToolWorkspaceRouterProps {
@@ -155,8 +189,44 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'glitch-text':
       case 'countdown-maker':
         return <AnimatedStudioTools tool={tool} onBack={onBack} />;
+      case 'animated-text-maker':
+      case 'intro-maker':
+      case 'logo-animator':
+      case 'animated-announcements':
+      case 'animated-backgrounds':
+      case 'text-reveal-animation':
+      case '3d-text':
+        return (
+          <MotionExpansionTools
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'instagram-carousel-maker':
+      case 'presentation-maker':
+      case 'presentation-to-pdf':
+      case 'animated-slideshow':
+        return (
+          <PresentationAndCarouselStudio
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
       case 'screen-recorder':
         return <ScreenRecorderTool tool={tool} onBack={onBack} />;
+      case 'webcam-recorder':
+        return <WebcamRecorderTool tool={tool} onBack={onBack} />;
+      case 'screen-recording-to-gif':
+      case 'video-to-gif':
+        return (
+          <VideoToGifTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
       default:
         return null;
     }
