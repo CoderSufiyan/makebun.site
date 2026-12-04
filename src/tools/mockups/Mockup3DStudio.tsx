@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   BackdropPicker,
   ControlSection,
@@ -37,9 +38,7 @@ export const Mockup3DStudio: React.FC<{
 
   const isAnimated = tool.id === 'animated-device-mockup';
 
-  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement | null>(null);
   const [deviceType, setDeviceType] = useState<'phone' | 'laptop' | 'tablet'>(
     tool.id === 'laptop-mockup' ? 'laptop' : 'phone'
   );
@@ -76,10 +75,11 @@ export const Mockup3DStudio: React.FC<{
     }
   }, [initialFile]);
 
-  // Initialize Three.js Scene once
+  // Initialize Three.js Scene when container mounts
+  const hasSource = Boolean(sourceCanvas);
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!hasSource || !container) return;
 
     const w = 960;
     const h = 600;
@@ -119,7 +119,7 @@ export const Mockup3DStudio: React.FC<{
     return () => {
       renderer.dispose();
     };
-  }, []);
+  }, [hasSource]);
 
   // Rebuild 3D geometry when deviceType or finish changes
   useEffect(() => {
@@ -177,9 +177,11 @@ export const Mockup3DStudio: React.FC<{
     });
     bodyMatRef.current = bodyMat;
 
-    const tex = new THREE.CanvasTexture(sourceCanvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    const screenMat = new THREE.MeshBasicMaterial({ map: tex });
+    const tex = sourceCanvas ? new THREE.CanvasTexture(sourceCanvas) : null;
+    if (tex) tex.colorSpace = THREE.SRGBColorSpace;
+    const screenMat = tex
+      ? new THREE.MeshBasicMaterial({ map: tex })
+      : new THREE.MeshBasicMaterial({ color: 0x1e1b4b });
     screenMatRef.current = screenMat;
 
     if (deviceType === 'phone') {
@@ -551,29 +553,39 @@ export const Mockup3DStudio: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div
-        ref={containerRef}
-        onPointerDown={(e) => {
-          draggingRef.current = { x: e.clientX, y: e.clientY };
-        }}
-        onPointerMove={(e) => {
-          if (!draggingRef.current) return;
-          const dx = e.clientX - draggingRef.current.x;
-          const dy = e.clientY - draggingRef.current.y;
-          draggingRef.current = { x: e.clientX, y: e.clientY };
-          setRotY((r) => Math.max(-75, Math.min(75, Math.round(r + dx * 0.4))));
-          setRotX((r) => Math.max(-45, Math.min(45, Math.round(r + dy * 0.4))));
-        }}
-        onPointerUp={() => {
-          draggingRef.current = null;
-        }}
-        style={{
-          background:
-            BACKDROP_PRESETS.find((b) => b.id === backdropId)?.previewCss ??
-            '#E8DAFA',
-        }}
-        className="w-full max-w-3xl aspect-[16/10] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-grab active:cursor-grabbing overflow-hidden"
-      />
+      {!sourceCanvas ? (
+        <ToolDropzoneCard
+          title="Drop a screenshot for 3D Showcase"
+          subtitle="Preview your UI inside interactive 3D iPhone, MacBook, or iPad hardware with PNG, GIF & WebM export."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSourceCanvas(createSampleScreenshotCanvas())}
+        />
+      ) : (
+        <div
+          ref={containerRef}
+          onPointerDown={(e) => {
+            draggingRef.current = { x: e.clientX, y: e.clientY };
+          }}
+          onPointerMove={(e) => {
+            if (!draggingRef.current) return;
+            const dx = e.clientX - draggingRef.current.x;
+            const dy = e.clientY - draggingRef.current.y;
+            draggingRef.current = { x: e.clientX, y: e.clientY };
+            setRotY((r) => Math.max(-75, Math.min(75, Math.round(r + dx * 0.4))));
+            setRotX((r) => Math.max(-45, Math.min(45, Math.round(r + dy * 0.4))));
+          }}
+          onPointerUp={() => {
+            draggingRef.current = null;
+          }}
+          style={{
+            background:
+              BACKDROP_PRESETS.find((b) => b.id === backdropId)?.previewCss ??
+              '#E8DAFA',
+          }}
+          className="w-full max-w-3xl aspect-[16/10] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-grab active:cursor-grabbing overflow-hidden"
+        />
+      )}
     </EditorShell>
   );
 };

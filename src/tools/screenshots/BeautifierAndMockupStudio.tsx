@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   BackdropPicker,
   ControlSection,
@@ -109,9 +110,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
   const [history, setHistory] = useState<StudioState[]>([]);
   const [future, setFuture] = useState<StudioState[]>([]);
 
-  const [sourceImages, setSourceImages] = useState<HTMLCanvasElement[]>(() => [
-    createSampleScreenshotCanvas(),
-  ]);
+  const [sourceImages, setSourceImages] = useState<HTMLCanvasElement[]>([]);
   const [exportFormat, setExportFormat] = useState<ImageExportFormat>('png');
   const [exportScale, setExportScale] = useState<number>(2);
   const [isExporting, setIsExporting] = useState(false);
@@ -196,7 +195,8 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
 
   const renderToCanvas = useCallback(
     (targetCanvas: HTMLCanvasElement, scaleMultiplier = 1) => {
-      const primary = sourceImages[0] ?? createSampleScreenshotCanvas();
+    if (sourceImages.length === 0) return;
+    const primary = sourceImages[0];
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === state.backdropId) ?? BACKDROP_PRESETS[0];
 
@@ -656,22 +656,6 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            const kit = loadBrandKit();
-            updateState({
-              customGradEnabled: true,
-              customColor1: kit.primaryColor,
-              customColor2: kit.accentColor,
-              signatureText: `${kit.brandName} · ${kit.handle}`,
-            });
-            setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
-          }}
-          className="mt-2 w-full py-2 px-3 rounded-lg text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
-        >
-          ✦ Apply Brand Kit
-        </button>
       </ControlSection>
 
       {tool.id === 'screenshot-collage' && (
@@ -906,10 +890,20 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
       savedIndicator={savedIndicator}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
-      />
+      {sourceImages.length === 0 ? (
+        <ToolDropzoneCard
+          title="Drop a screenshot to beautify"
+          subtitle="Wrap your screenshot in macOS/Browser frames, custom gradients, 3D tilt, and shadows."
+          accept="image/*"
+          onFileSelect={(f) => void handleFileUpload(f)}
+          onUseSample={() => setSourceImages([createSampleScreenshotCanvas()])}
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        />
+      )}
     </EditorShell>
   );
 };

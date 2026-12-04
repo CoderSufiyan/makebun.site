@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   BackdropPicker,
   ControlSection,
@@ -37,12 +38,8 @@ export const ScreenshotComparisonTool: React.FC<{
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [beforeImg, setBeforeImg] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
-  const [afterImg, setAfterImg] = useState<HTMLCanvasElement>(() =>
-    createAfterSample()
-  );
+  const [beforeImg, setBeforeImg] = useState<HTMLCanvasElement | null>(null);
+  const [afterImg, setAfterImg] = useState<HTMLCanvasElement | null>(null);
   const [layout, setLayout] = useState<'split' | 'side-by-side'>('split');
   const [splitPct, setSplitPct] = useState(50);
   const [beforeLabel, setBeforeLabel] = useState('Before');
@@ -75,6 +72,7 @@ export const ScreenshotComparisonTool: React.FC<{
 
   const renderCanvas = useCallback(
     (target: HTMLCanvasElement) => {
+      if (!beforeImg || !afterImg) return;
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === backdropId) ?? BACKDROP_PRESETS[0];
       const pad = 48;
@@ -268,10 +266,26 @@ export const ScreenshotComparisonTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
-      />
+      {!beforeImg || !afterImg ? (
+        <ToolDropzoneCard
+          title="Drop Before & After screenshots"
+          subtitle="Upload your Before image (then After in the right panel) for a crisp split or side-by-side comparison."
+          accept="image/*"
+          onFileSelect={(f) => {
+            void loadSlot(f, 'before');
+            void loadSlot(f, 'after');
+          }}
+          onUseSample={() => {
+            setBeforeImg(createSampleScreenshotCanvas());
+            setAfterImg(createAfterSample());
+          }}
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        />
+      )}
     </EditorShell>
   );
 };
