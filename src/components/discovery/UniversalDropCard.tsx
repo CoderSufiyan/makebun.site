@@ -47,10 +47,10 @@ function detectToolsForFile(file: File): DetectedFile {
   } else if (type.startsWith('video/') || ['mp4', 'webm', 'mov'].includes(ext)) {
     kindLabel = ext ? `${ext.toUpperCase()} Video` : 'Video';
     ids = [
+      'video-editor',
       'video-compressor',
       'video-trimmer',
       'video-to-gif',
-      'animated-captions',
     ];
   } else if (type.startsWith('audio/') || ['mp3', 'wav', 'm4a', 'ogg'].includes(ext)) {
     kindLabel = ext ? `${ext.toUpperCase()} Audio` : 'Audio';

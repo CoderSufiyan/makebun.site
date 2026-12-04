@@ -14,6 +14,11 @@ const VideoCompressorTool = lazy(() =>
     default: m.VideoCompressorTool,
   }))
 );
+const VideoEditorStudio = lazy(() =>
+  import('@/tools/video/VideoEditorStudio').then((m) => ({
+    default: m.VideoEditorStudio,
+  }))
+);
 const CarouselSplitterTool = lazy(() =>
   import('@/tools/social/CarouselSplitterTool').then((m) => ({
     default: m.CarouselSplitterTool,
@@ -638,6 +643,14 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'video-compressor':
         return (
           <VideoCompressorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'video-editor':
+        return (
+          <VideoEditorStudio
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}
