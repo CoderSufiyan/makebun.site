@@ -40,8 +40,10 @@ export const Mockup3DStudio: React.FC<{
   const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement>(() =>
     createSampleScreenshotCanvas()
   );
-  const [deviceType, setDeviceType] = useState<'phone' | 'laptop'>('phone');
-  const [deviceFinish, setDeviceFinish] = useState<'dark' | 'light' | 'lavender'>('dark');
+  const [deviceType, setDeviceType] = useState<'phone' | 'laptop' | 'tablet'>(
+    tool.id === 'laptop-mockup' ? 'laptop' : 'phone'
+  );
+  const [deviceFinish, setDeviceFinish] = useState<'dark' | 'light' | 'lavender' | 'titanium'>('dark');
   const [backdropId, setBackdropId] = useState('lavender-dream');
   const [rotY, setRotY] = useState(-18);
   const [rotX, setRotX] = useState(8);
@@ -127,17 +129,51 @@ export const Mockup3DStudio: React.FC<{
       group.remove(group.children[0]);
     }
 
+    const createRoundedShape = (w: number, h: number, r: number) => {
+      const s = new THREE.Shape();
+      const hw = w / 2;
+      const hh = h / 2;
+      const radius = Math.min(r, hw, hh);
+      s.moveTo(-hw + radius, -hh);
+      s.lineTo(hw - radius, -hh);
+      s.quadraticCurveTo(hw, -hh, hw, -hh + radius);
+      s.lineTo(hw, hh - radius);
+      s.quadraticCurveTo(hw, hh, hw - radius, hh);
+      s.lineTo(-hw + radius, hh);
+      s.quadraticCurveTo(-hw, hh, -hw, hh - radius);
+      s.lineTo(-hw + radius, -hh + radius);
+      s.quadraticCurveTo(-hw, -hh, -hw + radius, -hh);
+      return s;
+    };
+
     const bodyColor =
       deviceFinish === 'dark'
-        ? 0x1c1b22
-        : deviceFinish === 'lavender'
-          ? 0xc9a7f5
-          : 0xe6e3dc;
+        ? 0x1c1d24
+        : deviceFinish === 'titanium'
+          ? 0x8e8b82
+          : deviceFinish === 'lavender'
+            ? 0xc9a7f5
+            : 0xe6e7eb;
 
     const bodyMat = new THREE.MeshStandardMaterial({
       color: bodyColor,
-      metalness: 0.45,
-      roughness: 0.28,
+      metalness: 0.65,
+      roughness: 0.24,
+    });
+    const bezelMat = new THREE.MeshStandardMaterial({
+      color: 0x0b0b0e,
+      metalness: 0.15,
+      roughness: 0.18,
+    });
+    const keyMat = new THREE.MeshStandardMaterial({
+      color: 0x16171d,
+      metalness: 0.1,
+      roughness: 0.55,
+    });
+    const trackpadMat = new THREE.MeshStandardMaterial({
+      color: deviceFinish === 'dark' ? 0x262730 : 0xd4d6dc,
+      metalness: 0.35,
+      roughness: 0.2,
     });
     bodyMatRef.current = bodyMat;
 
@@ -147,31 +183,166 @@ export const Mockup3DStudio: React.FC<{
     screenMatRef.current = screenMat;
 
     if (deviceType === 'phone') {
-      const bodyGeo = new THREE.BoxGeometry(1.75, 3.55, 0.18);
-      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-      group.add(bodyMesh);
+      // iPhone 16 Pro style rounded titanium unibody
+      const bodyGeo = new THREE.ExtrudeGeometry(createRoundedShape(1.76, 3.56, 0.28), {
+        depth: 0.14,
+        bevelEnabled: true,
+        bevelThickness: 0.025,
+        bevelSize: 0.02,
+        bevelSegments: 4,
+      });
+      bodyGeo.center();
+      group.add(new THREE.Mesh(bodyGeo, bodyMat));
 
-      const screenGeo = new THREE.PlaneGeometry(1.58, 3.35);
-      const screenMesh = new THREE.Mesh(screenGeo, screenMat);
-      screenMesh.position.z = 0.095;
+      // Black glass front bezel
+      const bezelGeo = new THREE.ExtrudeGeometry(createRoundedShape(1.68, 3.48, 0.24), {
+        depth: 0.015,
+        bevelEnabled: false,
+      });
+      bezelGeo.center();
+      const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
+      bezelMesh.position.z = 0.095;
+      group.add(bezelMesh);
+
+      // Crisp display screen
+      const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 3.34), screenMat);
+      screenMesh.position.z = 0.106;
       group.add(screenMesh);
+
+      // Dynamic Island pill
+      const islandGeo = new THREE.ExtrudeGeometry(createRoundedShape(0.46, 0.11, 0.055), {
+        depth: 0.006,
+        bevelEnabled: false,
+      });
+      islandGeo.center();
+      const island = new THREE.Mesh(islandGeo, bezelMat);
+      island.position.set(0, 1.54, 0.109);
+      group.add(island);
+
+      // Side buttons
+      const btnGeo = new THREE.BoxGeometry(0.035, 0.38, 0.05);
+      const powerBtn = new THREE.Mesh(btnGeo, bodyMat);
+      powerBtn.position.set(0.91, 0.45, 0);
+      group.add(powerBtn);
+      const volUp = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.26, 0.05), bodyMat);
+      volUp.position.set(-0.91, 0.65, 0);
+      group.add(volUp);
+      const volDown = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.26, 0.05), bodyMat);
+      volDown.position.set(-0.91, 0.3, 0);
+      group.add(volDown);
+    } else if (deviceType === 'tablet') {
+      // Sleek iPad Pro style rounded unibody
+      const bodyGeo = new THREE.ExtrudeGeometry(createRoundedShape(3.1, 2.25, 0.16), {
+        depth: 0.08,
+        bevelEnabled: true,
+        bevelThickness: 0.018,
+        bevelSize: 0.015,
+        bevelSegments: 4,
+      });
+      bodyGeo.center();
+      group.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+      const bezelGeo = new THREE.ExtrudeGeometry(createRoundedShape(2.98, 2.13, 0.12), {
+        depth: 0.012,
+        bevelEnabled: false,
+      });
+      bezelGeo.center();
+      const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
+      bezelMesh.position.z = 0.058;
+      group.add(bezelMesh);
+
+      const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.96), screenMat);
+      screenMesh.position.z = 0.068;
+      group.add(screenMesh);
+
+      const cam = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.005, 16), bodyMat);
+      cam.rotation.x = Math.PI / 2;
+      cam.position.set(0, 1.02, 0.069);
+      group.add(cam);
     } else {
-      // Laptop screen lid
-      const lidGeo = new THREE.BoxGeometry(3.4, 2.15, 0.1);
+      // MacBook Pro style unibody laptop
+      const lidPivot = new THREE.Group();
+      lidPivot.position.set(0, -0.62, -0.15);
+      lidPivot.rotation.x = -0.14; // Realistic slight open tilt back
+      group.add(lidPivot);
+
+      const lidGeo = new THREE.ExtrudeGeometry(createRoundedShape(3.45, 2.22, 0.12), {
+        depth: 0.05,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.012,
+        bevelSegments: 3,
+      });
+      lidGeo.center();
       const lidMesh = new THREE.Mesh(lidGeo, bodyMat);
-      lidMesh.position.y = 0.4;
-      group.add(lidMesh);
+      lidMesh.position.y = 1.12;
+      lidPivot.add(lidMesh);
 
-      const screenGeo = new THREE.PlaneGeometry(3.18, 1.96);
-      const screenMesh = new THREE.Mesh(screenGeo, screenMat);
-      screenMesh.position.set(0, 0.4, 0.055);
-      group.add(screenMesh);
+      // Dark glass display bezel
+      const bezelGeo = new THREE.ExtrudeGeometry(createRoundedShape(3.34, 2.11, 0.09), {
+        depth: 0.01,
+        bevelEnabled: false,
+      });
+      bezelGeo.center();
+      const bezelMesh = new THREE.Mesh(bezelGeo, bezelMat);
+      bezelMesh.position.set(0, 1.12, 0.036);
+      lidPivot.add(bezelMesh);
 
-      // Laptop keyboard base
-      const baseGeo = new THREE.BoxGeometry(3.55, 0.1, 2.2);
+      // Display screen
+      const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.16, 1.92), screenMat);
+      screenMesh.position.set(0, 1.12, 0.044);
+      lidPivot.add(screenMesh);
+
+      // Webcam notch
+      const notch = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.07, 0.01), bezelMat);
+      notch.position.set(0, 2.05, 0.046);
+      lidPivot.add(notch);
+
+      // Hinge cylinder
+      const hinge = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.7, 16), bezelMat);
+      hinge.rotation.z = Math.PI / 2;
+      hinge.position.set(0, -0.62, -0.13);
+      group.add(hinge);
+
+      // Rounded unibody base deck
+      const baseGeo = new THREE.ExtrudeGeometry(createRoundedShape(3.48, 2.28, 0.14), {
+        depth: 0.06,
+        bevelEnabled: true,
+        bevelThickness: 0.015,
+        bevelSize: 0.015,
+        bevelSegments: 3,
+      });
+      baseGeo.center();
       const baseMesh = new THREE.Mesh(baseGeo, bodyMat);
-      baseMesh.position.set(0, -0.7, 1.05);
+      baseMesh.rotation.x = Math.PI / 2;
+      baseMesh.position.set(0, -0.66, 0.98);
       group.add(baseMesh);
+
+      // Recessed keyboard well
+      const kbWell = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.01, 0.98), bezelMat);
+      kbWell.position.set(0, -0.618, 0.56);
+      group.add(kbWell);
+
+      // Individual 3D keycap rows
+      const rows = 5;
+      const cols = 13;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const isSpace = r === rows - 1 && c >= 4 && c <= 8;
+          if (r === rows - 1 && c > 4 && c <= 8) continue;
+          const kw = isSpace ? 0.96 : 0.175;
+          const kx = isSpace ? 0 : -1.2 + c * 0.2;
+          const kz = 0.2 + r * 0.18;
+          const keyMesh = new THREE.Mesh(new THREE.BoxGeometry(kw, 0.018, 0.145), keyMat);
+          keyMesh.position.set(kx, -0.61, kz);
+          group.add(keyMesh);
+        }
+      }
+
+      // Glass trackpad
+      const trackpad = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.008, 0.72), trackpadMat);
+      trackpad.position.set(0, -0.615, 1.54);
+      group.add(trackpad);
     }
   }, [deviceType, deviceFinish, sourceCanvas]);
 
@@ -266,35 +437,65 @@ export const Mockup3DStudio: React.FC<{
   const controls = (
     <>
       <ControlSection title="3D Device Model">
-        <div className="grid grid-cols-2 gap-1.5 mb-2">
-          {(['phone', 'laptop'] as const).map((d) => (
+        <div className="grid grid-cols-3 gap-1.5 mb-2">
+          {(
+            [
+              { id: 'phone', label: 'iPhone' },
+              { id: 'laptop', label: 'MacBook' },
+              { id: 'tablet', label: 'iPad' },
+            ] as const
+          ).map((d) => (
             <button
-              key={d}
+              key={d.id}
               type="button"
-              onClick={() => setDeviceType(d)}
-              className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
-                deviceType === d
+              onClick={() => setDeviceType(d.id)}
+              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+                deviceType === d.id
                   ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
-              3D {d}
+              {d.label}
             </button>
           ))}
         </div>
-        <div className="grid grid-cols-3 gap-1">
-          {(['dark', 'light', 'lavender'] as const).map((f) => (
+        <div className="grid grid-cols-4 gap-1">
+          {(['dark', 'light', 'titanium', 'lavender'] as const).map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setDeviceFinish(f)}
-              className={`py-1 rounded-lg text-[11px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
                 deviceFinish === f
                   ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
               {f}
+            </button>
+          ))}
+        </div>
+      </ControlSection>
+
+      <ControlSection title="Camera Presets">
+        <div className="grid grid-cols-4 gap-1">
+          {[
+            { label: 'Left', y: -24, x: 8 },
+            { label: 'Front', y: 0, x: 4 },
+            { label: 'Right', y: 24, x: 8 },
+            { label: 'Tilt', y: -16, x: 20 },
+          ].map((cam) => (
+            <button
+              key={cam.label}
+              type="button"
+              onClick={() => {
+                setAutoSpin(false);
+                setRotY(cam.y);
+                setRotX(cam.x);
+              }}
+              className="py-1 rounded-lg text-[10px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-mint)]"
+            >
+              {cam.label}
             </button>
           ))}
         </div>
