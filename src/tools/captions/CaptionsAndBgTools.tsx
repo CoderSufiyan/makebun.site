@@ -35,8 +35,9 @@ export const BackgroundTool: React.FC<{
   const isReplacer = tool.id === 'background-replacer';
 
   const [source, setSource] = useState<HTMLCanvasElement | null>(null);
-  const [tolerance, setTolerance] = useState(38);
+  const [tolerance, setTolerance] = useState(32);
   const [feather, setFeather] = useState(12);
+  const [edgeConnected, setEdgeConnected] = useState(true);
   const [targetColor, setTargetColor] = useState<[number, number, number]>([255, 255, 255]);
   const [backdropId, setBackdropId] = useState(
     isReplacer ? 'lavender-dream' : 'transparent'
@@ -94,26 +95,75 @@ export const BackgroundTool: React.FC<{
 
       const imgData = cctx.getImageData(0, 0, cutCanvas.width, cutCanvas.height);
       const data = imgData.data;
+      const w = cutCanvas.width;
+      const h = cutCanvas.height;
       const [tr, tg, tb] = targetColor;
       const maxDist = tolerance * 2.55;
       const featherSpan = Math.max(1, feather * 2.55);
 
-      for (let i = 0; i < data.length; i += 4) {
-        const dr = data[i] - tr;
-        const dg = data[i + 1] - tg;
-        const db = data[i + 2] - tb;
-        const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-        if (dist < maxDist) {
-          data[i + 3] = 0;
-        } else if (dist < maxDist + featherSpan) {
-          const alphaRatio = (dist - maxDist) / featherSpan;
-          data[i + 3] = Math.round(data[i + 3] * alphaRatio);
+      const colorDist = (idx: number) => {
+        const dr = data[idx] - tr;
+        const dg = data[idx + 1] - tg;
+        const db = data[idx + 2] - tb;
+        return Math.sqrt(0.3 * dr * dr + 0.59 * dg * dg + 0.11 * db * db) * 1.45;
+      };
+
+      if (edgeConnected) {
+        const total = w * h;
+        const visited = new Uint8Array(total);
+        const queue = new Int32Array(total);
+        let head = 0;
+        let tail = 0;
+
+        const tryPush = (x: number, y: number) => {
+          const p = y * w + x;
+          if (visited[p]) return;
+          visited[p] = 1;
+          if (colorDist(p * 4) < maxDist + featherSpan) {
+            queue[tail++] = p;
+          }
+        };
+
+        for (let x = 0; x < w; x++) {
+          tryPush(x, 0);
+          tryPush(x, h - 1);
+        }
+        for (let y = 1; y < h - 1; y++) {
+          tryPush(0, y);
+          tryPush(w - 1, y);
+        }
+
+        while (head < tail) {
+          const p = queue[head++];
+          const d = colorDist(p * 4);
+          if (d < maxDist) {
+            data[p * 4 + 3] = 0;
+          } else {
+            const alphaRatio = (d - maxDist) / featherSpan;
+            data[p * 4 + 3] = Math.round(data[p * 4 + 3] * alphaRatio);
+          }
+          const px = p % w;
+          const py = (p - px) / w;
+          if (px > 0) tryPush(px - 1, py);
+          if (px < w - 1) tryPush(px + 1, py);
+          if (py > 0) tryPush(px, py - 1);
+          if (py < h - 1) tryPush(px, py + 1);
+        }
+      } else {
+        for (let i = 0; i < data.length; i += 4) {
+          const dist = colorDist(i);
+          if (dist < maxDist) {
+            data[i + 3] = 0;
+          } else if (dist < maxDist + featherSpan) {
+            const alphaRatio = (dist - maxDist) / featherSpan;
+            data[i + 3] = Math.round(data[i + 3] * alphaRatio);
+          }
         }
       }
       cctx.putImageData(imgData, 0, 0);
       ctx.drawImage(cutCanvas, 0, 0);
     },
-    [source, targetColor, tolerance, feather, backdropId]
+    [source, targetColor, tolerance, feather, edgeConnected, backdropId]
   );
 
   useEffect(() => {
@@ -153,8 +203,28 @@ export const BackgroundTool: React.FC<{
             className="w-6 h-6 rounded-md border border-[#242424] shrink-0"
             style={{ backgroundColor: `rgb(${targetColor.join(',')})` }}
           />
-          <span>Click image to sample background</span>
+          <span className="flex-1">Click image to sample</span>
+          <button
+            type="button"
+            onClick={() => {
+              if (!source) return;
+              sampleCorner(source);
+              setStatusMessage('Auto-sampled outer corner color.');
+            }}
+            className="px-2 py-1 rounded-lg bg-[var(--bun-yellow)] text-[#171717] border border-[var(--bun-border)] text-[10px] font-bold"
+          >
+            Auto
+          </button>
         </div>
+        <label className="flex items-center gap-2 text-xs font-semibold mb-2 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={edgeConnected}
+            onChange={(e) => setEdgeConnected(e.target.checked)}
+            className="rounded"
+          />
+          Smart edge flood-fill (protects inner details)
+        </label>
         <RangeControl label="Tolerance" value={tolerance} min={5} max={100} unit="%" onChange={setTolerance} />
         <RangeControl label="Edge Feather" value={feather} min={0} max={40} unit="px" onChange={setFeather} />
       </ControlSection>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import JSZip from 'jszip';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
 import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
@@ -37,6 +38,8 @@ export const ImageCompressorTool: React.FC<{
   const [showCompare, setShowCompare] = useState(false);
   const [originalUrl, setOriginalUrl] = useState<string>('');
   const [compressedUrl, setCompressedUrl] = useState<string>('');
+  const [batchFiles, setBatchFiles] = useState<File[]>([]);
+  const [isBatchExporting, setIsBatchExporting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const handleUpload = async (file: File) => {
@@ -49,10 +52,24 @@ export const ImageCompressorTool: React.FC<{
       setSourceCanvas(off);
       setFileName(file.name.replace(/\.[a-z0-9]+$/i, ''));
       setOriginalBytes(file.size);
+      setBatchFiles([]);
       setStatusMessage(`Loaded ${file.name} (${formatFileSize(file.size)})`);
     } catch (e) {
       setStatusMessage(e instanceof Error ? e.message : 'Failed to load image');
     }
+  };
+
+  const handleBatchSelect = async (files: File[]) => {
+    const imgs = files.filter((f) => f.type.startsWith('image/'));
+    if (imgs.length === 0) return;
+    if (imgs.length === 1) {
+      await handleUpload(imgs[0]);
+      return;
+    }
+    setBatchFiles(imgs);
+    await handleUpload(imgs[0]);
+    setBatchFiles(imgs);
+    setStatusMessage(`Batch ready: ${imgs.length} images queued — click Download Batch (.zip).`);
   };
 
   useEffect(() => {
@@ -163,7 +180,39 @@ export const ImageCompressorTool: React.FC<{
     }
   };
 
-  const handleExport = () => {
+  const handleExport = async () => {
+    if (batchFiles.length > 1) {
+      setIsBatchExporting(true);
+      try {
+        const zip = new JSZip();
+        let totalIn = 0;
+        let totalOut = 0;
+        for (const f of batchFiles) {
+          totalIn += f.size;
+          const img = await loadImageFromFile(f);
+          const iw = img.naturalWidth || img.width;
+          const ih = img.naturalHeight || img.height;
+          const tw = Math.min(iw, maxWidth);
+          const th = Math.round((tw / iw) * ih);
+          const off = document.createElement('canvas');
+          off.width = tw;
+          off.height = th;
+          off.getContext('2d')?.drawImage(img, 0, 0, tw, th);
+          const blob = await canvasToBlob(off, format, quality / 100);
+          totalOut += blob.size;
+          const base = f.name.replace(/\.[a-z0-9]+$/i, '') || 'image';
+          zip.file(`${base}.${format}`, blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        downloadBlob(zipBlob, `makebun-batch-${batchFiles.length}-images.zip`);
+        setStatusMessage(
+          `Batch compressed ${batchFiles.length} images: ${formatFileSize(totalIn)} → ${formatFileSize(totalOut)}`
+        );
+      } finally {
+        setIsBatchExporting(false);
+      }
+      return;
+    }
     if (!compressedBlob) return;
     const outName = `${fileName}-compressed.${format}`;
     downloadBlob(compressedBlob, outName);
@@ -276,17 +325,26 @@ export const ImageCompressorTool: React.FC<{
       tool={tool}
       onBack={onBack}
       onUploadFile={(f) => void handleUpload(f)}
-      exportLabel={`Download ${format.toUpperCase()}`}
-      onExport={handleExport}
+      exportLabel={
+        batchFiles.length > 1
+          ? isBatchExporting
+            ? 'Zipping...'
+            : `Download ${batchFiles.length} (.zip)`
+          : `Download ${format.toUpperCase()}`
+      }
+      isExporting={isBatchExporting}
+      onExport={() => void handleExport()}
       statusMessage={statusMessage}
       controls={controls}
     >
       {!sourceCanvas ? (
         <ToolDropzoneCard
-          title="Drop an image to compress"
-          subtitle="Shrink PNG, JPEG, or WebP to an exact KB target with automatic EXIF & GPS stripping."
+          title="Drop 1 or 20+ images to compress"
+          subtitle="Shrink PNG, JPEG, or WebP to an exact KB target with automatic EXIF stripping — or drop multiple for Batch .zip."
           accept="image/*"
+          multiple
           onFileSelect={(f) => void handleUpload(f)}
+          onFilesSelect={(files) => void handleBatchSelect(files)}
           onUseSample={() => {
             setSourceCanvas(createSampleScreenshotCanvas());
             setFileName('sample-image');

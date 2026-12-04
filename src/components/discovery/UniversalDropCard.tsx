@@ -32,7 +32,7 @@ function detectToolsForFile(file: File): DetectedFile {
 
   if (type === 'application/pdf' || ext === 'pdf') {
     kindLabel = 'PDF Document';
-    ids = ['merge-pdf', 'split-pdf', 'compress-pdf', 'sign-pdf'];
+    ids = ['merge-pdf', 'pdf-to-images', 'split-pdf', 'sign-pdf'];
   } else if (type === 'image/svg+xml' || ext === 'svg') {
     kindLabel = 'SVG Vector';
     ids = ['favicon-pack-generator', 'logo-animator', 'screenshot-beautifier', 'gradient-text'];

@@ -29,6 +29,11 @@ const ImagesToPdfTool = lazy(() =>
     default: m.ImagesToPdfTool,
   }))
 );
+const PdfToImagesTool = lazy(() =>
+  import('@/tools/pdf/PdfToImagesTool').then((m) => ({
+    default: m.PdfToImagesTool,
+  }))
+);
 const VideoToAudioTool = lazy(() =>
   import('@/tools/video/VideoToAudioTool').then((m) => ({
     default: m.VideoToAudioTool,
@@ -657,6 +662,14 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'images-to-pdf':
         return (
           <ImagesToPdfTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-to-images':
+        return (
+          <PdfToImagesTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

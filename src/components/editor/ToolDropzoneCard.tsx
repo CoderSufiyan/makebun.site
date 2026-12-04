@@ -5,7 +5,9 @@ interface ToolDropzoneCardProps {
   title: string;
   subtitle: string;
   accept?: string;
+  multiple?: boolean;
   onFileSelect: (file: File) => void;
+  onFilesSelect?: (files: File[]) => void;
   onUseSample?: () => void;
   sampleLabel?: string;
 }
@@ -14,17 +16,28 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
   title,
   subtitle,
   accept = 'image/*',
+  multiple = false,
   onFileSelect,
+  onFilesSelect,
   onUseSample,
   sampleLabel = 'Try with sample image',
 }) => {
   const [isDragging, setIsDragging] = useState(false);
 
+  const handleFiles = (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+    const arr = Array.from(fileList);
+    if (multiple && onFilesSelect) {
+      onFilesSelect(arr);
+    } else {
+      onFileSelect(arr[0]);
+    }
+  };
+
   const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) onFileSelect(file);
+    handleFiles(e.dataTransfer.files);
   };
 
   return (
@@ -118,10 +131,10 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         <input
           type="file"
           accept={accept}
+          multiple={multiple}
           className="hidden"
           onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) onFileSelect(file);
+            handleFiles(e.target.files);
             e.target.value = '';
           }}
         />
