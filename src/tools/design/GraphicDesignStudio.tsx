@@ -8,6 +8,7 @@ import {
   FontAndAlignControls,
   FormatScaleControls,
   RangeControl,
+  TemplatePresetsBar,
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
@@ -270,6 +271,56 @@ export const GraphicDesignStudio: React.FC<{
 
   const controls = (
     <>
+      <TemplatePresetsBar
+        templates={[
+          {
+            label: 'Demo Night Poster',
+            apply: () => {
+              setStyle('neo-brutal');
+              setBackdropId('lavender-dream');
+              setBadge('FRIDAY · 7PM');
+              setTitle('CREATOR DEMO NIGHT');
+              setSubtitle('Live 5-minute lightning demos, snacks, and open studio.');
+              setFooter('Free Entry · makebun.site');
+            },
+          },
+          {
+            label: 'Minimal Cafe Menu',
+            apply: () => {
+              setStyle('editorial');
+              setBackdropId('warm-cream');
+              setBadge('FRESH DAILY');
+              setTitle('BUN & BREW');
+              setSubtitle('Matcha Latte — $5\nBrioche Bun — $4\nCold Brew — $4.50');
+              setFooter('Open 8am – 6pm');
+            },
+          },
+          {
+            label: 'Midnight Album',
+            apply: () => {
+              setStyle('bold-dark');
+              setBackdropId('midnight');
+              setBadge('DELUXE LP');
+              setTitle('NEON HORIZON');
+              setSubtitle('Side A: 01–06 · Side B: 07–12');
+              setFooter('STEREO · 33 RPM');
+            },
+          },
+          {
+            label: 'Official Certificate',
+            apply: () => {
+              setStyle('editorial');
+              setBackdropId('warm-cream');
+              setTextAlign('center');
+              setBadge('CERTIFICATE OF EXCELLENCE');
+              setTitle('Awarded to Alex Morgan');
+              setSubtitle('For outstanding achievement in Creative Design.');
+              setFooter('Dec 2026 · Makebun Academy');
+            },
+          },
+        ]}
+      />
+
       <ControlSection title="Design Style">
         <div className="grid grid-cols-3 gap-1">
           {(['neo-brutal', 'editorial', 'minimal', 'bold-dark', 'retro'] as DesignStyle[]).map((s) => (

@@ -194,3 +194,23 @@ export const FontAndAlignControls: React.FC<{
     </div>
   </div>
 );
+
+export const TemplatePresetsBar: React.FC<{
+  templates: { label: string; apply: () => void }[];
+}> = ({ templates }) => (
+  <ControlSection title="Ready-to-Use Templates">
+    <div className="grid grid-cols-2 gap-1.5">
+      {templates.map((tpl) => (
+        <button
+          key={tpl.label}
+          type="button"
+          onClick={tpl.apply}
+          className="py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FFE58F] hover:text-[#171717] transition-colors text-left truncate"
+          title={tpl.label}
+        >
+          ✦ {tpl.label}
+        </button>
+      ))}
+    </div>
+  </ControlSection>
+);

@@ -6,6 +6,7 @@ import {
   ControlSection,
   FormatScaleControls,
   RangeControl,
+  TemplatePresetsBar,
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
@@ -362,6 +363,57 @@ export const SocialGraphicStudio: React.FC<{
 
   const controls = (
     <>
+      <TemplatePresetsBar
+        templates={[
+          {
+            label: 'High-CTR Launch',
+            apply: () => {
+              setStyleId('creator-bold');
+              setBackdropId('sunset-pro');
+              setBadgeText('🔥 NO SIGNUP');
+              setHeadline('I Replaced 5 Paid Apps With 1 Free Site');
+              setSubtext('100% browser · zero watermarks');
+              setStickerEmoji('🚀');
+              setShowArrow(true);
+            },
+          },
+          {
+            label: 'Dark Tech Review',
+            apply: () => {
+              setStyleId('cyber');
+              setBackdropId('midnight');
+              setBadgeText('⚡ HONEST REVIEW');
+              setHeadline('Is Local AI Finally Fast Enough?');
+              setSubtext('Tested on M3 MacBook Air');
+              setStickerEmoji('🤯');
+              setShowArrow(true);
+            },
+          },
+          {
+            label: 'Founder Quote',
+            apply: () => {
+              setStyleId('brutalist');
+              setBackdropId('lavender-dream');
+              setBadgeText('✦ FOUNDER NOTE');
+              setHeadline('“Ship fast, keep it free, and let your product speak.”');
+              setSubtext('@heyysufiyan · makebun.site');
+              setShowArrow(false);
+            },
+          },
+          {
+            label: 'Minimal Editorial',
+            apply: () => {
+              setStyleId('editorial');
+              setBackdropId('warm-cream');
+              setBadgeText('NEW GUIDE');
+              setHeadline('Design Systems in 10 Minutes');
+              setSubtext('Typography · Grids · Color');
+              setShowArrow(false);
+            },
+          },
+        ]}
+      />
+
       <ControlSection title="Creative Style">
         <div className="grid grid-cols-2 gap-1.5">
           {CREATIVE_STYLES.map((s) => (

@@ -8,6 +8,7 @@ import {
   CustomGradientControls,
   FontAndAlignControls,
   RangeControl,
+  TemplatePresetsBar,
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
@@ -268,6 +269,44 @@ export const PresentationAndCarouselStudio: React.FC<{
 
   const controls = (
     <>
+      <TemplatePresetsBar
+        templates={[
+          {
+            label: 'Startup Pitch Deck',
+            apply: () => {
+              setSlides([
+                { id: 'p1', title: 'The Problem', body: 'Creative tools cost $30–$60/mo and lock exports behind paywalls.', backdropId: 'peach-sunrise' },
+                { id: 'p2', title: 'Our Solution', body: 'Makebun: 119 browser-local creative tools with zero signup.', backdropId: 'lavender-dream' },
+                { id: 'p3', title: 'Traction & Privacy', body: '0 server uploads · 100% client-side WebGPU, Canvas & WebCodecs.', backdropId: 'mint-breeze' },
+              ]);
+              setActiveIndex(0);
+            },
+          },
+          {
+            label: '5-Slide IG Carousel',
+            apply: () => {
+              setSlides([
+                { id: 'c1', title: '5 Free Tools Creators Love', body: 'Save this post for your next launch →', backdropId: 'berry-pop' },
+                { id: 'c2', title: '01 · Screenshot Beautifier', body: 'Wrap UI captures in frames, gradients, and 3D tilt.', backdropId: 'lavender-dream' },
+                { id: 'c3', title: '02 · Local AI Bg Remover', body: 'Remove backgrounds in-browser without uploading photos.', backdropId: 'mint-breeze' },
+                { id: 'c4', title: '03 · Product Launch Reel', body: 'Export 4-scene launch videos as GIF or WebM.', backdropId: 'peach-sunrise' },
+              ]);
+              setActiveIndex(0);
+            },
+          },
+          {
+            label: 'Class Project Deck',
+            apply: () => {
+              setSlides([
+                { id: 's1', title: 'Local-First Software', body: 'A deep dive into browser-native creative computing.', backdropId: 'mint-breeze' },
+                { id: 's2', title: 'Key Architecture', body: 'IndexedDB persistence + Canvas 2D + WebAssembly.', backdropId: 'warm-cream' },
+              ]);
+              setActiveIndex(0);
+            },
+          },
+        ]}
+      />
+
       <ControlSection title={`Slides (${slides.length})`}>
         <div className="flex flex-wrap gap-1.5">
           {slides.map((s, idx) => (
