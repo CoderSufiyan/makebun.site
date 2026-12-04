@@ -207,8 +207,10 @@ export function App() {
       handleExitTool();
     }
     setActiveView(view);
-    if (view === 'templates' || view === 'collections') {
+    if (view === 'templates') {
       handleNavigateSection('templates-section');
+    } else if (view === 'studios') {
+      handleNavigateSection('studios-section');
     } else if (view === 'projects') {
       handleNavigateSection('projects-section');
     } else if (view !== 'explore') {
@@ -260,6 +262,7 @@ export function App() {
         <Sidebar
           activeView={activeEditorTool ? activeEditorTool.category : activeView}
           onSelectView={handleSidebarSelect}
+          onSelectTool={(t) => handleSelectTool(t)}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           mobileOpen={mobileMenuOpen}
