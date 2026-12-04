@@ -87,4 +87,10 @@ export const EXPANDED_50_TOOLS: ToolDefinition[] = [
   makeTool('audio-fade-and-speed', 'Audio Speed & Fade Studio', 'Change audio playback speed and apply smooth fade-in/fade-out WAV exports.', 'audio', 'sky', 'Headphones', ['WAV'], ['fade', 'speed']),
   makeTool('podcast-audiogram-maker', 'Podcast Audiogram Maker', 'Turn episode titles and animated waveforms into shareable WebM clips.', 'audio', 'sky', 'Mic', ['WebM'], ['audiogram', 'podcast']),
   makeTool('sticky-notes-board', 'Sticky Notes Board', 'Organize brainstorming ideas onto tilted colorful sticky notes.', 'graphic-design', 'peach', 'Layers', ['PNG'], ['brainstorm', 'notes']),
+
+  // 4 Local AI Studio tools (Transformers.js on-device)
+  makeTool('ai-background-removal', 'AI Neural Background Remover', 'Run MODNet neural segmentation locally in your browser for clean hair & subject cutouts.', 'ai-tools', 'sky', 'Cpu', ['PNG'], ['neural', 'ai cutout', 'modnet']),
+  makeTool('ai-whisper-transcribe', 'AI Whisper Transcription', 'Transcribe MP3, WAV, or MP4 files offline in-browser with Whisper ONNX.', 'ai-tools', 'sky', 'Mic', ['TXT'], ['whisper', 'offline speech']),
+  makeTool('ai-object-detection', 'AI Object Detector & Auto-Blur', 'Detect people and objects locally with DETR and optionally auto-blur them.', 'ai-tools', 'sky', 'EyeOff', ['PNG'], ['object detection', 'face blur']),
+  makeTool('ai-image-classifier', 'AI Image Classifier', 'Classify photos and generate top-5 confidence tags 100% locally with ViT.', 'ai-tools', 'sky', 'Sparkles', ['PNG'], ['tag image', 'vit']),
 ];

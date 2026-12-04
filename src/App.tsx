@@ -94,6 +94,25 @@ export function App() {
     saveTheme(theme);
   }, [theme]);
 
+  // Dynamic SEO title & meta description per active tool route
+  useEffect(() => {
+    const descMeta = document.querySelector('meta[name="description"]');
+    if (activeEditorTool) {
+      document.title = `${activeEditorTool.name}: Free Browser Tool · Makebun`;
+      if (descMeta) {
+        descMeta.setAttribute('content', activeEditorTool.description);
+      }
+    } else {
+      document.title = 'Makebun: One creative studio. A world of tools.';
+      if (descMeta) {
+        descMeta.setAttribute(
+          'content',
+          'Make cool stuff. For free. Create videos, animations, designs, presentations, mockups and more — all in your browser.'
+        );
+      }
+    }
+  }, [activeEditorTool]);
+
   // Global Cmd/Ctrl + K and Cmd/Ctrl + O shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

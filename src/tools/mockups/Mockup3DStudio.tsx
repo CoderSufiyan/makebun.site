@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+import * as THREE from 'three';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
 import {
@@ -9,7 +10,6 @@ import {
 import {
   BACKDROP_PRESETS,
   createSampleScreenshotCanvas,
-  drawRoundedRectPath,
   paintBackdrop,
 } from '@/engines/canvas-engine/canvasHelpers';
 import {
@@ -27,21 +27,32 @@ export const Mockup3DStudio: React.FC<{
   initialFile?: File | null;
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const sceneRef = useRef<THREE.Scene | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const deviceGroupRef = useRef<THREE.Group | null>(null);
+  const screenMatRef = useRef<THREE.MeshBasicMaterial | null>(null);
+  const bodyMatRef = useRef<THREE.MeshStandardMaterial | null>(null);
+
   const isAnimated = tool.id === 'animated-device-mockup';
 
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
+  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement>(() =>
     createSampleScreenshotCanvas()
   );
+  const [deviceType, setDeviceType] = useState<'phone' | 'laptop'>('phone');
+  const [deviceFinish, setDeviceFinish] = useState<'dark' | 'light' | 'lavender'>('dark');
   const [backdropId, setBackdropId] = useState('lavender-dream');
-  const [tiltDeg, setTiltDeg] = useState(14);
-  const [skewDeg, setSkewDeg] = useState(-8);
-  const [deviceFinish, setDeviceFinish] = useState<'dark' | 'light'>('dark');
+  const [rotY, setRotY] = useState(-18);
+  const [rotX, setRotX] = useState(8);
+  const [autoSpin, setAutoSpin] = useState(isAnimated);
   const [exportFmt, setExportFmt] = useState<'png' | 'gif' | 'webm'>(
     isAnimated ? 'gif' : 'png'
   );
   const [isExporting, setIsExporting] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [statusMessage, setStatusMessage] = useState<string | null>(
+    'Drag on the 3D scene or use sliders to orbit.'
+  );
 
   const handleUpload = async (file: File) => {
     try {
@@ -50,8 +61,8 @@ export const Mockup3DStudio: React.FC<{
       off.width = img.naturalWidth || img.width;
       off.height = img.naturalHeight || img.height;
       off.getContext('2d')?.drawImage(img, 0, 0);
-      setSource(off);
-      setStatusMessage(`Loaded ${file.name}`);
+      setSourceCanvas(off);
+      setStatusMessage(`Applied ${file.name} to 3D screen`);
     } catch (e) {
       setStatusMessage(e instanceof Error ? e.message : 'Failed to load image');
     }
@@ -63,7 +74,137 @@ export const Mockup3DStudio: React.FC<{
     }
   }, [initialFile]);
 
-  const renderFrame = useCallback(
+  // Initialize Three.js Scene once
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const w = 960;
+    const h = 600;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+    camera.position.set(0, 0.15, 6.2);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      preserveDrawingBuffer: true,
+    });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.domElement.className = 'w-full h-full object-contain rounded-xl';
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    // Studio Lighting
+    const ambient = new THREE.AmbientLight(0xffffff, 1.3);
+    scene.add(ambient);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(4, 6, 5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0xc9a7f5, 1.5);
+    rimLight.position.set(-5, -2, -4);
+    scene.add(rimLight);
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    rendererRef.current = renderer;
+    sceneRef.current = scene;
+    cameraRef.current = camera;
+    deviceGroupRef.current = group;
+
+    return () => {
+      renderer.dispose();
+    };
+  }, []);
+
+  // Rebuild 3D geometry when deviceType or finish changes
+  useEffect(() => {
+    const group = deviceGroupRef.current;
+    if (!group) return;
+    while (group.children.length > 0) {
+      group.remove(group.children[0]);
+    }
+
+    const bodyColor =
+      deviceFinish === 'dark'
+        ? 0x1c1b22
+        : deviceFinish === 'lavender'
+          ? 0xc9a7f5
+          : 0xe6e3dc;
+
+    const bodyMat = new THREE.MeshStandardMaterial({
+      color: bodyColor,
+      metalness: 0.45,
+      roughness: 0.28,
+    });
+    bodyMatRef.current = bodyMat;
+
+    const tex = new THREE.CanvasTexture(sourceCanvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const screenMat = new THREE.MeshBasicMaterial({ map: tex });
+    screenMatRef.current = screenMat;
+
+    if (deviceType === 'phone') {
+      const bodyGeo = new THREE.BoxGeometry(1.75, 3.55, 0.18);
+      const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+      group.add(bodyMesh);
+
+      const screenGeo = new THREE.PlaneGeometry(1.58, 3.35);
+      const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+      screenMesh.position.z = 0.095;
+      group.add(screenMesh);
+    } else {
+      // Laptop screen lid
+      const lidGeo = new THREE.BoxGeometry(3.4, 2.15, 0.1);
+      const lidMesh = new THREE.Mesh(lidGeo, bodyMat);
+      lidMesh.position.y = 0.4;
+      group.add(lidMesh);
+
+      const screenGeo = new THREE.PlaneGeometry(3.18, 1.96);
+      const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+      screenMesh.position.set(0, 0.4, 0.055);
+      group.add(screenMesh);
+
+      // Laptop keyboard base
+      const baseGeo = new THREE.BoxGeometry(3.55, 0.1, 2.2);
+      const baseMesh = new THREE.Mesh(baseGeo, bodyMat);
+      baseMesh.position.set(0, -0.7, 1.05);
+      group.add(baseMesh);
+    }
+  }, [deviceType, deviceFinish, sourceCanvas]);
+
+  // Render loop
+  useEffect(() => {
+    let raf = 0;
+    const start = performance.now();
+
+    const renderLoop = (now: number) => {
+      const renderer = rendererRef.current;
+      const scene = sceneRef.current;
+      const camera = cameraRef.current;
+      const group = deviceGroupRef.current;
+      if (renderer && scene && camera && group) {
+        if (autoSpin) {
+          const t = ((now - start) % 4500) / 4500;
+          group.rotation.y = ((rotY * Math.PI) / 180) + Math.sin(t * Math.PI * 2) * 0.45;
+          group.rotation.x = ((rotX * Math.PI) / 180) + Math.cos(t * Math.PI * 2) * 0.08;
+          group.position.y = Math.sin(t * Math.PI * 2) * 0.12;
+        } else {
+          group.rotation.y = (rotY * Math.PI) / 180;
+          group.rotation.x = (rotX * Math.PI) / 180;
+          group.position.y = 0;
+        }
+        renderer.render(scene, camera);
+      }
+      raf = requestAnimationFrame(renderLoop);
+    };
+    raf = requestAnimationFrame(renderLoop);
+    return () => cancelAnimationFrame(raf);
+  }, [autoSpin, rotX, rotY]);
+
+  const compositeFrame = useCallback(
     (ctx: CanvasRenderingContext2D, progress: number) => {
       const w = 960;
       const h = 600;
@@ -71,105 +212,21 @@ export const Mockup3DStudio: React.FC<{
         BACKDROP_PRESETS.find((b) => b.id === backdropId) ?? BACKDROP_PRESETS[0];
       paintBackdrop(ctx, w, h, backdrop);
 
-      const angleOffset = isAnimated ? Math.sin(progress * Math.PI * 2) * 10 : 0;
-      const floatY = isAnimated ? Math.cos(progress * Math.PI * 2) * 14 : 0;
-      const curTilt = ((tiltDeg + angleOffset) * Math.PI) / 180;
-      const curSkew = (skewDeg * Math.PI) / 180;
-
-      const phoneW = 240;
-      const phoneH = 470;
-
-      ctx.save();
-      ctx.translate(w / 2, h / 2 + floatY);
-      ctx.transform(
-        Math.cos(curTilt),
-        Math.sin(curSkew) * 0.35,
-        -Math.sin(curTilt) * 0.2,
-        1,
-        0,
-        0
-      );
-
-      // 3D Extruded edge thickness
-      const depth = 16;
-      for (let d = depth; d >= 1; d--) {
-        drawRoundedRectPath(
-          ctx,
-          -phoneW / 2 - d * 0.8,
-          -phoneH / 2 + d * 0.4,
-          phoneW,
-          phoneH,
-          36
-        );
-        ctx.fillStyle = deviceFinish === 'dark' ? '#2E2B38' : '#C5C0B6';
-        ctx.fill();
+      const renderer = rendererRef.current;
+      const scene = sceneRef.current;
+      const camera = cameraRef.current;
+      const group = deviceGroupRef.current;
+      if (renderer && scene && camera && group) {
+        if (exportFmt !== 'png') {
+          group.rotation.y = ((rotY * Math.PI) / 180) + Math.sin(progress * Math.PI * 2) * 0.45;
+          group.rotation.x = ((rotX * Math.PI) / 180) + Math.cos(progress * Math.PI * 2) * 0.08;
+        }
+        renderer.render(scene, camera);
+        ctx.drawImage(renderer.domElement, 0, 0, w, h);
       }
-
-      // Shadow
-      ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.38)';
-      ctx.shadowBlur = 36;
-      ctx.shadowOffsetY = 24;
-      drawRoundedRectPath(ctx, -phoneW / 2, -phoneH / 2, phoneW, phoneH, 36);
-      ctx.fillStyle = deviceFinish === 'dark' ? '#17161B' : '#F3F1EC';
-      ctx.fill();
-      ctx.restore();
-
-      // Screen
-      const bezel = 12;
-      const sw = phoneW - bezel * 2;
-      const sh = phoneH - bezel * 2;
-      ctx.save();
-      drawRoundedRectPath(ctx, -sw / 2, -sh / 2, sw, sh, 26);
-      ctx.clip();
-      const s = Math.max(sw / source.width, sh / source.height);
-      ctx.drawImage(
-        source,
-        (-source.width * s) / 2,
-        (-source.height * s) / 2,
-        source.width * s,
-        source.height * s
-      );
-
-      // Specular reflection sheen
-      const sheen = ctx.createLinearGradient(-sw / 2, -sh / 2, sw / 2, sh / 2);
-      sheen.addColorStop(0, 'rgba(255,255,255,0.18)');
-      sheen.addColorStop(0.45, 'rgba(255,255,255,0)');
-      ctx.fillStyle = sheen;
-      ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-      ctx.restore();
-
-      // Dynamic Island
-      drawRoundedRectPath(ctx, -36, -sh / 2 + 10, 72, 18, 9);
-      ctx.fillStyle = '#111';
-      ctx.fill();
-
-      ctx.restore();
     },
-    [backdropId, isAnimated, tiltDeg, skewDeg, deviceFinish, source]
+    [backdropId, exportFmt, rotX, rotY]
   );
-
-  useEffect(() => {
-    const c = canvasRef.current;
-    if (!c) return;
-    c.width = 960;
-    c.height = 600;
-    const ctx = c.getContext('2d')!;
-
-    if (!isAnimated) {
-      renderFrame(ctx, 0);
-      return;
-    }
-
-    let raf = 0;
-    const start = performance.now();
-    const loop = (now: number) => {
-      renderFrame(ctx, ((now - start) % 3500) / 3500);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [renderFrame, isAnimated]);
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -178,9 +235,9 @@ export const Mockup3DStudio: React.FC<{
         const off = document.createElement('canvas');
         off.width = 960;
         off.height = 600;
-        renderFrame(off.getContext('2d')!, 0);
+        compositeFrame(off.getContext('2d')!, 0);
         const res = await exportCanvasImage(off, tool.slug, 'png');
-        setStatusMessage(`Exported ${res.filename} (${formatFileSize(res.sizeBytes)})`);
+        setStatusMessage(`Exported 3D ${res.filename} (${formatFileSize(res.sizeBytes)})`);
         return;
       }
 
@@ -188,10 +245,9 @@ export const Mockup3DStudio: React.FC<{
         width: 960,
         height: 600,
         fps: exportFmt === 'gif' ? 20 : 30,
-        durationMs: 3500,
-        renderFrame: (ctx: CanvasRenderingContext2D, p: number) => renderFrame(ctx, p),
-        onProgress: (pct: number) =>
-          setStatusMessage(`Encoding ${exportFmt.toUpperCase()}... ${pct}%`),
+        durationMs: 3600,
+        renderFrame: compositeFrame,
+        onProgress: (p: number) => setStatusMessage(`Encoding 3D ${exportFmt.toUpperCase()}... ${p}%`),
       };
       if (exportFmt === 'gif') {
         const res = await exportAnimatedGif(opts, tool.slug);
@@ -205,31 +261,63 @@ export const Mockup3DStudio: React.FC<{
     }
   };
 
+  const draggingRef = useRef<{ x: number; y: number } | null>(null);
+
   const controls = (
     <>
-      <ControlSection title="Backdrop">
-        <BackdropPicker value={backdropId} onChange={setBackdropId} />
-      </ControlSection>
-      <ControlSection title="3D Perspective">
-        <RangeControl label="Tilt Angle" value={tiltDeg} min={-30} max={30} unit="°" onChange={setTiltDeg} />
-        <RangeControl label="Perspective Skew" value={skewDeg} min={-25} max={25} unit="°" onChange={setSkewDeg} />
-        <div className="grid grid-cols-2 gap-2 pt-1">
-          {(['dark', 'light'] as const).map((f) => (
+      <ControlSection title="3D Device Model">
+        <div className="grid grid-cols-2 gap-1.5 mb-2">
+          {(['phone', 'laptop'] as const).map((d) => (
+            <button
+              key={d}
+              type="button"
+              onClick={() => setDeviceType(d)}
+              className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+                deviceType === d
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              3D {d}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-3 gap-1">
+          {(['dark', 'light', 'lavender'] as const).map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setDeviceFinish(f)}
-              className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-lg text-[11px] font-bold capitalize border-[1.5px] ${
                 deviceFinish === f
                   ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
-              {f === 'dark' ? 'Obsidian' : 'Titanium'}
+              {f}
             </button>
           ))}
         </div>
       </ControlSection>
+
+      <ControlSection title="Backdrop">
+        <BackdropPicker value={backdropId} onChange={setBackdropId} />
+      </ControlSection>
+
+      <ControlSection title="3D Orbit & Animation">
+        <RangeControl label="Yaw (Y)" value={rotY} min={-60} max={60} unit="°" onChange={setRotY} />
+        <RangeControl label="Pitch (X)" value={rotX} min={-35} max={35} unit="°" onChange={setRotX} />
+        <label className="flex items-center gap-2 text-xs font-semibold pt-1 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={autoSpin}
+            onChange={(e) => setAutoSpin(e.target.checked)}
+            className="accent-[#C9A7F5]"
+          />
+          Auto-orbit animation
+        </label>
+      </ControlSection>
+
       <ControlSection title="Export Format">
         <div className="grid grid-cols-3 gap-1.5">
           {(['png', 'gif', 'webm'] as const).map((fmt) => (
@@ -256,15 +344,34 @@ export const Mockup3DStudio: React.FC<{
       tool={tool}
       onBack={onBack}
       onUploadFile={(f) => void handleUpload(f)}
-      exportLabel={`Export ${exportFmt.toUpperCase()}`}
+      exportLabel={`Export 3D ${exportFmt.toUpperCase()}`}
       isExporting={isExporting}
       onExport={() => void handleExport()}
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+      <div
+        ref={containerRef}
+        onPointerDown={(e) => {
+          draggingRef.current = { x: e.clientX, y: e.clientY };
+        }}
+        onPointerMove={(e) => {
+          if (!draggingRef.current) return;
+          const dx = e.clientX - draggingRef.current.x;
+          const dy = e.clientY - draggingRef.current.y;
+          draggingRef.current = { x: e.clientX, y: e.clientY };
+          setRotY((r) => Math.max(-75, Math.min(75, Math.round(r + dx * 0.4))));
+          setRotX((r) => Math.max(-45, Math.min(45, Math.round(r + dy * 0.4))));
+        }}
+        onPointerUp={() => {
+          draggingRef.current = null;
+        }}
+        style={{
+          background:
+            BACKDROP_PRESETS.find((b) => b.id === backdropId)?.previewCss ??
+            '#E8DAFA',
+        }}
+        className="w-full max-w-3xl aspect-[16/10] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-grab active:cursor-grabbing overflow-hidden"
       />
     </EditorShell>
   );

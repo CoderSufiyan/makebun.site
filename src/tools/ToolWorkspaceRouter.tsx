@@ -183,6 +183,11 @@ const AudioExpansionStudio = lazy(() =>
     default: m.AudioExpansionStudio,
   }))
 );
+const LocalAiStudioTools = lazy(() =>
+  import('@/tools/ai/LocalAiStudioTools').then((m) => ({
+    default: m.LocalAiStudioTools,
+  }))
+);
 
 export const WORKING_TOOL_IDS = new Set([
   ...EXPANDED_50_TOOLS.map((t) => t.id),
@@ -544,6 +549,17 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'podcast-audiogram-maker':
         return (
           <AudioExpansionStudio
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'ai-background-removal':
+      case 'ai-whisper-transcribe':
+      case 'ai-object-detection':
+      case 'ai-image-classifier':
+        return (
+          <LocalAiStudioTools
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}
