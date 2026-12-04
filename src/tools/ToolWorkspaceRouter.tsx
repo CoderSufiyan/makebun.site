@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { BunMascot } from '@/components/mascot/BunMascot';
+import { EXPANDED_50_TOOLS } from '@/data/expandedTools50';
 
 const BeautifierAndMockupStudio = lazy(() =>
   import('@/tools/screenshots/BeautifierAndMockupStudio').then((m) => ({
@@ -127,8 +128,64 @@ const ImageEffectsStudio = lazy(() =>
     default: m.ImageEffectsStudio,
   }))
 );
+const GraphicDesignStudio = lazy(() =>
+  import('@/tools/design/GraphicDesignStudio').then((m) => ({
+    default: m.GraphicDesignStudio,
+  }))
+);
+const SocialAndCommerceStudio = lazy(() =>
+  import('@/tools/social/SocialAndCommerceStudio').then((m) => ({
+    default: m.SocialAndCommerceStudio,
+  }))
+);
+const CreativeGeneratorsStudio = lazy(() =>
+  import('@/tools/brand/CreativeGeneratorsStudio').then((m) => ({
+    default: m.CreativeGeneratorsStudio,
+  }))
+);
+const CodeScreenshotTool = lazy(() =>
+  import('@/tools/creative/ProCanvasAndHtmlTools').then((m) => ({
+    default: m.CodeScreenshotTool,
+  }))
+);
+const InteractiveHtmlDemoTool = lazy(() =>
+  import('@/tools/creative/ProCanvasAndHtmlTools').then((m) => ({
+    default: m.InteractiveHtmlDemoTool,
+  }))
+);
+const TeleprompterTool = lazy(() =>
+  import('@/tools/creative/ProCanvasAndHtmlTools').then((m) => ({
+    default: m.TeleprompterTool,
+  }))
+);
+const DiagramAndNotesStudio = lazy(() =>
+  import('@/tools/creative/ProCanvasAndHtmlTools').then((m) => ({
+    default: m.DiagramAndNotesStudio,
+  }))
+);
+const AnimatedCounterTool = lazy(() =>
+  import('@/tools/creative/MediaEffectsExpansionTools').then((m) => ({
+    default: m.AnimatedCounterTool,
+  }))
+);
+const VideoFrameAndLoopTool = lazy(() =>
+  import('@/tools/creative/MediaEffectsExpansionTools').then((m) => ({
+    default: m.VideoFrameAndLoopTool,
+  }))
+);
+const PhotoRetouchAndHalftoneTool = lazy(() =>
+  import('@/tools/creative/MediaEffectsExpansionTools').then((m) => ({
+    default: m.PhotoRetouchAndHalftoneTool,
+  }))
+);
+const AudioExpansionStudio = lazy(() =>
+  import('@/tools/creative/MediaEffectsExpansionTools').then((m) => ({
+    default: m.AudioExpansionStudio,
+  }))
+);
 
 export const WORKING_TOOL_IDS = new Set([
+  ...EXPANDED_50_TOOLS.map((t) => t.id),
   'screenshot-beautifier',
   'screenshot-blur',
   'screenshot-annotations',
@@ -396,6 +453,97 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'duotone-effects':
         return (
           <ImageEffectsStudio
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'poster-maker':
+      case 'flyer-maker':
+      case 'banner-designer':
+      case 'business-card-maker':
+      case 'invitation-maker':
+      case 'greeting-cards':
+      case 'certificate-maker':
+      case 'menu-designer':
+      case 'magazine-cover-maker':
+      case 'book-cover-maker':
+      case 'album-cover-maker':
+      case 'wallpaper-generator':
+        return (
+          <GraphicDesignStudio
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'youtube-banner-maker':
+      case 'x-post-designer':
+      case 'x-header-maker':
+      case 'linkedin-banner-maker':
+      case 'facebook-cover-maker':
+      case 'pinterest-pin-maker':
+      case 'meme-generator':
+      case 'product-card-maker':
+      case 'pricing-card-maker':
+      case 'sale-announcement-maker':
+      case 'testimonial-card-maker':
+      case 'newsletter-graphic-maker':
+        return (
+          <SocialAndCommerceStudio
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'monogram-generator':
+      case 'gradient-palettes':
+      case 'font-pairing-preview':
+      case 'email-signature-maker':
+      case 'color-contrast-checker':
+      case 'neon-text-generator':
+      case 'curved-text-generator':
+      case 'word-cloud-maker':
+      case 'noise-texture-generator':
+      case 'geometric-pattern-maker':
+      case 'confetti-burst-maker':
+      case 'abstract-waves-maker':
+        return <CreativeGeneratorsStudio tool={tool} onBack={onBack} />;
+      case 'code-screenshot-beautifier':
+        return <CodeScreenshotTool tool={tool} onBack={onBack} />;
+      case 'interactive-html-demo':
+        return <InteractiveHtmlDemoTool tool={tool} onBack={onBack} />;
+      case 'teleprompter':
+        return <TeleprompterTool tool={tool} onBack={onBack} />;
+      case 'flowchart-maker':
+      case 'timeline-maker':
+      case 'radar-chart-maker':
+      case 'sticky-notes-board':
+        return <DiagramAndNotesStudio tool={tool} onBack={onBack} />;
+      case 'animated-counter-maker':
+        return <AnimatedCounterTool tool={tool} onBack={onBack} />;
+      case 'video-frame-extractor':
+      case 'gif-speed-and-reverse':
+        return (
+          <VideoFrameAndLoopTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'halftone-effect':
+      case 'image-blur-and-sharpen':
+        return (
+          <PhotoRetouchAndHalftoneTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'audio-fade-and-speed':
+      case 'podcast-audiogram-maker':
+        return (
+          <AudioExpansionStudio
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

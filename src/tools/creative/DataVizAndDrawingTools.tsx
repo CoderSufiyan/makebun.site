@@ -32,6 +32,9 @@ export const ChartStudioTool: React.FC<{
       : 'Jan, 120\nFeb, 190\nMar, 280\nApr, 410\nMay, 590'
   );
   const [isDonut, setIsDonut] = useState(true);
+  const [chartType, setChartType] = useState<'bar' | 'line' | 'area'>('bar');
+  const [showGrid, setShowGrid] = useState(true);
+  const [darkTheme, setDarkTheme] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const parsedRows = csvText
@@ -46,10 +49,12 @@ export const ChartStudioTool: React.FC<{
     canvas.width = 960;
     canvas.height = 540;
     const ctx = canvas.getContext('2d')!;
-    ctx.fillStyle = '#FAF7F2';
+    const bg = darkTheme ? '#17161B' : '#FAF7F2';
+    const fg = darkTheme ? '#F7F4ED' : '#171717';
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, 960, 540);
 
-    ctx.fillStyle = '#171717';
+    ctx.fillStyle = fg;
     ctx.font = '900 32px "Bricolage Grotesque", sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(title, 56, 64);
@@ -111,34 +116,87 @@ export const ChartStudioTool: React.FC<{
       const slotW = (960 - padL - padR) / parsedRows.length;
       const barW = Math.min(84, slotW * 0.62);
 
+      // Gridlines
+      if (showGrid) {
+        ctx.strokeStyle = darkTheme ? 'rgba(255,255,255,0.1)' : 'rgba(36,36,36,0.1)';
+        ctx.lineWidth = 1.5;
+        for (let g = 1; g <= 4; g++) {
+          const gy = baseY - (chartH * g) / 4;
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(960 - padR, gy);
+          ctx.stroke();
+        }
+      }
+
       // Baseline
-      ctx.strokeStyle = '#242424';
+      ctx.strokeStyle = fg;
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(padL, baseY);
       ctx.lineTo(960 - padR, baseY);
       ctx.stroke();
 
-      parsedRows.forEach((row, idx) => {
-        const bh = (row.value / maxVal) * chartH;
-        const bx = padL + idx * slotW + (slotW - barW) / 2;
-        const by = baseY - bh;
+      if (chartType === 'line' || chartType === 'area') {
+        const pts = parsedRows.map((row, idx) => ({
+          x: padL + idx * slotW + slotW / 2,
+          y: baseY - (row.value / maxVal) * chartH,
+          row,
+        }));
 
-        drawRoundedRectPath(ctx, bx, by, barW, bh, 12);
-        ctx.fillStyle = CHART_COLORS[idx % CHART_COLORS.length];
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#242424';
+        if (chartType === 'area') {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, baseY);
+          pts.forEach((p) => ctx.lineTo(p.x, p.y));
+          ctx.lineTo(pts[pts.length - 1].x, baseY);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(201, 167, 245, 0.45)';
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = '#C9A7F5';
+        ctx.lineWidth = 5;
         ctx.stroke();
 
-        ctx.fillStyle = '#171717';
-        ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(String(row.value), bx + barW / 2, by - 10);
-        ctx.fillText(row.label, bx + barW / 2, baseY + 26);
-      });
+        pts.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFE58F';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#242424';
+          ctx.stroke();
+
+          ctx.fillStyle = fg;
+          ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(p.row.value), p.x, p.y - 16);
+          ctx.fillText(p.row.label, p.x, baseY + 26);
+        });
+      } else {
+        parsedRows.forEach((row, idx) => {
+          const bh = (row.value / maxVal) * chartH;
+          const bx = padL + idx * slotW + (slotW - barW) / 2;
+          const by = baseY - bh;
+
+          drawRoundedRectPath(ctx, bx, by, barW, bh, 12);
+          ctx.fillStyle = CHART_COLORS[idx % CHART_COLORS.length];
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#242424';
+          ctx.stroke();
+
+          ctx.fillStyle = fg;
+          ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(String(row.value), bx + barW / 2, by - 10);
+          ctx.fillText(row.label, bx + barW / 2, baseY + 26);
+        });
+      }
     }
-  }, [title, csvText, isPie, isDonut, parsedRows]);
+  }, [title, csvText, isPie, isDonut, chartType, showGrid, darkTheme, parsedRows]);
 
   const handleExport = async () => {
     if (!canvasRef.current) return;
@@ -164,9 +222,24 @@ export const ChartStudioTool: React.FC<{
           className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
         />
       </ControlSection>
-      {isPie && (
-        <ControlSection title="Style">
-          <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+      <ControlSection title="Chart Style">
+        {!isPie ? (
+          <div className="grid grid-cols-3 gap-1.5 mb-2">
+            {(['bar', 'line', 'area'] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setChartType(t)}
+                className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+                  chartType === t ? 'bg-[#FFE58F] text-[#171717] border-[#242424]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer mb-1.5">
             <input
               type="checkbox"
               checked={isDonut}
@@ -175,8 +248,20 @@ export const ChartStudioTool: React.FC<{
             />
             Donut cutout
           </label>
-        </ControlSection>
-      )}
+        )}
+        <div className="space-y-1.5">
+          {!isPie && (
+            <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="accent-[#C9A7F5]" />
+              Show gridlines
+            </label>
+          )}
+          <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" checked={darkTheme} onChange={(e) => setDarkTheme(e.target.checked)} className="accent-[#C9A7F5]" />
+            Dark chart theme
+          </label>
+        </div>
+      </ControlSection>
     </>
   );
 

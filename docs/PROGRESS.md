@@ -8,5 +8,5 @@
 - [x] Built typed 50-tool launch registry (`src/data/toolRegistry.ts`) with synonym/task search, categories, studios, and template collections.
 - [x] Built responsive application-first Landing Page shell, Universal Drop card (`⌘O` / `⌘V` / drag-drop), `Cmd/Ctrl + K` Command Palette, and local Favorites/Projects persistence.
 - [x] Built shared engines: `storage` (IndexedDB + `.makebun.json`), `project-schema`, `canvas-engine`, `export-engine` (PNG/JPEG/WebP/SVG + pure client-side multi-page PDF), and `animation-engine` (GIF via `gifenc` + WebM via `MediaRecorder`).
-- [x] Implemented **65 genuinely working, code-split tools** across all 50 launch-day tools + 15 Audio, Brand, DataViz, Whiteboard, Pixel/ASCII & Duotone tools, plus upgraded High-CTR Thumbnail & Social Studio presets.
+- [x] Implemented **115 genuinely working, code-split tools** across all 15 creative categories (Screenshots, Mockups, Social Media, Graphic Design & Print, Video, Screen Recording, Audio, Captions, Presentations, Motion, Typography, Branding, DataViz, Whiteboard & Effects).
 - [x] Verified Vitest unit tests (6/6 passing) and `tsc -b && vite build` (0 errors).

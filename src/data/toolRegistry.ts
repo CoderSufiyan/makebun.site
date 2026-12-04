@@ -4,6 +4,7 @@ import type {
   TemplateCollection,
   ToolDefinition,
 } from '@/types/tool';
+import { EXPANDED_50_TOOLS } from './expandedTools50';
 
 export const CATEGORIES: CategoryDefinition[] = [
   { id: 'screenshots', name: 'Screenshots', shortName: 'Screenshots', description: 'Beautify, annotate, blur, and compare captures', color: 'mint', icon: 'MonitorSmartphone' },
@@ -1424,6 +1425,7 @@ export const RAW_TOOL_REGISTRY: ToolDefinition[] = [
 ];
 
 export const READY_TOOL_IDS = new Set([
+  ...EXPANDED_50_TOOLS.map((t) => t.id),
   'screenshot-beautifier',
   'screenshot-blur',
   'screenshot-annotations',
@@ -1491,7 +1493,10 @@ export const READY_TOOL_IDS = new Set([
   'duotone-effects',
 ]);
 
-export const TOOL_REGISTRY: ToolDefinition[] = RAW_TOOL_REGISTRY.map((t) =>
+export const TOOL_REGISTRY: ToolDefinition[] = [
+  ...RAW_TOOL_REGISTRY,
+  ...EXPANDED_50_TOOLS,
+].map((t) =>
   READY_TOOL_IDS.has(t.id)
     ? { ...t, status: 'ready', launchPhase: 'Ready now' }
     : t
