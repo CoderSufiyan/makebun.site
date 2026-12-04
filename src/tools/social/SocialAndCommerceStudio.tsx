@@ -4,14 +4,18 @@ import { EditorShell } from '@/components/editor/EditorShell';
 import {
   BackdropPicker,
   ControlSection,
+  CustomGradientControls,
+  FontAndAlignControls,
   FormatScaleControls,
   RangeControl,
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
+  FONT_FAMILY_CSS,
   drawRoundedRectPath,
-  paintBackdrop,
+  paintCustomOrPresetBackdrop,
   wrapCanvasText,
+  type FontFamilyChoice,
 } from '@/engines/canvas-engine/canvasHelpers';
 import {
   exportCanvasImage,
@@ -52,6 +56,10 @@ export const SocialAndCommerceStudio: React.FC<{
   const isYtBanner = tool.id === 'youtube-banner-maker';
 
   const [backdropId, setBackdropId] = useState(spec.backdrop);
+  const [customGrad, setCustomGrad] = useState({ enabled: false, color1: '#C9A7F5', color2: '#FFC5A8', angle: 135 });
+  const [fontFamily, setFontFamily] = useState<FontFamilyChoice>('display');
+  const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right'>('left');
+  const [textColor, setTextColor] = useState('#171717');
   const [badge, setBadge] = useState(spec.badge);
   const [headline, setHeadline] = useState(spec.headline);
   const [subtext, setSubtext] = useState(spec.sub);
@@ -87,9 +95,9 @@ export const SocialAndCommerceStudio: React.FC<{
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === backdropId) ?? BACKDROP_PRESETS[0];
 
-      paintBackdrop(ctx, spec.w, spec.h, backdrop);
+      paintCustomOrPresetBackdrop(ctx, spec.w, spec.h, backdrop, customGrad);
       const isDark = backdropId === 'midnight' || backdropId === 'ocean-deep';
-      const fg = isDark ? '#F7F4ED' : '#171717';
+      const fg = isDark ? '#F7F4ED' : textColor;
 
       if (isMeme) {
         if (uploadedImg) {
@@ -213,18 +221,25 @@ export const SocialAndCommerceStudio: React.FC<{
       }
 
       ctx.fillStyle = fg;
-      ctx.font = `900 ${fontSize}px "Bricolage Grotesque", sans-serif`;
+      ctx.font = `900 ${fontSize}px ${FONT_FAMILY_CSS[fontFamily]}`;
+      ctx.textAlign = textAlign;
       ctx.textBaseline = 'top';
+      const drawX =
+        textAlign === 'center'
+          ? spec.w / 2
+          : textAlign === 'right'
+            ? spec.w - padX
+            : padX;
       const lines = wrapCanvasText(ctx, headline, spec.w - padX * 2);
       for (const l of lines) {
-        ctx.fillText(l, padX, curY);
+        ctx.fillText(l, drawX, curY);
         curY += fontSize * 1.12;
       }
 
       ctx.fillStyle = isDark ? 'rgba(247,244,237,0.8)' : 'rgba(23,23,23,0.78)';
       ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
       wrapCanvasText(ctx, subtext, spec.w - padX * 2).forEach((l) => {
-        ctx.fillText(l, padX, curY + 12);
+        ctx.fillText(l, drawX, curY + 12);
         curY += 34;
       });
 
@@ -237,7 +252,7 @@ export const SocialAndCommerceStudio: React.FC<{
         ctx.restore();
       }
     },
-    [spec, backdropId, isMeme, isPricing, isProduct, isYtBanner, uploadedImg, fontSize, headline, subtext, badge, priceTag, showSafeZone]
+    [spec, backdropId, customGrad, fontFamily, textAlign, textColor, isMeme, isPricing, isProduct, isYtBanner, uploadedImg, fontSize, headline, subtext, badge, priceTag, showSafeZone]
   );
 
   useEffect(() => {
@@ -259,7 +274,30 @@ export const SocialAndCommerceStudio: React.FC<{
   const controls = (
     <>
       <ControlSection title="Backdrop">
-        <BackdropPicker value={backdropId} onChange={setBackdropId} />
+        <BackdropPicker
+          value={backdropId}
+          onChange={(id) => {
+            setBackdropId(id);
+            setCustomGrad((g) => ({ ...g, enabled: false }));
+          }}
+        />
+        <CustomGradientControls
+          enabled={customGrad.enabled}
+          color1={customGrad.color1}
+          color2={customGrad.color2}
+          angle={customGrad.angle}
+          onChange={(p) => setCustomGrad((g) => ({ ...g, ...p }))}
+        />
+      </ControlSection>
+      <ControlSection title="Typography">
+        <FontAndAlignControls
+          font={fontFamily}
+          align={textAlign}
+          textColor={textColor}
+          onFontChange={setFontFamily}
+          onAlignChange={setTextAlign}
+          onTextColorChange={setTextColor}
+        />
       </ControlSection>
       <ControlSection title="Content">
         {!isMeme && (

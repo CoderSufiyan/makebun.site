@@ -5,13 +5,17 @@ import { EditorShell } from '@/components/editor/EditorShell';
 import {
   BackdropPicker,
   ControlSection,
+  CustomGradientControls,
+  FontAndAlignControls,
   RangeControl,
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
+  FONT_FAMILY_CSS,
   drawRoundedRectPath,
-  paintBackdrop,
+  paintCustomOrPresetBackdrop,
   wrapCanvasText,
+  type FontFamilyChoice,
 } from '@/engines/canvas-engine/canvasHelpers';
 import {
   exportCanvasImage,
@@ -69,6 +73,11 @@ export const PresentationAndCarouselStudio: React.FC<{
   const [activeIndex, setActiveIndex] = useState(0);
   const [presentMode, setPresentMode] = useState(false);
   const [secPerSlide, setSecPerSlide] = useState(2);
+  const [fontFamily, setFontFamily] = useState<FontFamilyChoice>('display');
+  const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right'>('left');
+  const [textColor, setTextColor] = useState('#171717');
+  const [titleSize, setTitleSize] = useState(isCarousel ? 72 : 68);
+  const [customGrad, setCustomGrad] = useState({ enabled: false, color1: '#C9A7F5', color2: '#FFC5A8', angle: 135 });
   const [isExporting, setIsExporting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
@@ -105,9 +114,9 @@ export const PresentationAndCarouselStudio: React.FC<{
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === slide.backdropId) ?? BACKDROP_PRESETS[0];
 
-      paintBackdrop(ctx, dim.w, dim.h, backdrop);
+      paintCustomOrPresetBackdrop(ctx, dim.w, dim.h, backdrop, customGrad);
       const isDark = slide.backdropId === 'midnight' || slide.backdropId === 'ocean-deep';
-      const fg = isDark ? '#F7F4ED' : '#171717';
+      const fg = isDark ? '#F7F4ED' : textColor;
 
       if (slide.image) {
         ctx.save();
@@ -136,14 +145,20 @@ export const PresentationAndCarouselStudio: React.FC<{
 
       // Title
       ctx.fillStyle = fg;
-      ctx.font = `900 ${isCarousel ? 72 : 68}px "Bricolage Grotesque", sans-serif`;
-      ctx.textAlign = 'left';
+      ctx.font = `900 ${titleSize}px ${FONT_FAMILY_CSS[fontFamily]}`;
+      ctx.textAlign = textAlign;
       ctx.textBaseline = 'top';
+      const tx =
+        textAlign === 'center'
+          ? dim.w / 2
+          : textAlign === 'right'
+            ? dim.w - pad
+            : pad;
       const titleLines = wrapCanvasText(ctx, slide.title, dim.w - pad * 2);
       let y = Math.round(dim.h * 0.28);
       for (const line of titleLines) {
-        ctx.fillText(line, pad, y);
-        y += (isCarousel ? 84 : 78);
+        ctx.fillText(line, tx, y);
+        y += titleSize * 1.15;
       }
 
       // Body
@@ -152,11 +167,11 @@ export const PresentationAndCarouselStudio: React.FC<{
       const bodyLines = wrapCanvasText(ctx, slide.body, dim.w - pad * 2);
       y += 22;
       for (const line of bodyLines) {
-        ctx.fillText(line, pad, y);
+        ctx.fillText(line, tx, y);
         y += 46;
       }
     },
-    [dim.w, dim.h, isCarousel, isSlideshow]
+    [dim.w, dim.h, isCarousel, isSlideshow, customGrad, fontFamily, textAlign, textColor, titleSize]
   );
 
   useEffect(() => {
@@ -316,11 +331,32 @@ export const PresentationAndCarouselStudio: React.FC<{
         />
       </ControlSection>
 
-      <ControlSection title="Slide Backdrop">
+      <ControlSection title="Slide Backdrop & Typography">
         <BackdropPicker
           value={activeSlide.backdropId}
-          onChange={(backdropId) => updateActiveSlide({ backdropId })}
+          onChange={(backdropId) => {
+            setCustomGrad((g) => ({ ...g, enabled: false }));
+            updateActiveSlide({ backdropId });
+          }}
         />
+        <CustomGradientControls
+          enabled={customGrad.enabled}
+          color1={customGrad.color1}
+          color2={customGrad.color2}
+          angle={customGrad.angle}
+          onChange={(p) => setCustomGrad((g) => ({ ...g, ...p }))}
+        />
+        <div className="pt-2 space-y-2">
+          <FontAndAlignControls
+            font={fontFamily}
+            align={textAlign}
+            textColor={textColor}
+            onFontChange={setFontFamily}
+            onAlignChange={setTextAlign}
+            onTextColorChange={setTextColor}
+          />
+          <RangeControl label="Title Size" value={titleSize} min={36} max={110} unit="px" onChange={setTitleSize} />
+        </div>
       </ControlSection>
 
       {isSlideshow ? (

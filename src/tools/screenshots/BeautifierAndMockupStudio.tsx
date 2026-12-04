@@ -4,6 +4,7 @@ import { EditorShell } from '@/components/editor/EditorShell';
 import {
   BackdropPicker,
   ControlSection,
+  CustomGradientControls,
   FormatScaleControls,
   RangeControl,
 } from '@/components/editor/SharedControls';
@@ -12,7 +13,7 @@ import {
   createSampleScreenshotCanvas,
   drawRoundedRectPath,
   drawWindowChrome,
-  paintBackdrop,
+  paintCustomOrPresetBackdrop,
   type AspectRatioPreset,
   type FrameStyle,
 } from '@/engines/canvas-engine/canvasHelpers';
@@ -35,11 +36,20 @@ type PatternOverlay = 'none' | 'dots' | 'grid' | 'stripes' | 'rings';
 
 interface StudioState {
   backdropId: string;
+  customGradEnabled: boolean;
+  customColor1: string;
+  customColor2: string;
+  customAngle: number;
   pattern: PatternOverlay;
   padding: number;
   radius: number;
   shadow: number;
   tiltDeg: number;
+  zoomPct: number;
+  offsetX: number;
+  offsetY: number;
+  borderWidth: number;
+  borderColor: string;
   glassBorder: boolean;
   signatureText: string;
   frameStyle: FrameStyle;
@@ -65,10 +75,19 @@ const DEFAULT_STATE = (toolId: string): StudioState => ({
         ? 'mint-breeze'
         : 'lavender-dream',
   pattern: 'dots',
+  customGradEnabled: false,
+  customColor1: '#C9A7F5',
+  customColor2: '#FFC5A8',
+  customAngle: 135,
   padding: toolId === 'phone-mockup' ? 64 : 72,
   radius: 18,
   shadow: 32,
   tiltDeg: 0,
+  zoomPct: 100,
+  offsetX: 0,
+  offsetY: 0,
+  borderWidth: 0,
+  borderColor: '#242424',
   glassBorder: true,
   signatureText: '',
   frameStyle: toolId === 'browser-mockup' ? 'browser-light' : 'macos-light',
@@ -227,7 +246,12 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
       const ctx = targetCanvas.getContext('2d');
       if (!ctx) return;
 
-      paintBackdrop(ctx, targetCanvas.width, targetCanvas.height, backdrop);
+      paintCustomOrPresetBackdrop(ctx, targetCanvas.width, targetCanvas.height, backdrop, {
+        enabled: state.customGradEnabled,
+        color1: state.customColor1,
+        color2: state.customColor2,
+        angle: state.customAngle,
+      });
 
       // Pattern Overlay
       if (state.pattern !== 'none' && backdrop.type !== 'transparent') {
@@ -294,11 +318,16 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
         ctx.restore();
       }
 
-      // Apply optional subtle tilt around canvas center
+      // Apply optional tilt, zoom & offset around canvas center
       ctx.save();
-      if (state.tiltDeg !== 0) {
-        ctx.translate(targetCanvas.width / 2, targetCanvas.height / 2);
+      if (state.tiltDeg !== 0 || state.zoomPct !== 100 || state.offsetX !== 0 || state.offsetY !== 0) {
+        ctx.translate(
+          targetCanvas.width / 2 + state.offsetX * scaleMultiplier,
+          targetCanvas.height / 2 + state.offsetY * scaleMultiplier
+        );
         ctx.rotate((state.tiltDeg * Math.PI) / 180);
+        const z = state.zoomPct / 100;
+        ctx.scale(z, z);
         ctx.translate(-targetCanvas.width / 2, -targetCanvas.height / 2);
       }
 
@@ -512,6 +541,12 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
       ctx.drawImage(primary, drawX, drawY + chromeH, contentW, contentH);
       ctx.restore();
 
+      if (state.borderWidth > 0) {
+        drawRoundedRectPath(ctx, drawX, drawY, contentW, totalBoxH, r);
+        ctx.lineWidth = state.borderWidth * scaleMultiplier;
+        ctx.strokeStyle = state.borderColor;
+        ctx.stroke();
+      }
       if (state.glassBorder) {
         drawRoundedRectPath(
           ctx,
@@ -572,7 +607,21 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
       <ControlSection title="Backdrop & Pattern">
         <BackdropPicker
           value={state.backdropId}
-          onChange={(backdropId) => updateState({ backdropId })}
+          onChange={(backdropId) => updateState({ backdropId, customGradEnabled: false })}
+        />
+        <CustomGradientControls
+          enabled={state.customGradEnabled}
+          color1={state.customColor1}
+          color2={state.customColor2}
+          angle={state.customAngle}
+          onChange={(p) =>
+            updateState({
+              ...(p.enabled !== undefined ? { customGradEnabled: p.enabled } : {}),
+              ...(p.color1 !== undefined ? { customColor1: p.color1 } : {}),
+              ...(p.color2 !== undefined ? { customColor2: p.color2 } : {}),
+              ...(p.angle !== undefined ? { customAngle: p.angle } : {}),
+            })
+          }
         />
         <div className="grid grid-cols-5 gap-1 pt-2">
           {(['none', 'dots', 'grid', 'rings', 'stripes'] as PatternOverlay[]).map((pat) => (
@@ -711,6 +760,52 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
           unit="°"
           onChange={(tiltDeg) => updateState({ tiltDeg })}
         />
+        <RangeControl
+          label="Zoom"
+          value={state.zoomPct}
+          min={65}
+          max={130}
+          unit="%"
+          onChange={(zoomPct) => updateState({ zoomPct })}
+        />
+        <div className="grid grid-cols-2 gap-2">
+          <RangeControl
+            label="Offset X"
+            value={state.offsetX}
+            min={-80}
+            max={80}
+            unit="px"
+            onChange={(offsetX) => updateState({ offsetX })}
+          />
+          <RangeControl
+            label="Offset Y"
+            value={state.offsetY}
+            min={-80}
+            max={80}
+            unit="px"
+            onChange={(offsetY) => updateState({ offsetY })}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="flex-1">
+            <RangeControl
+              label="Outline"
+              value={state.borderWidth}
+              min={0}
+              max={10}
+              unit="px"
+              onChange={(borderWidth) => updateState({ borderWidth })}
+            />
+          </div>
+          {state.borderWidth > 0 && (
+            <input
+              type="color"
+              value={state.borderColor}
+              onChange={(e) => updateState({ borderColor: e.target.value })}
+              aria-label="Outline color"
+            />
+          )}
+        </div>
         <label className="flex items-center gap-2 text-xs font-semibold pt-1 cursor-pointer">
           <input
             type="checkbox"

@@ -4,14 +4,18 @@ import { EditorShell } from '@/components/editor/EditorShell';
 import {
   BackdropPicker,
   ControlSection,
+  CustomGradientControls,
+  FontAndAlignControls,
   FormatScaleControls,
   RangeControl,
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
+  FONT_FAMILY_CSS,
   drawRoundedRectPath,
-  paintBackdrop,
+  paintCustomOrPresetBackdrop,
   wrapCanvasText,
+  type FontFamilyChoice,
 } from '@/engines/canvas-engine/canvasHelpers';
 import {
   exportCanvasImage,
@@ -51,6 +55,12 @@ export const GraphicDesignStudio: React.FC<{
 
   const [style, setStyle] = useState<DesignStyle>('neo-brutal');
   const [backdropId, setBackdropId] = useState(preset.backdrop);
+  const [customGrad, setCustomGrad] = useState({ enabled: false, color1: '#C9A7F5', color2: '#FFC5A8', angle: 135 });
+  const [fontFamily, setFontFamily] = useState<FontFamilyChoice>('display');
+  const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right'>(
+    tool.id === 'certificate-maker' ? 'center' : 'left'
+  );
+  const [textColor, setTextColor] = useState('#171717');
   const [badge, setBadge] = useState(preset.badge);
   const [title, setTitle] = useState(preset.title);
   const [subtitle, setSubtitle] = useState(preset.subtitle);
@@ -89,7 +99,7 @@ export const GraphicDesignStudio: React.FC<{
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === backdropId) ?? BACKDROP_PRESETS[0];
 
-      paintBackdrop(ctx, preset.w, preset.h, backdrop);
+      paintCustomOrPresetBackdrop(ctx, preset.w, preset.h, backdrop, customGrad);
 
       const isDark =
         style === 'bold-dark' || backdropId === 'midnight' || backdropId === 'ocean-deep';
@@ -98,7 +108,7 @@ export const GraphicDesignStudio: React.FC<{
         ctx.fillRect(0, 0, preset.w, preset.h);
       }
 
-      const fg = isDark ? '#F7F4ED' : '#171717';
+      const fg = isDark ? '#F7F4ED' : textColor;
 
       if (patternDots) {
         ctx.fillStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(23,23,23,0.08)';
@@ -179,10 +189,15 @@ export const GraphicDesignStudio: React.FC<{
 
       // Title
       ctx.fillStyle = fg;
-      ctx.font = `900 ${titleSize}px "Bricolage Grotesque", sans-serif`;
-      ctx.textAlign = tool.id === 'certificate-maker' ? 'center' : 'left';
+      ctx.font = `900 ${titleSize}px ${FONT_FAMILY_CSS[fontFamily]}`;
+      ctx.textAlign = textAlign;
       ctx.textBaseline = 'top';
-      const tx = tool.id === 'certificate-maker' ? preset.w / 2 : innerPad;
+      const tx =
+        textAlign === 'center'
+          ? preset.w / 2
+          : textAlign === 'right'
+            ? preset.w - innerPad
+            : innerPad;
       const lines = wrapCanvasText(ctx, title, preset.w - innerPad * 2);
       for (const line of lines) {
         ctx.fillText(line, tx, cursorY);
@@ -220,7 +235,10 @@ export const GraphicDesignStudio: React.FC<{
       titleSize,
       subtitle,
       footer,
-      tool.id,
+      customGrad,
+      fontFamily,
+      textAlign,
+      textColor,
     ]
   );
 
@@ -272,7 +290,20 @@ export const GraphicDesignStudio: React.FC<{
       </ControlSection>
 
       <ControlSection title="Backdrop & Accent">
-        <BackdropPicker value={backdropId} onChange={setBackdropId} />
+        <BackdropPicker
+          value={backdropId}
+          onChange={(id) => {
+            setBackdropId(id);
+            setCustomGrad((g) => ({ ...g, enabled: false }));
+          }}
+        />
+        <CustomGradientControls
+          enabled={customGrad.enabled}
+          color1={customGrad.color1}
+          color2={customGrad.color2}
+          angle={customGrad.angle}
+          onChange={(p) => setCustomGrad((g) => ({ ...g, ...p }))}
+        />
         <div className="flex items-center justify-between gap-2 pt-2">
           <span className="text-xs font-bold">Badge Color</span>
           <div className="flex gap-1.5">
@@ -324,6 +355,14 @@ export const GraphicDesignStudio: React.FC<{
       </ControlSection>
 
       <ControlSection title="Typography & Frame">
+        <FontAndAlignControls
+          font={fontFamily}
+          align={textAlign}
+          textColor={textColor}
+          onFontChange={setFontFamily}
+          onAlignChange={setTextAlign}
+          onTextColorChange={setTextColor}
+        />
         <RangeControl label="Title Size" value={titleSize} min={36} max={110} unit="px" onChange={setTitleSize} />
         <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
           <input type="checkbox" checked={borderFrame} onChange={(e) => setBorderFrame(e.target.checked)} className="accent-[#C9A7F5]" />

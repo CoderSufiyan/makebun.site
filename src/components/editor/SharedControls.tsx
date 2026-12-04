@@ -1,5 +1,8 @@
 import React from 'react';
-import { BACKDROP_PRESETS } from '@/engines/canvas-engine/canvasHelpers';
+import {
+  BACKDROP_PRESETS,
+  type FontFamilyChoice,
+} from '@/engines/canvas-engine/canvasHelpers';
 import type { ImageExportFormat } from '@/engines/export-engine/imageExport';
 
 export const ControlSection: React.FC<{
@@ -108,5 +111,86 @@ export const FormatScaleControls: React.FC<{
         ))}
       </div>
     )}
+  </div>
+);
+
+export const CustomGradientControls: React.FC<{
+  enabled: boolean;
+  color1: string;
+  color2: string;
+  angle: number;
+  onChange: (patch: Partial<{ enabled: boolean; color1: string; color2: string; angle: number }>) => void;
+}> = ({ enabled, color1, color2, angle, onChange }) => (
+  <div className="pt-2 space-y-2">
+    <label className="flex items-center gap-2 text-xs font-bold cursor-pointer">
+      <input
+        type="checkbox"
+        checked={enabled}
+        onChange={(e) => onChange({ enabled: e.target.checked })}
+        className="accent-[#C9A7F5]"
+      />
+      Custom Gradient Colors
+    </label>
+    {enabled && (
+      <div className="space-y-2 p-2.5 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30">
+        <div className="grid grid-cols-2 gap-2 text-[11px] font-bold">
+          <label className="flex items-center gap-1.5">
+            <input type="color" value={color1} onChange={(e) => onChange({ color1: e.target.value })} />
+            Start
+          </label>
+          <label className="flex items-center gap-1.5">
+            <input type="color" value={color2} onChange={(e) => onChange({ color2: e.target.value })} />
+            End
+          </label>
+        </div>
+        <RangeControl label="Angle" value={angle} min={0} max={360} unit="°" onChange={(v) => onChange({ angle: v })} />
+      </div>
+    )}
+  </div>
+);
+
+export const FontAndAlignControls: React.FC<{
+  font: FontFamilyChoice;
+  align: 'left' | 'center' | 'right';
+  textColor: string;
+  onFontChange: (f: FontFamilyChoice) => void;
+  onAlignChange: (a: 'left' | 'center' | 'right') => void;
+  onTextColorChange: (c: string) => void;
+}> = ({ font, align, textColor, onFontChange, onAlignChange, onTextColorChange }) => (
+  <div className="space-y-2">
+    <div className="grid grid-cols-4 gap-1">
+      {(['display', 'sans', 'serif', 'mono'] as FontFamilyChoice[]).map((f) => (
+        <button
+          key={f}
+          type="button"
+          onClick={() => onFontChange(f)}
+          className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+            font === f ? 'bg-[#FFE58F] text-[#171717] border-[#242424]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+          }`}
+        >
+          {f}
+        </button>
+      ))}
+    </div>
+    <div className="flex items-center gap-2">
+      <div className="grid grid-cols-3 gap-1 flex-1">
+        {(['left', 'center', 'right'] as const).map((a) => (
+          <button
+            key={a}
+            type="button"
+            onClick={() => onAlignChange(a)}
+            className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              align === a ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+            }`}
+          >
+            {a}
+          </button>
+        ))}
+      </div>
+      <label className="inline-flex items-center gap-1 text-[11px] font-bold shrink-0">
+        <input type="color" value={textColor} onChange={(e) => onTextColorChange(e.target.value)} />
+        Ink
+      </label>
+    </div>
   </div>
 );

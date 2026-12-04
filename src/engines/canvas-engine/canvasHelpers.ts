@@ -110,6 +110,42 @@ export function drawRoundedRectPath(
   ctx.closePath();
 }
 
+export type FontFamilyChoice = 'display' | 'sans' | 'serif' | 'mono';
+
+export const FONT_FAMILY_CSS: Record<FontFamilyChoice, string> = {
+  display: '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif',
+  sans: '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif',
+  serif: 'Georgia, "Times New Roman", serif',
+  mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+};
+
+export function paintCustomOrPresetBackdrop(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  preset: BackdropPreset,
+  custom?: { enabled: boolean; color1: string; color2: string; angle: number }
+): void {
+  if (!custom?.enabled) {
+    paintBackdrop(ctx, width, height, preset);
+    return;
+  }
+  const rad = (custom.angle * Math.PI) / 180;
+  const cx = width / 2;
+  const cy = height / 2;
+  const r = Math.hypot(width, height) / 2;
+  const grad = ctx.createLinearGradient(
+    cx - Math.cos(rad) * r,
+    cy - Math.sin(rad) * r,
+    cx + Math.cos(rad) * r,
+    cy + Math.sin(rad) * r
+  );
+  grad.addColorStop(0, custom.color1);
+  grad.addColorStop(1, custom.color2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+}
+
 export function paintBackdrop(
   ctx: CanvasRenderingContext2D,
   width: number,
