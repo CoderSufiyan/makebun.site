@@ -1,0 +1,16 @@
+{
+  "name": "Makebun — Browser-Local Creative Studio",
+  "short_name": "Makebun",
+  "description": "130+ browser-local creative, PDF, video, image, and AI tools with zero signups or watermarks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FDE68A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

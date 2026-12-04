@@ -17,6 +17,7 @@ import {
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { ContactModal } from '@/components/layout/ContactModal';
+import { BrandKitModal } from '@/components/layout/BrandKitModal';
 import { HeroWorkspaceIllustration } from '@/components/mascot/HeroWorkspaceIllustration';
 import { BunMascot } from '@/components/mascot/BunMascot';
 import { ToolCard } from '@/components/discovery/ToolCard';
@@ -58,6 +59,7 @@ export function App() {
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
   const [contactOpen, setContactOpen] = useState<boolean>(false);
+  const [brandKitOpen, setBrandKitOpen] = useState<boolean>(false);
   const [activeEditorTool, setActiveEditorTool] = useState<ToolDefinition | null>(() => {
     const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
     if (!match) return null;
@@ -67,6 +69,20 @@ export function App() {
   const [handoffFile, setHandoffFile] = useState<File | null>(null);
   const [savedProjects, setSavedProjects] = useState<MakebunProject[]>([]);
   const dropFileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Sync dynamic per-tool SEO title & meta description
+  useEffect(() => {
+    const defaultTitle = 'Makebun: One creative studio. A world of tools.';
+    const defaultDesc =
+      'Make cool stuff. For free. Create videos, animations, designs, presentations, mockups and more — all in your browser. No signup, no watermarks, files stay on your device.';
+    document.title = activeEditorTool
+      ? `${activeEditorTool.name} — Free Browser-Local Tool | Makebun`
+      : defaultTitle;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute('content', activeEditorTool ? activeEditorTool.description : defaultDesc);
+    }
+  }, [activeEditorTool]);
 
   // Sync browser back/forward navigation
   useEffect(() => {
@@ -181,6 +197,10 @@ export function App() {
   const handleSidebarSelect = (view: string) => {
     if (view === 'contact') {
       handleOpenContact();
+      return;
+    }
+    if (view === 'brand-kit') {
+      setBrandKitOpen(true);
       return;
     }
     if (activeEditorTool) {
@@ -833,6 +853,12 @@ export function App() {
       <ContactModal
         open={contactOpen}
         onClose={() => setContactOpen(false)}
+      />
+
+      {/* Global Brand Kit Modal */}
+      <BrandKitModal
+        open={brandKitOpen}
+        onClose={() => setBrandKitOpen(false)}
       />
     </div>
   );

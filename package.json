@@ -14,10 +14,12 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@huggingface/transformers": "^4.3.2",
+    "@types/qrcode": "^1.5.6",
     "gifenc": "^1.0.3",
     "jszip": "^3.10.2",
     "lucide-react": "^0.475.0",
     "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.187.0"

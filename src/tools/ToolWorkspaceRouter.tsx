@@ -24,6 +24,31 @@ const FaviconPackTool = lazy(() =>
     default: m.FaviconPackTool,
   }))
 );
+const ImagesToPdfTool = lazy(() =>
+  import('@/tools/pdf/ImagesToPdfTool').then((m) => ({
+    default: m.ImagesToPdfTool,
+  }))
+);
+const VideoToAudioTool = lazy(() =>
+  import('@/tools/video/VideoToAudioTool').then((m) => ({
+    default: m.VideoToAudioTool,
+  }))
+);
+const QrCodeStudioTool = lazy(() =>
+  import('@/tools/design/QrCodeStudioTool').then((m) => ({
+    default: m.QrCodeStudioTool,
+  }))
+);
+const SvgOptimizerTool = lazy(() =>
+  import('@/tools/design/SvgOptimizerTool').then((m) => ({
+    default: m.SvgOptimizerTool,
+  }))
+);
+const PassportPhotoTool = lazy(() =>
+  import('@/tools/image/PassportPhotoTool').then((m) => ({
+    default: m.PassportPhotoTool,
+  }))
+);
 
 const BeautifierAndMockupStudio = lazy(() =>
   import('@/tools/screenshots/BeautifierAndMockupStudio').then((m) => ({
@@ -618,6 +643,40 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'favicon-pack-generator':
         return (
           <FaviconPackTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'images-to-pdf':
+        return (
+          <ImagesToPdfTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'video-to-audio':
+        return (
+          <VideoToAudioTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'qr-code-studio':
+        return (
+          <QrCodeStudioTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'svg-optimizer':
+        return <SvgOptimizerTool tool={tool} onBack={onBack} />;
+      case 'passport-photo-maker':
+        return (
+          <PassportPhotoTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

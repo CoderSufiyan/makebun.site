@@ -8,6 +8,7 @@ import {
   Heart,
   Layers,
   MessageCircle,
+  Palette,
   PanelLeftClose,
   PanelLeftOpen,
   X,
@@ -173,9 +174,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      {/* Local-first status pill + Contact */}
+      {/* Local-first status pill + Brand Kit + Contact */}
       {(!collapsed || isMobile) && (
         <div className="p-3 border-t-[1.5px] border-[var(--bun-border)] space-y-2">
+          <button
+            type="button"
+            onClick={() => handleSelect('brand-kit')}
+            className="w-full py-2 px-3 rounded-xl bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] text-xs font-extrabold hover:bg-[var(--bun-lavender)] transition-colors inline-flex items-center justify-center gap-1.5"
+          >
+            <Palette className="w-3.5 h-3.5" />
+            Global Brand Kit
+          </button>
           <button
             type="button"
             onClick={() => handleSelect('contact')}

@@ -34,6 +34,10 @@ export const ImageCompressorTool: React.FC<{
   const [maxWidth, setMaxWidth] = useState(1920);
   const [targetKb, setTargetKb] = useState<number | null>(null);
   const [isTargeting, setIsTargeting] = useState(false);
+  const [splitPct, setSplitPct] = useState(50);
+  const [showCompare, setShowCompare] = useState(false);
+  const [originalUrl, setOriginalUrl] = useState<string>('');
+  const [compressedUrl, setCompressedUrl] = useState<string>('');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
   const handleUpload = async (file: File) => {
@@ -85,6 +89,11 @@ export const ImageCompressorTool: React.FC<{
       if (!cancelled) {
         setCompressedBlob(blob);
         setCompressedBytes(blob.size);
+        setOriginalUrl(sourceCanvas.toDataURL('image/png'));
+        setCompressedUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return URL.createObjectURL(blob);
+        });
       }
     };
     void run();
@@ -234,6 +243,27 @@ export const ImageCompressorTool: React.FC<{
           onChange={setMaxWidth}
         />
       </ControlSection>
+      <ControlSection title="Preview Comparison">
+        <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+          <input
+            type="checkbox"
+            checked={showCompare}
+            onChange={(e) => setShowCompare(e.target.checked)}
+            className="rounded"
+          />
+          Before / After split slider
+        </label>
+        {showCompare && (
+          <RangeControl
+            label="Split Position"
+            value={splitPct}
+            min={5}
+            max={95}
+            unit="%"
+            onChange={setSplitPct}
+          />
+        )}
+      </ControlSection>
     </>
   );
 
@@ -247,10 +277,36 @@ export const ImageCompressorTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={previewCanvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
-      />
+      {showCompare && originalUrl && compressedUrl ? (
+        <div className="relative max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md overflow-hidden select-none">
+          <img
+            src={compressedUrl}
+            alt="Compressed"
+            className="max-w-full max-h-[72vh] object-contain block"
+          />
+          <img
+            src={originalUrl}
+            alt="Original"
+            style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+            className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+          />
+          <div
+            style={{ left: `${splitPct}%` }}
+            className="absolute top-0 bottom-0 w-0.5 bg-[var(--bun-yellow)] shadow-[0_0_0_1px_#171717]"
+          />
+          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#171717]/80 text-white">
+            Original
+          </span>
+          <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#171717]/80 text-white">
+            {format.toUpperCase()}
+          </span>
+        </div>
+      ) : (
+        <canvas
+          ref={previewCanvasRef}
+          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        />
+      )}
     </EditorShell>
   );
 };
