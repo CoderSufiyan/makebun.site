@@ -19,6 +19,7 @@ interface HeaderProps {
   onOpenMobileMenu: () => void;
   onSelectCategory: (categoryId: string) => void;
   onNavigateSection: (sectionId: string) => void;
+  onOpenContact: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -28,6 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMobileMenu,
   onSelectCategory,
   onNavigateSection,
+  onOpenContact,
 }) => {
   const [openMenu, setOpenMenu] = useState<'tools' | 'studios' | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -176,6 +178,13 @@ export const Header: React.FC<HeaderProps> = ({
               className="px-3 py-1.5 rounded-lg hover:bg-[var(--bun-surface-muted)] transition-colors"
             >
               Resources
+            </button>
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="px-3 py-1.5 rounded-lg hover:bg-[var(--bun-surface-muted)] transition-colors"
+            >
+              Contact
             </button>
           </nav>
         </div>

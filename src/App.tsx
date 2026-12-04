@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { ContactPage } from '@/components/layout/ContactPage';
 import { HeroWorkspaceIllustration } from '@/components/mascot/HeroWorkspaceIllustration';
 import { BunMascot } from '@/components/mascot/BunMascot';
 import { ToolCard } from '@/components/discovery/ToolCard';
@@ -56,6 +57,9 @@ export function App() {
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
+  const [showContactPage, setShowContactPage] = useState<boolean>(
+    () => window.location.pathname === '/contact'
+  );
   const [activeEditorTool, setActiveEditorTool] = useState<ToolDefinition | null>(() => {
     const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
     if (!match) return null;
@@ -69,6 +73,12 @@ export function App() {
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
+      if (window.location.pathname === '/contact') {
+        setShowContactPage(true);
+        setActiveEditorTool(null);
+        return;
+      }
+      setShowContactPage(false);
       const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
       if (!match) {
         setActiveEditorTool(null);
@@ -164,7 +174,18 @@ export function App() {
     }
   };
 
+  const handleOpenContact = () => {
+    setActiveEditorTool(null);
+    setShowContactPage(true);
+    window.history.pushState({}, '', '/contact');
+    window.scrollTo({ top: 0 });
+  };
+
   const handleSidebarSelect = (view: string) => {
+    if (view === 'contact') {
+      handleOpenContact();
+      return;
+    }
     setActiveView(view);
     if (view === 'templates' || view === 'collections') {
       handleNavigateSection('templates-section');
@@ -200,6 +221,17 @@ export function App() {
 
   const activeCategoryMeta = CATEGORIES.find((c) => c.id === activeView);
 
+  if (showContactPage) {
+    return (
+      <ContactPage
+        onBack={() => {
+          setShowContactPage(false);
+          window.history.pushState({}, '', '/');
+        }}
+      />
+    );
+  }
+
   if (activeEditorTool) {
     return (
       <ToolWorkspaceRouter
@@ -219,6 +251,7 @@ export function App() {
         onOpenMobileMenu={() => setMobileMenuOpen(true)}
         onSelectCategory={(catId) => setActiveView(catId)}
         onNavigateSection={handleNavigateSection}
+        onOpenContact={handleOpenContact}
       />
 
       <div className="flex flex-1">
@@ -770,8 +803,15 @@ export function App() {
               <span>·</span>
               <span>Make cool stuff. For free.</span>
             </div>
-            <div>
-              makebun.site · Local-first browser creative studio
+            <div className="flex items-center gap-3">
+              <span>makebun.site · Local-first browser creative studio</span>
+              <button
+                type="button"
+                onClick={handleOpenContact}
+                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-[#7C3AED]"
+              >
+                Contact / DM on X
+              </button>
             </div>
           </footer>
         </main>

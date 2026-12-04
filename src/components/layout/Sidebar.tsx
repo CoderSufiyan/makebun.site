@@ -7,6 +7,7 @@ import {
   Grid,
   Heart,
   Layers,
+  MessageCircle,
   PanelLeftClose,
   PanelLeftOpen,
   X,
@@ -172,9 +173,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      {/* Local-first status pill */}
+      {/* Local-first status pill + Contact */}
       {(!collapsed || isMobile) && (
-        <div className="p-3 border-t-[1.5px] border-[var(--bun-border)]">
+        <div className="p-3 border-t-[1.5px] border-[var(--bun-border)] space-y-2">
+          <button
+            type="button"
+            onClick={() => handleSelect('contact')}
+            className="w-full py-2 px-3 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            Contact / DM on X
+          </button>
           <div className="p-2.5 rounded-xl bg-[#D5EFD8] border-[1.5px] border-[#242424] text-[#171717]">
             <div className="text-[11px] font-bold flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#242424]" />
