@@ -180,8 +180,28 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         </div>
 
-        {/* Center/Right: Global Search + Theme Switcher + Explore CTA */}
+        {/* Center/Right: Shortcuts + Local badge + Global Search + Theme Switcher + Explore CTA */}
         <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="hidden 2xl:flex items-center gap-2 text-[11px] font-semibold text-[var(--bun-text-secondary)] mr-1">
+            <span className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-[var(--bun-text)] font-bold">
+                ⌘O
+              </kbd>
+              open
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-[var(--bun-text)] font-bold">
+                ⌘V
+              </kbd>
+              paste
+            </span>
+          </div>
+
+          <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D5EFD8] text-[#171717] border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
+            Local
+          </span>
+
           <button
             type="button"
             onClick={onOpenCommandPalette}

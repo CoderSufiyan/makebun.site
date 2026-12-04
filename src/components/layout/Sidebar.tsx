@@ -11,7 +11,7 @@ import {
   PanelLeftOpen,
   X,
 } from 'lucide-react';
-import { CATEGORIES } from '@/data/toolRegistry';
+import { CATEGORIES, TOOL_REGISTRY } from '@/data/toolRegistry';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
 
 interface SidebarProps {
@@ -137,6 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="space-y-1">
             {CATEGORIES.map((cat) => {
               const isActive = activeView === cat.id;
+              const count = TOOL_REGISTRY.filter((t) => t.category === cat.id).length;
               return (
                 <button
                   key={cat.id}
@@ -155,7 +156,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
                   </span>
                   {(!collapsed || isMobile) && (
-                    <span className="truncate text-left">{cat.name}</span>
+                    <>
+                      <span className="flex-1 truncate text-left">{cat.name}</span>
+                      {count > 0 && (
+                        <span className="text-[10px] font-bold opacity-65">
+                          {count}
+                        </span>
+                      )}
+                    </>
                   )}
                 </button>
               );

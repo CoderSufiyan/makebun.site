@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ArrowRight,
   Check,
@@ -19,6 +19,7 @@ import { BunMascot } from '@/components/mascot/BunMascot';
 import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
 import { ToolPreviewModal } from '@/components/discovery/ToolPreviewModal';
+import { UniversalDropCard } from '@/components/discovery/UniversalDropCard';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
 import {
   CATEGORIES,
@@ -50,6 +51,7 @@ export function App() {
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
+  const dropFileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Sync theme attribute on <html>
   useEffect(() => {
@@ -57,12 +59,15 @@ export function App() {
     saveTheme(theme);
   }, [theme]);
 
-  // Global Cmd/Ctrl + K shortcut
+  // Global Cmd/Ctrl + K and Cmd/Ctrl + O shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCommandPaletteOpen((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        dropFileInputRef.current?.click();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -166,10 +171,13 @@ export function App() {
                   <span>Make cool stuff. For free.</span>
                 </div>
 
-                <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-tight">
+                <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.14] tracking-tight">
                   One creative studio.
                   <br />
-                  A world of tools.
+                  A world of{' '}
+                  <span className="inline-block -rotate-2 bg-[#FFE58F] text-[#171717] px-3 py-0.5 rounded-xl border-[2px] border-[#242424] bun-shadow-sm">
+                    tools.
+                  </span>
                 </h1>
 
                 <p className="text-sm sm:text-base text-[var(--bun-hero-muted)] max-w-xl leading-relaxed font-medium">
@@ -219,6 +227,54 @@ export function App() {
 
               <div className="lg:col-span-5">
                 <HeroWorkspaceIllustration />
+              </div>
+            </div>
+          </section>
+
+          {/* UNIVERSAL DROP + HONEST METRICS STRIP */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            <div className="lg:col-span-7">
+              <UniversalDropCard
+                onSelectTool={handleSelectTool}
+                fileInputRef={dropFileInputRef}
+              />
+            </div>
+
+            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+              <div className="bun-card rounded-2xl p-4 flex flex-col justify-between">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
+                  Launch Target
+                </span>
+                <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+                  {TOOL_REGISTRY.length}
+                </div>
+                <span className="text-xs font-semibold text-[var(--bun-text-secondary)] mt-1">
+                  Browser tools
+                </span>
+              </div>
+
+              <div className="bun-card rounded-2xl p-4 flex flex-col justify-between">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
+                  Categories
+                </span>
+                <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+                  {CATEGORIES.length}
+                </div>
+                <span className="text-xs font-semibold text-[var(--bun-text-secondary)] mt-1">
+                  Creative studios
+                </span>
+              </div>
+
+              <div className="bun-card rounded-2xl p-4 flex flex-col justify-between bg-[#D5EFD8] text-[#171717]">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#171717]/70">
+                  Uploads
+                </span>
+                <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+                  0
+                </div>
+                <span className="text-xs font-bold text-[#171717]/80 mt-1">
+                  100% on-device
+                </span>
               </div>
             </div>
           </section>
