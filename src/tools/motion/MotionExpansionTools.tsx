@@ -66,6 +66,9 @@ export const MotionExpansionTools: React.FC<{
   const [backdropId, setBackdropId] = useState(
     isBgAnim ? 'peach-sunrise' : isIntro ? 'midnight' : 'lavender-dream'
   );
+  const [aspect, setAspect] = useState<'16:9' | '1:1' | '9:16'>('16:9');
+  const [bgFx, setBgFx] = useState<'sparkles' | 'grid' | 'clean'>('sparkles');
+  const [accentColor, setAccentColor] = useState('#FFE58F');
   const [motionPreset, setMotionPreset] = useState<'pop' | 'slide' | 'spin' | 'float'>('pop');
   const [fontSize, setFontSize] = useState(is3DText ? 116 : 68);
   const [extrudeDepth, setExtrudeDepth] = useState(14);
@@ -94,16 +97,52 @@ export const MotionExpansionTools: React.FC<{
     }
   }, [initialFile]);
 
+  const getDims = useCallback(() => {
+    if (aspect === '1:1') return { w: 720, h: 720 };
+    if (aspect === '9:16') return { w: 540, h: 960 };
+    return { w: 960, h: 540 };
+  }, [aspect]);
+
   const renderFrame = useCallback(
     (ctx: CanvasRenderingContext2D, progress: number) => {
-      const w = 960;
-      const h = 540;
+      const { w, h } = getDims();
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === backdropId) ?? BACKDROP_PRESETS[0];
 
       paintBackdrop(ctx, w, h, backdrop);
       const isDark = backdropId === 'midnight' || backdropId === 'ocean-deep';
       const fg = isDark ? '#F7F4ED' : '#171717';
+
+      if (bgFx === 'sparkles') {
+        ctx.save();
+        ctx.fillStyle = isDark ? 'rgba(255,229,143,0.45)' : 'rgba(23,23,23,0.16)';
+        for (let i = 0; i < 16; i++) {
+          const sx = ((i * 193) % (w - 60)) + 30;
+          const sy = ((i * 127 + progress * 80) % (h - 60)) + 30;
+          const sr = 2 + Math.abs(Math.sin(progress * Math.PI * 2 + i)) * 3.5;
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (bgFx === 'grid') {
+        ctx.save();
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(23,23,23,0.07)';
+        ctx.lineWidth = 1.5;
+        for (let x = 0; x < w; x += 48) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 48) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
       if (isBgAnim) {
         const angle = progress * Math.PI * 2;
@@ -291,8 +330,9 @@ export const MotionExpansionTools: React.FC<{
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    canvas.width = 960;
-    canvas.height = 540;
+    const { w, h } = getDims();
+    canvas.width = w;
+    canvas.height = h;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -312,15 +352,16 @@ export const MotionExpansionTools: React.FC<{
     };
     rafId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(rafId);
-  }, [renderFrame, is3DText, isPlaying, durationSec]);
+  }, [renderFrame, getDims, is3DText, isPlaying, durationSec]);
 
   const handleExport = async () => {
     setIsExporting(true);
+    const { w, h } = getDims();
     try {
       if (is3DText) {
         const off = document.createElement('canvas');
-        off.width = 960;
-        off.height = 540;
+        off.width = w;
+        off.height = h;
         renderFrame(off.getContext('2d')!, 1);
         const res = await exportCanvasImage(off, tool.slug, 'png');
         setStatusMessage(`Exported ${res.filename} (${formatFileSize(res.sizeBytes)})`);
@@ -328,8 +369,8 @@ export const MotionExpansionTools: React.FC<{
       }
 
       const opts = {
-        width: 960,
-        height: 540,
+        width: w,
+        height: h,
         fps: exportFmt === 'gif' ? 20 : 30,
         durationMs: durationSec * 1000,
         renderFrame: (ctx: CanvasRenderingContext2D, p: number) => renderFrame(ctx, p),
@@ -378,8 +419,60 @@ export const MotionExpansionTools: React.FC<{
         </ControlSection>
       )}
 
-      <ControlSection title="Backdrop">
+      <ControlSection title="Backdrop & FX">
         <BackdropPicker value={backdropId} onChange={setBackdropId} />
+        <div className="grid grid-cols-3 gap-1.5 pt-2">
+          {(['sparkles', 'grid', 'clean'] as const).map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setBgFx(f)}
+              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+                bgFx === f
+                  ? 'bg-[#D5EFD8] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      </ControlSection>
+
+      <ControlSection title="Aspect & Accent">
+        <div className="grid grid-cols-3 gap-1.5 mb-2">
+          {(['16:9', '1:1', '9:16'] as const).map((a) => (
+            <button
+              key={a}
+              type="button"
+              onClick={() => setAspect(a)}
+              className={`py-1 rounded-lg text-[11px] font-bold border-[1.5px] ${
+                aspect === a
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {a}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-bold">Accent</span>
+          <div className="flex gap-1.5">
+            {['#FFE58F', '#FFC5A8', '#C9A7F5', '#D5EFD8'].map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setAccentColor(c)}
+                style={{ backgroundColor: c }}
+                className={`w-6 h-6 rounded-full border-[1.5px] ${
+                  accentColor === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                }`}
+                aria-label={c}
+              />
+            ))}
+          </div>
+        </div>
       </ControlSection>
 
       {is3DText ? (

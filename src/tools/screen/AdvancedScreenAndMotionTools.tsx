@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { CircleDot, Square, Upload } from 'lucide-react';
+import { CircleDot, Pause, Play, Square, Upload } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
 import {
@@ -9,10 +9,16 @@ import {
 } from '@/components/editor/SharedControls';
 import {
   BACKDROP_PRESETS,
+  createSampleScreenshotCanvas,
   drawRoundedRectPath,
+  drawWindowChrome,
   paintBackdrop,
 } from '@/engines/canvas-engine/canvasHelpers';
-import { downloadBlob, formatFileSize } from '@/engines/export-engine/imageExport';
+import {
+  downloadBlob,
+  formatFileSize,
+  loadImageFromFile,
+} from '@/engines/export-engine/imageExport';
 import {
   exportAnimatedGif,
   exportAnimatedWebM,
@@ -432,106 +438,306 @@ export const RecordingBeautifierTool: React.FC<{
 };
 
 /**
- * 3. Product Launch Video Maker (3-scene automated launch reel -> GIF/WebM)
+ * 3. Product Launch Video Maker (4-scene pro launch studio -> GIF/WebM)
  */
+type LaunchTheme = 'brutalist' | 'keynote' | 'midnight' | 'bento' | 'arcade';
+type LaunchFx = 'orbs' | 'grid' | 'confetti' | 'none';
+
 export const ProductLaunchVideoMakerTool: React.FC<{
   tool: ToolDefinition;
   onBack: () => void;
 }> = ({ tool, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  const [theme, setTheme] = useState<LaunchTheme>('brutalist');
+  const [fx, setFx] = useState<LaunchFx>('orbs');
+  const [aspect, setAspect] = useState<'16:9' | '1:1' | '9:16'>('16:9');
+  const [backdropId, setBackdropId] = useState('lavender-dream');
+  const [accentColor, setAccentColor] = useState('#FFE58F');
+
+  const [badgeText, setBadgeText] = useState('✦ INTRODUCING');
   const [productName, setProductName] = useState('Makebun 1.0');
   const [tagline, setTagline] = useState('One creative studio. A world of tools.');
+  const [stat1, setStat1] = useState('65+ Tools');
+  const [stat2, setStat2] = useState('0 Watermarks');
+  const [stat3, setStat3] = useState('100% Free');
   const [ctaText, setCtaText] = useState('Try free at makebun.site');
-  const [backdropId, setBackdropId] = useState('lavender-dream');
+
+  const [productShot, setProductShot] = useState<HTMLCanvasElement>(() =>
+    createSampleScreenshotCanvas()
+  );
+  const [durationSec, setDurationSec] = useState(7);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [manualScene, setManualScene] = useState<number>(0);
   const [exportFmt, setExportFmt] = useState<'gif' | 'webm'>('gif');
   const [isExporting, setIsExporting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
+  const getDims = useCallback(() => {
+    if (aspect === '1:1') return { w: 720, h: 720 };
+    if (aspect === '9:16') return { w: 540, h: 960 };
+    return { w: 960, h: 540 };
+  }, [aspect]);
+
+  const handleUploadShot = async (file: File) => {
+    try {
+      const img = await loadImageFromFile(file);
+      const off = document.createElement('canvas');
+      off.width = img.naturalWidth || img.width;
+      off.height = img.naturalHeight || img.height;
+      off.getContext('2d')?.drawImage(img, 0, 0);
+      setProductShot(off);
+      setStatusMessage(`Loaded product screenshot: ${file.name}`);
+    } catch (e) {
+      setStatusMessage(e instanceof Error ? e.message : 'Failed to load screenshot');
+    }
+  };
+
   const renderFrame = useCallback(
     (ctx: CanvasRenderingContext2D, progress: number) => {
-      const w = 960;
-      const h = 540;
+      const { w, h } = getDims();
       const backdrop =
         BACKDROP_PRESETS.find((b) => b.id === backdropId) ?? BACKDROP_PRESETS[0];
       paintBackdrop(ctx, w, h, backdrop);
 
-      const scene = progress < 0.35 ? 0 : progress < 0.72 ? 1 : 2;
+      const isDark = theme === 'midnight' || theme === 'arcade' || backdropId === 'midnight' || backdropId === 'ocean-deep';
+      if (theme === 'midnight') {
+        ctx.fillStyle = '#131218';
+        ctx.fillRect(0, 0, w, h);
+      }
+      const fg = isDark ? '#F7F4ED' : '#171717';
+
+      // Animated Background FX
+      if (fx === 'orbs') {
+        const a = progress * Math.PI * 2;
+        const orbs = [
+          { x: w * 0.2 + Math.cos(a) * 60, y: h * 0.25 + Math.sin(a) * 40, r: 150, c: 'rgba(201,167,245,0.35)' },
+          { x: w * 0.8 + Math.sin(a) * 50, y: h * 0.75 + Math.cos(a) * 50, r: 170, c: 'rgba(255,197,168,0.35)' },
+        ];
+        for (const o of orbs) {
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          ctx.fillStyle = o.c;
+          ctx.fill();
+        }
+      } else if (fx === 'grid') {
+        ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(23,23,23,0.08)';
+        ctx.lineWidth = 1.5;
+        const shift = (progress * 120) % 48;
+        for (let x = -48 + shift; x < w; x += 48) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 48) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+      } else if (fx === 'confetti') {
+        const confColors = ['#FFE58F', '#C9A7F5', '#FFC5A8', '#D5EFD8', '#F8D5E1'];
+        for (let i = 0; i < 24; i++) {
+          const cx = ((i * 137) % w);
+          const cy = ((i * 89 + progress * h * 1.4) % (h + 40)) - 20;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(progress * 6 + i);
+          ctx.fillStyle = confColors[i % confColors.length];
+          ctx.fillRect(-6, -4, 12, 8);
+          ctx.restore();
+        }
+      }
+
+      // 4 Scenes: 0 (Intro), 1 (Product Mockup), 2 (3 Feature Cards), 3 (CTA Outro)
+      const scene =
+        progress < 0.25 ? 0 : progress < 0.55 ? 1 : progress < 0.8 ? 2 : 3;
       const localT =
         scene === 0
-          ? progress / 0.35
+          ? progress / 0.25
           : scene === 1
-            ? (progress - 0.35) / 0.37
-            : (progress - 0.72) / 0.28;
+            ? (progress - 0.25) / 0.3
+            : scene === 2
+              ? (progress - 0.55) / 0.25
+              : (progress - 0.8) / 0.2;
 
-      const pop = Math.min(1, localT * 2.2);
+      const ease = 1 - Math.pow(1 - Math.min(1, localT * 1.8), 3);
+
       ctx.save();
       ctx.translate(w / 2, h / 2);
-      ctx.scale(0.9 + pop * 0.1, 0.9 + pop * 0.1);
-      ctx.globalAlpha = pop;
-
-      ctx.fillStyle = '#171717';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
 
       if (scene === 0) {
-        drawRoundedRectPath(ctx, -120, -110, 240, 42, 21);
-        ctx.fillStyle = '#FFE58F';
+        ctx.globalAlpha = ease;
+        ctx.scale(0.88 + ease * 0.12, 0.88 + ease * 0.12);
+
+        // Badge
+        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+        const bw = ctx.measureText(badgeText).width + 44;
+        drawRoundedRectPath(ctx, -bw / 2, -120, bw, 42, 21);
+        ctx.fillStyle = accentColor;
         ctx.fill();
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#242424';
         ctx.stroke();
         ctx.fillStyle = '#171717';
-        ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('INTRODUCING', 0, -89);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, 0, -99);
 
-        ctx.font = '900 84px "Bricolage Grotesque", sans-serif';
-        ctx.fillText(productName, 0, 10, w - 80);
+        ctx.fillStyle = fg;
+        ctx.font = `900 ${aspect === '9:16' ? 56 : 76}px "Bricolage Grotesque", sans-serif`;
+        ctx.fillText(productName, 0, -10, w - 70);
+
+        ctx.fillStyle = isDark ? 'rgba(247,244,237,0.78)' : 'rgba(23,23,23,0.75)';
+        ctx.font = `600 ${aspect === '9:16' ? 22 : 26}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(tagline, 0, 58, w - 80);
       } else if (scene === 1) {
-        ctx.font = '900 54px "Bricolage Grotesque", sans-serif';
-        ctx.fillText(tagline, 0, -20, w - 100);
-        ctx.fillStyle = '#626262';
-        ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText('No signup · No watermarks · 100% browser', 0, 46);
+        // Floating Product Window Showcase
+        const frameW = Math.min(w * 0.78, 660);
+        const frameH = Math.min(h * 0.68, 390);
+        const floatY = Math.sin(localT * Math.PI * 2) * 8;
+        const tilt = (1 - ease) * 0.08;
+        ctx.rotate(-tilt);
+        ctx.translate(0, floatY);
+        ctx.scale(0.92 + ease * 0.08, 0.92 + ease * 0.08);
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.28)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 16;
+        drawRoundedRectPath(ctx, -frameW / 2, -frameH / 2, frameW, frameH, 20);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        drawRoundedRectPath(ctx, -frameW / 2, -frameH / 2, frameW, frameH, 20);
+        ctx.clip();
+        drawWindowChrome(ctx, -frameW / 2, -frameH / 2, frameW, 34, 20, 'browser-light', 'makebun.site');
+        ctx.drawImage(productShot, -frameW / 2, -frameH / 2 + 34, frameW, frameH - 34);
+        ctx.restore();
+
+        drawRoundedRectPath(ctx, -frameW / 2, -frameH / 2, frameW, frameH, 20);
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#242424';
+        ctx.stroke();
+      } else if (scene === 2) {
+        // 3 Animated Bento Feature Cards
+        const stats = [
+          { label: stat1, bg: '#FFE58F' },
+          { label: stat2, bg: '#D5EFD8' },
+          { label: stat3, bg: '#FFC5A8' },
+        ];
+        const isVertical = aspect === '9:16';
+        const cardW = isVertical ? w * 0.76 : (w - 140) / 3;
+        const cardH = isVertical ? 110 : 180;
+
+        stats.forEach((st, idx) => {
+          const itemEase = Math.max(0, Math.min(1, (localT - idx * 0.14) * 2.4));
+          const cx = isVertical ? 0 : (idx - 1) * (cardW + 20);
+          const cy = isVertical ? (idx - 1) * (cardH + 22) : 0;
+
+          ctx.save();
+          ctx.translate(cx, cy + (1 - itemEase) * 35);
+          ctx.globalAlpha = itemEase;
+
+          drawRoundedRectPath(ctx, -cardW / 2 + 6, -cardH / 2 + 6, cardW, cardH, 22);
+          ctx.fillStyle = '#242424';
+          ctx.fill();
+
+          drawRoundedRectPath(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 22);
+          ctx.fillStyle = st.bg;
+          ctx.fill();
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = '#242424';
+          ctx.stroke();
+
+          ctx.fillStyle = '#171717';
+          ctx.font = `900 ${isVertical ? 28 : 30}px "Bricolage Grotesque", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(st.label, 0, 0, cardW - 24);
+          ctx.restore();
+        });
       } else {
-        drawRoundedRectPath(ctx, -260, -45, 520, 90, 22);
-        ctx.fillStyle = '#FFC5A8';
+        // CTA Outro
+        ctx.scale(0.88 + ease * 0.12, 0.88 + ease * 0.12);
+        const btnW = Math.min(w - 80, 540);
+        const btnH = 92;
+
+        drawRoundedRectPath(ctx, -btnW / 2 + 8, -btnH / 2 + 8, btnW, btnH, 24);
+        ctx.fillStyle = '#242424';
+        ctx.fill();
+
+        drawRoundedRectPath(ctx, -btnW / 2, -btnH / 2, btnW, btnH, 24);
+        ctx.fillStyle = accentColor;
         ctx.fill();
         ctx.lineWidth = 4;
         ctx.strokeStyle = '#242424';
         ctx.stroke();
+
         ctx.fillStyle = '#171717';
-        ctx.font = '900 32px "Bricolage Grotesque", sans-serif';
-        ctx.fillText(ctaText, 0, 2, 480);
+        ctx.font = `900 ${aspect === '9:16' ? 26 : 32}px "Bricolage Grotesque", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ctaText, 0, 2, btnW - 40);
       }
+
       ctx.restore();
     },
-    [backdropId, productName, tagline, ctaText]
+    [
+      getDims,
+      backdropId,
+      theme,
+      fx,
+      accentColor,
+      badgeText,
+      productName,
+      tagline,
+      stat1,
+      stat2,
+      stat3,
+      ctaText,
+      productShot,
+      aspect,
+    ]
   );
 
   useEffect(() => {
     const c = canvasRef.current;
     if (!c) return;
-    c.width = 960;
-    c.height = 540;
+    const { w, h } = getDims();
+    c.width = w;
+    c.height = h;
     const ctx = c.getContext('2d')!;
+
+    if (!isPlaying) {
+      const sceneProgress = [0.15, 0.42, 0.72, 0.94][manualScene] ?? 0.15;
+      renderFrame(ctx, sceneProgress);
+      return;
+    }
+
     let raf = 0;
     const start = performance.now();
+    const durationMs = durationSec * 1000;
     const loop = (now: number) => {
-      renderFrame(ctx, ((now - start) % 4500) / 4500);
+      renderFrame(ctx, ((now - start) % durationMs) / durationMs);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [renderFrame]);
+  }, [renderFrame, getDims, isPlaying, manualScene, durationSec]);
 
   const handleExport = async () => {
     setIsExporting(true);
+    const { w, h } = getDims();
     try {
       const opts = {
-        width: 960,
-        height: 540,
+        width: w,
+        height: h,
         fps: exportFmt === 'gif' ? 20 : 30,
-        durationMs: 4500,
+        durationMs: durationSec * 1000,
         renderFrame: (ctx: CanvasRenderingContext2D, p: number) => renderFrame(ctx, p),
         onProgress: (pct: number) =>
           setStatusMessage(`Encoding ${exportFmt.toUpperCase()}... ${pct}%`),
@@ -550,31 +756,161 @@ export const ProductLaunchVideoMakerTool: React.FC<{
 
   const controls = (
     <>
-      <ControlSection title="Launch Copy">
-        <input
-          type="text"
-          value={productName}
-          onChange={(e) => setProductName(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
-        />
-        <input
-          type="text"
-          value={tagline}
-          onChange={(e) => setTagline(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium mb-1.5"
-        />
-        <input
-          type="text"
-          value={ctaText}
-          onChange={(e) => setCtaText(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
-        />
+      <ControlSection title="Scenes & Playback">
+        <div className="grid grid-cols-4 gap-1 mb-2">
+          {['Intro', 'App', 'Stats', 'CTA'].map((label, idx) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => {
+                setIsPlaying(false);
+                setManualScene(idx);
+              }}
+              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+                !isPlaying && manualScene === idx
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsPlaying((p) => !p)}
+          className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#E8DAFA] text-[#171717] inline-flex items-center justify-center gap-1.5"
+        >
+          {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+          {isPlaying ? 'Pause Timeline' : 'Play Full Reel'}
+        </button>
       </ControlSection>
-      <ControlSection title="Backdrop">
+
+      <ControlSection title="Theme & Background FX">
+        <div className="grid grid-cols-3 gap-1.5 mb-2">
+          {(['brutalist', 'keynote', 'midnight', 'bento', 'arcade'] as LaunchTheme[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTheme(t)}
+              className={`py-1 rounded-lg text-[11px] font-bold capitalize border-[1.5px] ${
+                theme === t
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-4 gap-1 mb-2">
+          {(['orbs', 'grid', 'confetti', 'none'] as LaunchFx[]).map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFx(f)}
+              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+                fx === f
+                  ? 'bg-[#D5EFD8] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
         <BackdropPicker value={backdropId} onChange={setBackdropId} />
       </ControlSection>
-      <ControlSection title="Export Format">
-        <div className="grid grid-cols-2 gap-2">
+
+      <ControlSection title="Copy & Feature Cards">
+        <div className="space-y-1.5">
+          <input
+            type="text"
+            value={badgeText}
+            onChange={(e) => setBadgeText(e.target.value)}
+            placeholder="Intro badge"
+            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+          />
+          <input
+            type="text"
+            value={productName}
+            onChange={(e) => setProductName(e.target.value)}
+            placeholder="Product name"
+            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+          />
+          <input
+            type="text"
+            value={tagline}
+            onChange={(e) => setTagline(e.target.value)}
+            placeholder="Tagline"
+            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
+          />
+          <div className="grid grid-cols-3 gap-1">
+            <input
+              type="text"
+              value={stat1}
+              onChange={(e) => setStat1(e.target.value)}
+              className="px-2 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
+            />
+            <input
+              type="text"
+              value={stat2}
+              onChange={(e) => setStat2(e.target.value)}
+              className="px-2 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
+            />
+            <input
+              type="text"
+              value={stat3}
+              onChange={(e) => setStat3(e.target.value)}
+              className="px-2 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
+            />
+          </div>
+          <input
+            type="text"
+            value={ctaText}
+            onChange={(e) => setCtaText(e.target.value)}
+            placeholder="CTA text"
+            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+          />
+        </div>
+      </ControlSection>
+
+      <ControlSection title="Aspect, Accent & Export">
+        <div className="grid grid-cols-3 gap-1.5 mb-2">
+          {(['16:9', '1:1', '9:16'] as const).map((a) => (
+            <button
+              key={a}
+              type="button"
+              onClick={() => setAspect(a)}
+              className={`py-1 rounded-lg text-[11px] font-bold border-[1.5px] ${
+                aspect === a
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {a}
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="text-xs font-bold">Accent</span>
+          <div className="flex gap-1.5">
+            {['#FFE58F', '#FFC5A8', '#C9A7F5', '#D5EFD8'].map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setAccentColor(c)}
+                style={{ backgroundColor: c }}
+                className={`w-6 h-6 rounded-full border-[1.5px] ${
+                  accentColor === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                }`}
+                aria-label={c}
+              />
+            ))}
+          </div>
+        </div>
+        <RangeControl label="Total Duration" value={durationSec} min={4} max={12} unit="s" onChange={setDurationSec} />
+        <div className="grid grid-cols-2 gap-2 mt-2">
           {(['gif', 'webm'] as const).map((fmt) => (
             <button
               key={fmt}
@@ -598,6 +934,8 @@ export const ProductLaunchVideoMakerTool: React.FC<{
     <EditorShell
       tool={tool}
       onBack={onBack}
+      onUploadFile={(f) => void handleUploadShot(f)}
+      uploadLabel="Product Screenshot"
       exportLabel={`Export ${exportFmt.toUpperCase()}`}
       isExporting={isExporting}
       onExport={() => void handleExport()}

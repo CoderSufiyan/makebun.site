@@ -31,16 +31,31 @@ interface StudioProps {
   onBack: () => void;
 }
 
+type PatternOverlay = 'none' | 'dots' | 'grid' | 'stripes' | 'rings';
+
 interface StudioState {
   backdropId: string;
+  pattern: PatternOverlay;
   padding: number;
   radius: number;
   shadow: number;
+  tiltDeg: number;
+  glassBorder: boolean;
+  signatureText: string;
   frameStyle: FrameStyle;
   browserUrl: string;
   aspectRatio: AspectRatioPreset;
   deviceColor: 'dark' | 'light';
 }
+
+const CREATIVE_PRESETS: { label: string; patch: Partial<StudioState> }[] = [
+  { label: 'Makebun Pop', patch: { backdropId: 'lavender-dream', pattern: 'dots', tiltDeg: -2, glassBorder: true, frameStyle: 'macos-light' } },
+  { label: 'Apple Glass', patch: { backdropId: 'mint-breeze', pattern: 'none', tiltDeg: 0, glassBorder: true, shadow: 42, frameStyle: 'macos-light' } },
+  { label: 'Midnight Glow', patch: { backdropId: 'ocean-deep', pattern: 'rings', tiltDeg: 2, glassBorder: true, frameStyle: 'macos-dark' } },
+  { label: 'Warm Paper', patch: { backdropId: 'warm-cream', pattern: 'grid', tiltDeg: 0, glassBorder: false, shadow: 18, frameStyle: 'browser-light' } },
+  { label: 'Sunset Bold', patch: { backdropId: 'sunset-pro', pattern: 'stripes', tiltDeg: -3, glassBorder: true, frameStyle: 'browser-dark' } },
+  { label: 'Clean', patch: { backdropId: 'transparent', pattern: 'none', tiltDeg: 0, glassBorder: false, padding: 24, frameStyle: 'none' } },
+];
 
 const DEFAULT_STATE = (toolId: string): StudioState => ({
   backdropId:
@@ -49,9 +64,13 @@ const DEFAULT_STATE = (toolId: string): StudioState => ({
       : toolId === 'laptop-mockup'
         ? 'mint-breeze'
         : 'lavender-dream',
+  pattern: 'dots',
   padding: toolId === 'phone-mockup' ? 64 : 72,
   radius: 18,
   shadow: 32,
+  tiltDeg: 0,
+  glassBorder: true,
+  signatureText: '',
   frameStyle: toolId === 'browser-mockup' ? 'browser-light' : 'macos-light',
   browserUrl: 'https://makebun.site',
   aspectRatio: 'auto',
@@ -210,6 +229,79 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
 
       paintBackdrop(ctx, targetCanvas.width, targetCanvas.height, backdrop);
 
+      // Pattern Overlay
+      if (state.pattern !== 'none' && backdrop.type !== 'transparent') {
+        ctx.save();
+        const isDarkBg = state.backdropId === 'midnight' || state.backdropId === 'ocean-deep';
+        ctx.strokeStyle = isDarkBg ? 'rgba(255,255,255,0.12)' : 'rgba(23,23,23,0.09)';
+        ctx.fillStyle = isDarkBg ? 'rgba(255,255,255,0.16)' : 'rgba(23,23,23,0.11)';
+        const step = 28 * scaleMultiplier;
+
+        if (state.pattern === 'dots') {
+          for (let x = step; x < targetCanvas.width; x += step) {
+            for (let y = step; y < targetCanvas.height; y += step) {
+              ctx.beginPath();
+              ctx.arc(x, y, 1.8 * scaleMultiplier, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else if (state.pattern === 'grid') {
+          ctx.lineWidth = 1.2 * scaleMultiplier;
+          for (let x = step; x < targetCanvas.width; x += step * 1.5) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, targetCanvas.height);
+            ctx.stroke();
+          }
+          for (let y = step; y < targetCanvas.height; y += step * 1.5) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(targetCanvas.width, y);
+            ctx.stroke();
+          }
+        } else if (state.pattern === 'rings') {
+          ctx.lineWidth = 1.5 * scaleMultiplier;
+          for (let r = 80 * scaleMultiplier; r < targetCanvas.width; r += 85 * scaleMultiplier) {
+            ctx.beginPath();
+            ctx.arc(targetCanvas.width / 2, targetCanvas.height / 2, r, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else if (state.pattern === 'stripes') {
+          ctx.lineWidth = 6 * scaleMultiplier;
+          for (let x = -targetCanvas.height; x < targetCanvas.width + targetCanvas.height; x += step * 1.6) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x + targetCanvas.height, targetCanvas.height);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      }
+
+      // Optional Creator Signature Watermark
+      if (state.signatureText.trim()) {
+        ctx.save();
+        const isDarkBg = state.backdropId === 'midnight' || state.backdropId === 'ocean-deep';
+        ctx.fillStyle = isDarkBg ? 'rgba(255,255,255,0.75)' : 'rgba(23,23,23,0.7)';
+        ctx.font = `700 ${15 * scaleMultiplier}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(
+          state.signatureText,
+          targetCanvas.width - 22 * scaleMultiplier,
+          targetCanvas.height - 16 * scaleMultiplier
+        );
+        ctx.restore();
+      }
+
+      // Apply optional subtle tilt around canvas center
+      ctx.save();
+      if (state.tiltDeg !== 0) {
+        ctx.translate(targetCanvas.width / 2, targetCanvas.height / 2);
+        ctx.rotate((state.tiltDeg * Math.PI) / 180);
+        ctx.translate(-targetCanvas.width / 2, -targetCanvas.height / 2);
+      }
+
       const drawX = (targetCanvas.width - contentW) / 2;
       const drawY =
         (targetCanvas.height - (contentH + chromeH + (tool.id === 'laptop-mockup' ? 28 * scaleMultiplier : 0))) /
@@ -281,6 +373,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
         );
         ctx.fillStyle = '#111115';
         ctx.fill();
+        ctx.restore();
         return;
       }
 
@@ -345,6 +438,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
         );
         ctx.fillStyle = isDark ? '#17161B' : '#B5B1A8';
         ctx.fill();
+        ctx.restore();
         return;
       }
 
@@ -381,6 +475,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
           ctx.drawImage(img, cx + (cellW - dw) / 2, cy + (cellH - dh) / 2, dw, dh);
           ctx.restore();
         }
+        ctx.restore();
         return;
       }
 
@@ -416,6 +511,21 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
 
       ctx.drawImage(primary, drawX, drawY + chromeH, contentW, contentH);
       ctx.restore();
+
+      if (state.glassBorder) {
+        drawRoundedRectPath(
+          ctx,
+          drawX - 4 * scaleMultiplier,
+          drawY - 4 * scaleMultiplier,
+          contentW + 8 * scaleMultiplier,
+          totalBoxH + 8 * scaleMultiplier,
+          r + 4 * scaleMultiplier
+        );
+        ctx.lineWidth = 4 * scaleMultiplier;
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.stroke();
+      }
+      ctx.restore();
     },
     [sourceImages, state, tool.id]
   );
@@ -444,11 +554,42 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
 
   const controls = (
     <>
-      <ControlSection title="Backdrop">
+      <ControlSection title="1-Click Presets">
+        <div className="grid grid-cols-2 gap-1.5">
+          {CREATIVE_PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              onClick={() => updateState(p.patch)}
+              className="py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FFE58F] hover:text-[#171717] transition-colors"
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </ControlSection>
+
+      <ControlSection title="Backdrop & Pattern">
         <BackdropPicker
           value={state.backdropId}
           onChange={(backdropId) => updateState({ backdropId })}
         />
+        <div className="grid grid-cols-5 gap-1 pt-2">
+          {(['none', 'dots', 'grid', 'rings', 'stripes'] as PatternOverlay[]).map((pat) => (
+            <button
+              key={pat}
+              type="button"
+              onClick={() => updateState({ pattern: pat })}
+              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+                state.pattern === pat
+                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              }`}
+            >
+              {pat}
+            </button>
+          ))}
+        </div>
       </ControlSection>
 
       {tool.id === 'screenshot-collage' && (
@@ -561,6 +702,30 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
           max={64}
           unit="px"
           onChange={(shadow) => updateState({ shadow })}
+        />
+        <RangeControl
+          label="Tilt Angle"
+          value={state.tiltDeg}
+          min={-12}
+          max={12}
+          unit="°"
+          onChange={(tiltDeg) => updateState({ tiltDeg })}
+        />
+        <label className="flex items-center gap-2 text-xs font-semibold pt-1 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={state.glassBorder}
+            onChange={(e) => updateState({ glassBorder: e.target.checked })}
+            className="accent-[#C9A7F5]"
+          />
+          Frosted glass outer ring
+        </label>
+        <input
+          type="text"
+          value={state.signatureText}
+          onChange={(e) => updateState({ signatureText: e.target.value })}
+          placeholder="Optional signature (e.g. @yourhandle)"
+          className="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
         />
       </ControlSection>
 
