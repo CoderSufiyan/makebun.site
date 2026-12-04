@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { ContactPage } from '@/components/layout/ContactPage';
+import { ContactModal } from '@/components/layout/ContactModal';
 import { HeroWorkspaceIllustration } from '@/components/mascot/HeroWorkspaceIllustration';
 import { BunMascot } from '@/components/mascot/BunMascot';
 import { ToolCard } from '@/components/discovery/ToolCard';
@@ -57,9 +57,7 @@ export function App() {
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
-  const [showContactPage, setShowContactPage] = useState<boolean>(
-    () => window.location.pathname === '/contact'
-  );
+  const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [activeEditorTool, setActiveEditorTool] = useState<ToolDefinition | null>(() => {
     const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
     if (!match) return null;
@@ -73,12 +71,6 @@ export function App() {
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      if (window.location.pathname === '/contact') {
-        setShowContactPage(true);
-        setActiveEditorTool(null);
-        return;
-      }
-      setShowContactPage(false);
       const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
       if (!match) {
         setActiveEditorTool(null);
@@ -175,10 +167,7 @@ export function App() {
   };
 
   const handleOpenContact = () => {
-    setActiveEditorTool(null);
-    setShowContactPage(true);
-    window.history.pushState({}, '', '/contact');
-    window.scrollTo({ top: 0 });
+    setContactOpen(true);
   };
 
   const handleSidebarSelect = (view: string) => {
@@ -220,17 +209,6 @@ export function App() {
   );
 
   const activeCategoryMeta = CATEGORIES.find((c) => c.id === activeView);
-
-  if (showContactPage) {
-    return (
-      <ContactPage
-        onBack={() => {
-          setShowContactPage(false);
-          window.history.pushState({}, '', '/');
-        }}
-      />
-    );
-  }
 
   if (activeEditorTool) {
     return (
@@ -835,6 +813,12 @@ export function App() {
         onToggleFavorite={handleToggleFavorite}
         onClose={() => setSelectedTool(null)}
         onSelectRelated={handleSelectTool}
+      />
+
+      {/* Contact Popover / Modal */}
+      <ContactModal
+        open={contactOpen}
+        onClose={() => setContactOpen(false)}
       />
     </div>
   );
