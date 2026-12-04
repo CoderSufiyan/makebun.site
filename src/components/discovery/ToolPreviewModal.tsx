@@ -6,7 +6,6 @@ import {
   Layers,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   X,
 } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
@@ -96,24 +95,10 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
         <div className="mt-4 p-3.5 rounded-xl bg-[#E8DAFA] border-[1.5px] border-[#242424] text-[#171717] flex items-center gap-3">
           <BunMascot pose="pencil" className="w-12 h-12 shrink-0" />
           <div className="text-xs leading-relaxed">
-            {tool.status === 'milestone-1' ? (
-              <>
-                <div className="font-bold flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  First Vertical Slice Target
-                </div>
-                <p className="mt-0.5">
-                  Once you approve this landing page design, <strong>Screenshot Beautifier</strong> is the first full end-to-end editor we will build (local import, canvas layers, IndexedDB persistence, and real PNG export).
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="font-bold">Landing Page Preview · {tool.launchPhase}</div>
-                <p className="mt-0.5">
-                  We never ship fake or simulated tools. This tool is registered in our launch-day 50-tool architecture and will be built on top of our shared engines.
-                </p>
-              </>
-            )}
+            <div className="font-bold">Coming in {tool.launchPhase}</div>
+            <p className="mt-0.5">
+              We never ship fake or simulated tools. This tool is registered in our launch-day 50-tool architecture and will be built on top of our shared engines.
+            </p>
           </div>
         </div>
 

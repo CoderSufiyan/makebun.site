@@ -5,11 +5,12 @@ import type { ToolDefinition } from '@/types/tool';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
 
 interface UniversalDropCardProps {
-  onSelectTool: (tool: ToolDefinition) => void;
+  onSelectTool: (tool: ToolDefinition, file?: File) => void;
   fileInputRef?: React.RefObject<HTMLInputElement | null>;
 }
 
 interface DetectedFile {
+  file: File;
   name: string;
   sizeLabel: string;
   kindLabel: string;
@@ -58,6 +59,7 @@ function detectToolsForFile(file: File): DetectedFile {
   const suggestedTools = TOOL_REGISTRY.filter((t) => ids.includes(t.id));
 
   return {
+    file,
     name: file.name || 'Pasted asset',
     sizeLabel: formatBytes(file.size),
     kindLabel,
@@ -233,7 +235,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
                 <button
                   key={tool.id}
                   type="button"
-                  onClick={() => onSelectTool(tool)}
+                  onClick={() => onSelectTool(tool, detected.file)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-[1.5px] border-[#242424] text-xs font-bold bun-btn ${ACCENT_BG[tool.color]}`}
                 >
                   <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />

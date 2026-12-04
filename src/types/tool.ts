@@ -15,7 +15,7 @@ export type ToolCategoryId =
   | 'animation'
   | 'ai-tools';
 
-export type AvailabilityStatus = 'milestone-1' | 'roadmap';
+export type AvailabilityStatus = 'ready' | 'roadmap';
 
 export type AccentColorToken =
   | 'lavender'

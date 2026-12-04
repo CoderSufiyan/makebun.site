@@ -141,7 +141,7 @@ export const TEMPLATE_COLLECTIONS: TemplateCollection[] = [
  * Curated launch-day 50-tool registry (Section 14).
  * Powers instant search, fuzzy/synonym matching, category filters, and Cmd+K palette.
  */
-export const TOOL_REGISTRY: ToolDefinition[] = [
+export const RAW_TOOL_REGISTRY: ToolDefinition[] = [
   // Screenshots — 5
   {
     id: 'screenshot-beautifier',
@@ -159,10 +159,10 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
     mobileCompatible: true,
     requiredEngines: ['canvas-engine', 'export-engine'],
     relatedTools: ['screenshot-annotations', 'screenshot-blur', 'browser-mockup'],
-    status: 'milestone-1',
+    status: 'ready',
     isPopular: true,
     isNew: true,
-    launchPhase: 'Flagship Vertical Slice',
+    launchPhase: 'Ready now',
   },
   {
     id: 'screenshot-annotations',
@@ -1129,6 +1129,36 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
   },
 ];
 
+export const READY_TOOL_IDS = new Set([
+  'screenshot-beautifier',
+  'screenshot-blur',
+  'screenshot-annotations',
+  'screenshot-comparison',
+  'screenshot-collage',
+  'phone-mockup',
+  'laptop-mockup',
+  'browser-mockup',
+  'youtube-thumbnail-maker',
+  'instagram-post-maker',
+  'instagram-story-maker',
+  'quote-card-maker',
+  'image-compressor',
+  'image-cropper',
+  'image-resizer',
+  'social-media-image-resizer',
+  'typewriter-animation',
+  'gradient-text',
+  'glitch-text',
+  'countdown-maker',
+  'screen-recorder',
+]);
+
+export const TOOL_REGISTRY: ToolDefinition[] = RAW_TOOL_REGISTRY.map((t) =>
+  READY_TOOL_IDS.has(t.id)
+    ? { ...t, status: 'ready', launchPhase: 'Ready now' }
+    : t
+);
+
 export function searchTools(
   query: string,
   category: string | null = null,
@@ -1171,8 +1201,8 @@ export function searchTools(
     filtered = [...filtered].sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
   } else {
     filtered = [...filtered].sort((a, b) => {
-      if (a.status === 'milestone-1' && b.status !== 'milestone-1') return -1;
-      if (b.status === 'milestone-1' && a.status !== 'milestone-1') return 1;
+      if (a.status === 'ready' && b.status !== 'ready') return -1;
+      if (b.status === 'ready' && a.status !== 'ready') return 1;
       return Number(Boolean(b.isPopular)) - Number(Boolean(a.isPopular));
     });
   }

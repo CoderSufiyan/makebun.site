@@ -39,12 +39,12 @@ export const ToolCard: React.FC<ToolCardProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5">
-            {tool.status === 'milestone-1' && (
+            {tool.status === 'ready' && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D5EFD8] text-[#171717] border border-[#242424]">
-                Flagship
+                Ready
               </span>
             )}
-            {tool.isNew && tool.status !== 'milestone-1' && (
+            {tool.isNew && tool.status !== 'ready' && (
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFE58F] text-[#171717] border border-[#242424]">
                 New
               </span>

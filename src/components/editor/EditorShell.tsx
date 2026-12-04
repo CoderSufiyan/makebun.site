@@ -1,0 +1,203 @@
+import React, { useState } from 'react';
+import {
+  ArrowLeft,
+  Check,
+  Download,
+  Redo2,
+  SlidersHorizontal,
+  Undo2,
+  Upload,
+  X,
+} from 'lucide-react';
+import type { ToolDefinition } from '@/types/tool';
+import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+
+interface EditorShellProps {
+  tool: ToolDefinition;
+  onBack: () => void;
+  onUploadFile?: (file: File) => void;
+  acceptFiles?: string;
+  uploadLabel?: string;
+  canUndo?: boolean;
+  canRedo?: boolean;
+  onUndo?: () => void;
+  onRedo?: () => void;
+  exportLabel?: string;
+  isExporting?: boolean;
+  onExport?: () => void;
+  statusMessage?: string | null;
+  savedIndicator?: string | null;
+  controls: React.ReactNode;
+  children: React.ReactNode;
+}
+
+export const EditorShell: React.FC<EditorShellProps> = ({
+  tool,
+  onBack,
+  onUploadFile,
+  acceptFiles = 'image/*',
+  uploadLabel = 'Upload Image',
+  canUndo = false,
+  canRedo = false,
+  onUndo,
+  onRedo,
+  exportLabel = 'Export',
+  isExporting = false,
+  onExport,
+  statusMessage,
+  savedIndicator,
+  controls,
+  children,
+}) => {
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
+      {/* Top Studio Bar */}
+      <header className="sticky top-0 z-30 h-14 px-3 sm:px-5 bg-[var(--bun-surface)] border-b-[1.5px] border-[var(--bun-border)] flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={onBack}
+            className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] shrink-0"
+            aria-label="Back to Makebun home"
+            title="Back to all tools"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+
+          <div
+            className={`w-8 h-8 rounded-lg border border-[#242424] flex items-center justify-center shrink-0 text-[#171717] ${ACCENT_BG[tool.color]}`}
+          >
+            <ToolIcon name={tool.icon} className="w-4 h-4" />
+          </div>
+
+          <div className="min-w-0">
+            <h1 className="font-display font-extrabold text-sm sm:text-base truncate">
+              {tool.name}
+            </h1>
+            <div className="hidden sm:flex items-center gap-2 text-[10px] font-semibold text-[var(--bun-text-secondary)]">
+              <span>100% browser-local</span>
+              {savedIndicator && (
+                <span className="inline-flex items-center gap-0.5 text-[#16A34A] font-bold">
+                  <Check className="w-3 h-3" /> {savedIndicator}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Right Actions */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {(onUndo || onRedo) && (
+            <div className="hidden sm:flex items-center gap-1 mr-1">
+              <button
+                type="button"
+                onClick={onUndo}
+                disabled={!canUndo}
+                className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] disabled:opacity-35 hover:bg-[var(--bun-surface-muted)]"
+                aria-label="Undo"
+                title="Undo"
+              >
+                <Undo2 className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={onRedo}
+                disabled={!canRedo}
+                className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] disabled:opacity-35 hover:bg-[var(--bun-surface-muted)]"
+                aria-label="Redo"
+                title="Redo"
+              >
+                <Redo2 className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {onUploadFile && (
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold cursor-pointer">
+              <Upload className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{uploadLabel}</span>
+              <input
+                type="file"
+                accept={acceptFiles}
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) onUploadFile(f);
+                  e.target.value = '';
+                }}
+              />
+            </label>
+          )}
+
+          {/* Mobile settings trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileSheetOpen(true)}
+            className="lg:hidden p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[#E8DAFA] text-[#171717]"
+            aria-label="Open editor settings"
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+          </button>
+
+          {onExport && (
+            <button
+              type="button"
+              onClick={onExport}
+              disabled={isExporting}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-extrabold bun-btn disabled:opacity-60"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>{isExporting ? 'Exporting...' : exportLabel}</span>
+            </button>
+          )}
+        </div>
+      </header>
+
+      {/* Main Split Workspace */}
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0">
+        {/* Center Canvas Area */}
+        <div className="flex-1 min-w-0 p-3 sm:p-6 flex flex-col items-center justify-center bun-dot-grid relative overflow-auto">
+          {statusMessage && (
+            <div className="mb-3 px-3.5 py-1.5 rounded-full bg-[#D5EFD8] text-[#171717] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
+              {statusMessage}
+            </div>
+          )}
+          <div className="w-full flex items-center justify-center">{children}</div>
+        </div>
+
+        {/* Desktop Right Inspector */}
+        <aside className="hidden lg:block w-80 xl:w-88 shrink-0 border-l-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] p-4 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
+          <div className="space-y-4">{controls}</div>
+        </aside>
+      </div>
+
+      {/* Mobile Bottom Sheet for Settings */}
+      {mobileSheetOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end">
+          <div
+            className="fixed inset-0 bg-black/45"
+            onClick={() => setMobileSheetOpen(false)}
+          />
+          <div className="relative z-10 bg-[var(--bun-surface)] border-t-[1.5px] border-[var(--bun-border)] rounded-t-3xl p-5 max-h-[78vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-4">
+              <span className="font-display font-extrabold text-base">
+                Editor Settings
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileSheetOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-[var(--bun-surface-muted)]"
+                aria-label="Close settings"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-4">{controls}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

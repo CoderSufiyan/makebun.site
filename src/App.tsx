@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Check,
   Clock,
+  Download,
   FolderKanban,
   HardDrive,
   Heart,
@@ -10,6 +11,7 @@ import {
   Lock,
   Search,
   Sparkles,
+  Trash2,
   X,
 } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
@@ -20,6 +22,9 @@ import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
 import { ToolPreviewModal } from '@/components/discovery/ToolPreviewModal';
 import { UniversalDropCard } from '@/components/discovery/UniversalDropCard';
+import { ToolWorkspaceRouter, WORKING_TOOL_IDS } from '@/tools/ToolWorkspaceRouter';
+import { deleteProject, exportProjectFile, listProjects } from '@/engines/storage/db';
+import type { MakebunProject } from '@/engines/project-schema/types';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
 import {
   CATEGORIES,
@@ -51,7 +56,37 @@ export function App() {
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
+  const [activeEditorTool, setActiveEditorTool] = useState<ToolDefinition | null>(() => {
+    const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
+    if (!match) return null;
+    const found = TOOL_REGISTRY.find((t) => t.slug === match[1]);
+    return found && WORKING_TOOL_IDS.has(found.id) ? found : null;
+  });
+  const [handoffFile, setHandoffFile] = useState<File | null>(null);
+  const [savedProjects, setSavedProjects] = useState<MakebunProject[]>([]);
   const dropFileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Sync browser back/forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
+      if (!match) {
+        setActiveEditorTool(null);
+        return;
+      }
+      const found = TOOL_REGISTRY.find((t) => t.slug === match[1]);
+      setActiveEditorTool(found && WORKING_TOOL_IDS.has(found.id) ? found : null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Load saved IndexedDB projects when on landing page
+  useEffect(() => {
+    if (!activeEditorTool) {
+      void listProjects().then(setSavedProjects);
+    }
+  }, [activeEditorTool]);
 
   // Sync theme attribute on <html>
   useEffect(() => {
@@ -84,9 +119,23 @@ export function App() {
     });
   };
 
-  const handleSelectTool = (tool: ToolDefinition) => {
-    setSelectedTool(tool);
+  const handleSelectTool = (tool: ToolDefinition, file?: File) => {
     setRecentIds(recordRecentTool(tool.id));
+    if (WORKING_TOOL_IDS.has(tool.id)) {
+      setSelectedTool(null);
+      setHandoffFile(file ?? null);
+      setActiveEditorTool(tool);
+      window.history.pushState({}, '', `/tools/${tool.slug}`);
+      window.scrollTo({ top: 0 });
+    } else {
+      setSelectedTool(tool);
+    }
+  };
+
+  const handleExitTool = () => {
+    setActiveEditorTool(null);
+    setHandoffFile(null);
+    window.history.pushState({}, '', '/');
   };
 
   const handleNavigateSection = (sectionId: string) => {
@@ -131,6 +180,16 @@ export function App() {
   );
 
   const activeCategoryMeta = CATEGORIES.find((c) => c.id === activeView);
+
+  if (activeEditorTool) {
+    return (
+      <ToolWorkspaceRouter
+        tool={activeEditorTool}
+        initialFile={handoffFile}
+        onBack={handleExitTool}
+      />
+    );
+  }
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
@@ -531,26 +590,74 @@ export function App() {
                     <span className="w-7 h-7 rounded-lg bg-[#DCEBFA] border border-[#242424] flex items-center justify-center text-[#171717]">
                       <Clock className="w-3.5 h-3.5" />
                     </span>
-                    <h3 className="font-display font-bold text-base">Recently Viewed</h3>
+                    <h3 className="font-display font-bold text-base">
+                      {savedProjects.length > 0 ? 'Saved Projects (IndexedDB)' : 'Recently Viewed'}
+                    </h3>
                   </div>
                   <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--bun-text-secondary)]">
                     <FolderKanban className="w-3.5 h-3.5" />
-                    IndexedDB ready
+                    {savedProjects.length} saved
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {recentTools.map((tool) => (
-                    <button
-                      key={tool.id}
-                      type="button"
-                      onClick={() => handleSelectTool(tool)}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold transition-colors"
-                    >
-                      <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
-                      {tool.name}
-                    </button>
-                  ))}
-                </div>
+                {savedProjects.length > 0 ? (
+                  <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                    {savedProjects.slice(0, 5).map((proj) => {
+                      const t = TOOL_REGISTRY.find((item) => item.id === proj.toolId);
+                      return (
+                        <div
+                          key={proj.id}
+                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => t && handleSelectTool(t)}
+                            className="font-bold truncate text-left hover:underline flex-1"
+                          >
+                            {proj.name}
+                          </button>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => exportProjectFile(proj)}
+                              className="p-1 rounded hover:bg-[var(--bun-surface-muted)]"
+                              title="Export .makebun.json"
+                              aria-label="Export project file"
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                void deleteProject(proj.id).then(() =>
+                                  setSavedProjects((p) => p.filter((x) => x.id !== proj.id))
+                                );
+                              }}
+                              className="p-1 rounded hover:bg-[#F8D5E1] text-[#171717]"
+                              title="Delete project"
+                              aria-label="Delete project"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {recentTools.map((tool) => (
+                      <button
+                        key={tool.id}
+                        type="button"
+                        onClick={() => handleSelectTool(tool)}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold transition-colors"
+                      >
+                        <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
+                        {tool.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </section>
           )}
