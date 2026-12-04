@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import { ControlSection, RangeControl } from '@/components/editor/SharedControls';
 import { createSampleScreenshotCanvas } from '@/engines/canvas-engine/canvasHelpers';
 import {
@@ -22,7 +23,7 @@ export const PassportPhotoTool: React.FC<{
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
   const previewRef = useRef<HTMLCanvasElement | null>(null);
-  const [source, setSource] = useState<HTMLCanvasElement>(() => createSampleScreenshotCanvas());
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [presetId, setPresetId] = useState<string>('us');
   const [bgColor, setBgColor] = useState('#FFFFFF');
   const [zoom, setZoom] = useState(110);
@@ -61,6 +62,7 @@ export const PassportPhotoTool: React.FC<{
     const ctx = out.getContext('2d')!;
     ctx.fillStyle = bgColor;
     ctx.fillRect(0, 0, out.width, out.height);
+    if (!source) return out;
 
     const baseScale = Math.max(out.width / source.width, out.height / source.height);
     const scale = baseScale * (zoom / 100);
@@ -74,7 +76,7 @@ export const PassportPhotoTool: React.FC<{
 
   useEffect(() => {
     const canvas = previewRef.current;
-    if (!canvas) return;
+    if (!canvas || !source) return;
     const single = renderSingle();
     if (sheetMode === 'single') {
       canvas.width = single.width;
@@ -209,10 +211,20 @@ export const PassportPhotoTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={previewRef}
-        className="max-w-full max-h-[68vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-white"
-      />
+      {!source ? (
+        <ToolDropzoneCard
+          title="Drop a portrait photo"
+          subtitle="Crop to US, India, UK/EU passport or visa dimensions and export a single photo or 4×6 sheet."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
+        />
+      ) : (
+        <canvas
+          ref={previewRef}
+          className="max-w-full max-h-[68vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-white"
+        />
+      )}
     </EditorShell>
   );
 };

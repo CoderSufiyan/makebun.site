@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Cpu, Download, Sparkles, Upload } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import { ControlSection } from '@/components/editor/SharedControls';
 import { createSampleScreenshotCanvas } from '@/engines/canvas-engine/canvasHelpers';
 import {
@@ -31,9 +32,7 @@ export const LocalAiStudioTools: React.FC<{
   const [hasWebGpu] = useState<boolean>(() =>
     typeof navigator !== 'undefined' && 'gpu' in navigator
   );
-  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement | null>(null);
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [isRunning, setIsRunning] = useState(false);
   const [progressPct, setProgressPct] = useState<number>(0);
@@ -83,7 +82,7 @@ export const LocalAiStudioTools: React.FC<{
 
   // Draw image + optional detections/blur
   useEffect(() => {
-    if (isWhisper || !canvasRef.current) return;
+    if (isWhisper || !canvasRef.current || !sourceCanvas) return;
     const c = canvasRef.current;
     c.width = sourceCanvas.width;
     c.height = sourceCanvas.height;
@@ -121,6 +120,10 @@ export const LocalAiStudioTools: React.FC<{
   }, [isWhisper, sourceCanvas, isDetect, detections, blurDetected]);
 
   const runLocalAi = async () => {
+    if (!sourceCanvas) {
+      setStatusMessage('Upload an image first before running Local AI.');
+      return;
+    }
     setIsRunning(true);
     setProgressPct(5);
     setProgressLabel('Initializing Transformers.js...');
@@ -383,6 +386,14 @@ export const LocalAiStudioTools: React.FC<{
             </button>
           )}
         </div>
+      ) : !sourceCanvas ? (
+        <ToolDropzoneCard
+          title="Drop an image for Local AI"
+          subtitle="Run ONNX neural models directly in your browser via WebGPU/WASM — zero cloud uploads."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSourceCanvas(createSampleScreenshotCanvas())}
+        />
       ) : (
         <div
           className="rounded-xl p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"

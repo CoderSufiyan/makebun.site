@@ -25,6 +25,7 @@ import {
 } from '@/engines/export-engine/imageExport';
 import { createProjectId } from '@/engines/project-schema/types';
 import { saveProject } from '@/engines/storage/db';
+import { loadBrandKit } from '@/engines/storage/brandKit';
 
 interface StudioProps {
   tool: ToolDefinition;
@@ -602,6 +603,22 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            const kit = loadBrandKit();
+            updateState({
+              customGradEnabled: true,
+              customColor1: kit.primaryColor,
+              customColor2: kit.accentColor,
+              signatureText: `${kit.brandName} · ${kit.handle}`,
+            });
+            setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
+          }}
+          className="mt-2 w-full py-2 px-3 rounded-lg text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+        >
+          ✦ Apply Brand Kit
+        </button>
       </ControlSection>
 
       <ControlSection title="Backdrop & Pattern">
@@ -639,6 +656,22 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            const kit = loadBrandKit();
+            updateState({
+              customGradEnabled: true,
+              customColor1: kit.primaryColor,
+              customColor2: kit.accentColor,
+              signatureText: `${kit.brandName} · ${kit.handle}`,
+            });
+            setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
+          }}
+          className="mt-2 w-full py-2 px-3 rounded-lg text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+        >
+          ✦ Apply Brand Kit
+        </button>
       </ControlSection>
 
       {tool.id === 'screenshot-collage' && (

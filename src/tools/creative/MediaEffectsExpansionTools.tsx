@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Upload } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   BackdropPicker,
   ControlSection,
@@ -338,9 +339,7 @@ export const PhotoRetouchAndHalftoneTool: React.FC<{
 }> = ({ tool, initialFile, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isHalftone = tool.id === 'halftone-effect';
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [dotSize, setDotSize] = useState(10);
   const [blurPx, setBlurPx] = useState(0);
   const [brightness, setBrightness] = useState(100);
@@ -366,7 +365,7 @@ export const PhotoRetouchAndHalftoneTool: React.FC<{
 
   useEffect(() => {
     const c = canvasRef.current;
-    if (!c) return;
+    if (!c || !source) return;
     c.width = source.width;
     c.height = source.height;
     const ctx = c.getContext('2d')!;
@@ -423,7 +422,17 @@ export const PhotoRetouchAndHalftoneTool: React.FC<{
         )
       }
     >
-      <canvas ref={canvasRef} className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain" />
+      {!source ? (
+        <ToolDropzoneCard
+          title={isHalftone ? 'Drop an image for halftone dots' : 'Drop an image to retouch'}
+          subtitle="Adjust blur, brightness, contrast, saturation, or halftone dot grids 100% locally."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
+        />
+      ) : (
+        <canvas ref={canvasRef} className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain" />
+      )}
     </EditorShell>
   );
 };

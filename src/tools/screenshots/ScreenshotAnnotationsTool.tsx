@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   ControlSection,
   FormatScaleControls,
@@ -39,9 +40,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [items, setItems] = useState<AnnotationItem[]>([]);
   const [redoStack, setRedoStack] = useState<AnnotationItem[]>([]);
   const [kind, setKind] = useState<AnnotationKind>('arrow');
@@ -81,6 +80,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
 
   const renderCanvas = useCallback(
     (target: HTMLCanvasElement, includeDraft = true) => {
+      if (!source) return;
       target.width = source.width;
       target.height = source.height;
       const ctx = target.getContext('2d');
@@ -316,13 +316,23 @@ export const ScreenshotAnnotationsTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
-      />
+      {!source ? (
+        <ToolDropzoneCard
+          title="Drop a screenshot to annotate"
+          subtitle="Draw crisp arrows, callout boxes, highlights, and text labels locally."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
+        />
+      )}
     </EditorShell>
   );
 };

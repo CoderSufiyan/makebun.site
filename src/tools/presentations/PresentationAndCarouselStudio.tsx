@@ -28,6 +28,7 @@ import {
   exportAnimatedGif,
   exportAnimatedWebM,
 } from '@/engines/animation-engine/videoExport';
+import { loadBrandKit } from '@/engines/storage/brandKit';
 
 interface SlideItem {
   id: string;
@@ -395,6 +396,23 @@ export const PresentationAndCarouselStudio: React.FC<{
             onTextColorChange={setTextColor}
           />
           <RangeControl label="Title Size" value={titleSize} min={36} max={110} unit="px" onChange={setTitleSize} />
+          <button
+            type="button"
+            onClick={() => {
+              const kit = loadBrandKit();
+              setCustomGrad({
+                enabled: true,
+                color1: kit.primaryColor,
+                color2: kit.accentColor,
+                angle: 135,
+              });
+              setTextColor('#FFFFFF');
+              setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
+            }}
+            className="mt-2 w-full py-2 px-3 rounded-xl text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+          >
+            ✦ Apply Brand Kit
+          </button>
         </div>
       </ControlSection>
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   ControlSection,
   FormatScaleControls,
@@ -29,9 +30,7 @@ export const ScreenshotBlurTool: React.FC<{
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [boxes, setBoxes] = useState<RedactBox[]>([]);
   const [redoStack, setRedoStack] = useState<RedactBox[]>([]);
   const [mode, setMode] = useState<'blur' | 'pixelate' | 'solid'>('blur');
@@ -69,6 +68,7 @@ export const ScreenshotBlurTool: React.FC<{
 
   const renderCanvas = useCallback(
     (target: HTMLCanvasElement, includeDraft = true) => {
+      if (!source) return;
       target.width = source.width;
       target.height = source.height;
       const ctx = target.getContext('2d');
@@ -245,13 +245,23 @@ export const ScreenshotBlurTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
-      />
+      {!source ? (
+        <ToolDropzoneCard
+          title="Drop a screenshot to blur or redact"
+          subtitle="Hide API keys, emails, passwords, or faces with blur, pixelate, or solid redaction boxes."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
+        />
+      )}
     </EditorShell>
   );
 };

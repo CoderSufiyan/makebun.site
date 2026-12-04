@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import { ControlSection, RangeControl } from '@/components/editor/SharedControls';
 import {
   createSampleScreenshotCanvas,
@@ -469,9 +470,7 @@ export const ImageEffectsStudio: React.FC<{
   const isPixel = tool.id === 'pixel-art-converter';
   const isAscii = tool.id === 'ascii-art';
 
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [pixelSize, setPixelSize] = useState(12);
   const [duotoneLight, setDuotoneLight] = useState('#FFE58F');
   const [duotoneDark, setDuotoneDark] = useState('#4C1D95');
@@ -505,6 +504,7 @@ export const ImageEffectsStudio: React.FC<{
   };
 
   useEffect(() => {
+    if (!source) return;
     if (isAscii) {
       const cols = 90;
       const rows = Math.max(12, Math.round((cols * source.height) / source.width * 0.5));
@@ -619,7 +619,15 @@ export const ImageEffectsStudio: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      {isAscii ? (
+      {!source ? (
+        <ToolDropzoneCard
+          title={`Drop an image for ${tool.name}`}
+          subtitle="Convert photos into pixel art, ASCII text art, or custom duotone prints locally."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
+        />
+      ) : isAscii ? (
         <pre className="bun-card rounded-2xl p-4 text-[9px] sm:text-[11px] leading-[1.05] font-mono overflow-auto max-w-full max-h-[72vh] bg-[#17161B] text-[#FFE58F]">
           {asciiText}
         </pre>

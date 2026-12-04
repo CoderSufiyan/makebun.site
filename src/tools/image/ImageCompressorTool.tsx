@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   ControlSection,
   FormatScaleControls,
@@ -21,9 +22,7 @@ export const ImageCompressorTool: React.FC<{
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [sourceCanvas, setSourceCanvas] = useState<HTMLCanvasElement | null>(null);
   const [fileName, setFileName] = useState('sample-image');
   const [originalBytes, setOriginalBytes] = useState<number>(0);
   const [compressedBytes, setCompressedBytes] = useState<number>(0);
@@ -64,6 +63,7 @@ export const ImageCompressorTool: React.FC<{
 
   // Recompute compressed output live
   useEffect(() => {
+    if (!sourceCanvas) return;
     let cancelled = false;
     const run = async () => {
       const targetW = Math.min(sourceCanvas.width, maxWidth);
@@ -108,6 +108,10 @@ export const ImageCompressorTool: React.FC<{
       : 0;
 
   const applyTargetKb = async (kb: number) => {
+    if (!sourceCanvas) {
+      setStatusMessage('Upload an image first.');
+      return;
+    }
     setIsTargeting(true);
     setTargetKb(kb);
     const targetBytes = kb * 1024;
@@ -277,7 +281,19 @@ export const ImageCompressorTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      {showCompare && originalUrl && compressedUrl ? (
+      {!sourceCanvas ? (
+        <ToolDropzoneCard
+          title="Drop an image to compress"
+          subtitle="Shrink PNG, JPEG, or WebP to an exact KB target with automatic EXIF & GPS stripping."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => {
+            setSourceCanvas(createSampleScreenshotCanvas());
+            setFileName('sample-image');
+            setOriginalBytes(0);
+          }}
+        />
+      ) : showCompare && originalUrl && compressedUrl ? (
         <div className="relative max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md overflow-hidden select-none">
           <img
             src={compressedUrl}

@@ -8,6 +8,7 @@ import {
   downloadBlob,
   loadImageFromFile,
 } from '@/engines/export-engine/imageExport';
+import { loadBrandKit, type BrandKit } from '@/engines/storage/brandKit';
 
 type SlideAspect = '1:1' | '4:5' | '16:9';
 
@@ -47,6 +48,7 @@ export const CarouselSplitterTool: React.FC<{
   const [slideCount, setSlideCount] = useState(3);
   const [aspect, setAspect] = useState<SlideAspect>('1:1');
   const [showNumbers, setShowNumbers] = useState(true);
+  const [appliedBrand, setAppliedBrand] = useState<BrandKit | null>(null);
   const [slides, setSlides] = useState<string[]>([]);
   const [isExporting, setIsExporting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(
@@ -99,12 +101,23 @@ export const CarouselSplitterTool: React.FC<{
       const label = `${index + 1}/${slideCount}`;
       ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
       const tw = ctx.measureText(label).width;
-      ctx.fillStyle = 'rgba(23,23,23,0.78)';
+      ctx.fillStyle = appliedBrand ? appliedBrand.primaryColor : 'rgba(23,23,23,0.78)';
       ctx.beginPath();
       ctx.roundRect(w - tw - 56, 28, tw + 32, 44, 22);
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
       ctx.fillText(label, w - tw - 40, 59);
+    }
+    if (appliedBrand) {
+      const badge = `${appliedBrand.brandName} · ${appliedBrand.handle}`;
+      ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
+      const bw = ctx.measureText(badge).width;
+      ctx.fillStyle = appliedBrand.accentColor;
+      ctx.beginPath();
+      ctx.roundRect(28, h - 72, bw + 32, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = appliedBrand.primaryColor;
+      ctx.fillText(badge, 44, h - 42);
     }
     return out;
   };
@@ -116,7 +129,7 @@ export const CarouselSplitterTool: React.FC<{
     }
     setSlides(previews);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, slideCount, aspect, showNumbers]);
+  }, [source, slideCount, aspect, showNumbers, appliedBrand]);
 
   const handleDownloadSingle = async (idx: number) => {
     const c = renderSlideCanvas(idx);
@@ -168,7 +181,7 @@ export const CarouselSplitterTool: React.FC<{
           ))}
         </div>
       </ControlSection>
-      <ControlSection title="Badges">
+      <ControlSection title="Badges & Brand Kit">
         <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
           <input
             type="checkbox"
@@ -178,6 +191,17 @@ export const CarouselSplitterTool: React.FC<{
           />
           Show slide counter (1/{slideCount})
         </label>
+        <button
+          type="button"
+          onClick={() => {
+            const kit = loadBrandKit();
+            setAppliedBrand(kit);
+            setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
+          }}
+          className="mt-2 w-full py-2 px-3 rounded-lg text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+        >
+          ✦ Apply Brand Kit
+        </button>
       </ControlSection>
     </>
   );

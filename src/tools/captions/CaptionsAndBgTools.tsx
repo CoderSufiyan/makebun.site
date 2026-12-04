@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Mic, MicOff, Plus, Trash2, Upload } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   BackdropPicker,
   ControlSection,
@@ -33,9 +34,7 @@ export const BackgroundTool: React.FC<{
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isReplacer = tool.id === 'background-replacer';
 
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [tolerance, setTolerance] = useState(38);
   const [feather, setFeather] = useState(12);
   const [targetColor, setTargetColor] = useState<[number, number, number]>([255, 255, 255]);
@@ -78,6 +77,7 @@ export const BackgroundTool: React.FC<{
 
   const renderCanvas = useCallback(
     (target: HTMLCanvasElement) => {
+      if (!source) return;
       target.width = source.width;
       target.height = source.height;
       const ctx = target.getContext('2d')!;
@@ -122,7 +122,7 @@ export const BackgroundTool: React.FC<{
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !source) return;
     const rect = canvas.getBoundingClientRect();
     const x = Math.floor(((e.clientX - rect.left) / rect.width) * source.width);
     const y = Math.floor(((e.clientY - rect.top) / rect.height) * source.height);
@@ -180,19 +180,29 @@ export const BackgroundTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div
-        className="rounded-xl p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
-        style={{
-          background:
-            'repeating-conic-gradient(#e5e5e5 0% 25%, #ffffff 0% 50%) 50% / 16px 16px',
-        }}
-      >
-        <canvas
-          ref={canvasRef}
-          onClick={handleCanvasClick}
-          className="max-w-full max-h-[70vh] rounded-lg cursor-crosshair object-contain"
+      {!source ? (
+        <ToolDropzoneCard
+          title={isReplacer ? 'Drop an image to replace its background' : 'Drop an image to remove its background'}
+          subtitle="Click any background color on your image to make it transparent or swap in a gradient."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
         />
-      </div>
+      ) : (
+        <div
+          className="rounded-xl p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
+          style={{
+            background:
+              'repeating-conic-gradient(#e5e5e5 0% 25%, #ffffff 0% 50%) 50% / 16px 16px',
+          }}
+        >
+          <canvas
+            ref={canvasRef}
+            onClick={handleCanvasClick}
+            className="max-w-full max-h-[70vh] rounded-lg cursor-crosshair object-contain"
+          />
+        </div>
+      )}
     </EditorShell>
   );
 };

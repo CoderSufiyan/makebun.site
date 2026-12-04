@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   ControlSection,
   FormatScaleControls,
@@ -28,9 +29,7 @@ export const ImageCropperResizerTool: React.FC<{
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [source, setSource] = useState<HTMLCanvasElement>(() =>
-    createSampleScreenshotCanvas()
-  );
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
 
   // Crop controls (percentage of source)
   const [cropX, setCropX] = useState(0);
@@ -76,6 +75,7 @@ export const ImageCropperResizerTool: React.FC<{
 
   const renderCanvas = useCallback(
     (target: HTMLCanvasElement) => {
+      if (!source) return;
       const sx = Math.round((cropX / 100) * source.width);
       const sy = Math.round((cropY / 100) * source.height);
       const sw = Math.max(10, Math.round((cropW / 100) * source.width));
@@ -104,14 +104,14 @@ export const ImageCropperResizerTool: React.FC<{
 
   const handleWidthChange = (w: number) => {
     setTargetW(w);
-    if (lockAspect) {
+    if (lockAspect && source) {
       setTargetH(Math.max(16, Math.round((w / source.width) * source.height)));
     }
   };
 
   const handleHeightChange = (h: number) => {
     setTargetH(h);
-    if (lockAspect) {
+    if (lockAspect && source) {
       setTargetW(Math.max(16, Math.round((h / source.height) * source.width)));
     }
   };
@@ -222,10 +222,20 @@ export const ImageCropperResizerTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
-      />
+      {!source ? (
+        <ToolDropzoneCard
+          title="Drop an image to crop or resize"
+          subtitle="Crop to exact social ratios, flip horizontally, or resize to custom pixel dimensions."
+          accept="image/*"
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSampleScreenshotCanvas())}
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        />
+      )}
     </EditorShell>
   );
 };

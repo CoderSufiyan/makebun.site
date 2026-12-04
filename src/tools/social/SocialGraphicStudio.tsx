@@ -21,6 +21,7 @@ import {
   loadImageFromFile,
   type ImageExportFormat,
 } from '@/engines/export-engine/imageExport';
+import { loadBrandKit } from '@/engines/storage/brandKit';
 
 type CreativeStyleId = 'brutalist' | 'creator-bold' | 'editorial' | 'cyber' | 'split';
 
@@ -413,6 +414,18 @@ export const SocialGraphicStudio: React.FC<{
           },
         ]}
       />
+      <button
+        type="button"
+        onClick={() => {
+          const kit = loadBrandKit();
+          setBadgeText(kit.brandName.toUpperCase());
+          setSubtext(`${kit.brandName} · ${kit.handle}`);
+          setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
+        }}
+        className="w-full py-2 px-3 rounded-xl text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+      >
+        ✦ Apply Brand Kit
+      </button>
 
       <ControlSection title="Creative Style">
         <div className="grid grid-cols-2 gap-1.5">
