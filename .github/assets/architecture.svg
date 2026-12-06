@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 210" fill="none">
+  <rect width="1000" height="210" rx="20" fill="#FFFDF7" stroke="#242424" stroke-width="3"/>
+
+  <!-- Step 1: Your Files -->
+  <rect x="34" y="34" width="250" height="142" rx="18" fill="#242424"/>
+  <rect x="28" y="28" width="250" height="142" rx="18" fill="#FFE58F" stroke="#242424" stroke-width="3"/>
+  <text x="153" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="900" fill="#525252" text-anchor="middle">01 · INPUT</text>
+  <text x="153" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" fill="#171717" text-anchor="middle">Drop Your Files</text>
+  <text x="153" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#404040" text-anchor="middle">PDFs, photos, videos, audio</text>
+  <text x="153" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#171717" text-anchor="middle">0 bytes sent to any server</text>
+
+  <!-- Arrow 1 -->
+  <path d="M296 99H346" stroke="#242424" stroke-width="4" stroke-linecap="round"/>
+  <path d="M336 89L348 99L336 109" stroke="#242424" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2: Browser Engine -->
+  <rect x="372" y="34" width="268" height="142" rx="18" fill="#242424"/>
+  <rect x="366" y="28" width="268" height="142" rx="18" fill="#C9A7F5" stroke="#242424" stroke-width="3"/>
+  <text x="500" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="900" fill="#3B255E" text-anchor="middle">02 · LOCAL ENGINE</text>
+  <text x="500" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" fill="#171717" text-anchor="middle">Runs in Your Tab</text>
+  <text x="500" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#262626" text-anchor="middle">Canvas 2D · WebAssembly · WebGL</text>
+  <text x="500" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#171717" text-anchor="middle">pdf-lib · Transformers.js · Three.js</text>
+
+  <!-- Arrow 2 -->
+  <path d="M652 99H702" stroke="#242424" stroke-width="4" stroke-linecap="round"/>
+  <path d="M692 89L704 99L692 109" stroke="#242424" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3: Instant Export -->
+  <rect x="728" y="34" width="250" height="142" rx="18" fill="#242424"/>
+  <rect x="722" y="28" width="250" height="142" rx="18" fill="#A7F3D0" stroke="#242424" stroke-width="3"/>
+  <text x="847" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="900" fill="#14532D" text-anchor="middle">03 · OUTPUT</text>
+  <text x="847" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" fill="#171717" text-anchor="middle">Instant Download</text>
+  <text x="847" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#262626" text-anchor="middle">Clean PNG, PDF, MP4, GIF, ZIP</text>
+  <text x="847" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#171717" text-anchor="middle">No watermarks · No paywalls</text>
+</svg>
