@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://makebun.site/sitemap.xml
+# LLM documentation: https://makebun.site/llms.txt

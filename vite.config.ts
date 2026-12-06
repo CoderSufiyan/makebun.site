@@ -86,6 +86,27 @@ export default defineConfig({
             fs.mkdirSync(toolDir, { recursive: true });
             fs.writeFileSync(path.join(toolDir, 'index.html'), html, 'utf8');
           }
+
+          // Auto-generate llms.txt & llms-full.txt for all tools
+          const toolsList = Array.from(toolEntries.values());
+          const llmsHeader = [
+            '# Makebun',
+            '',
+            `> Makebun (https://makebun.site) is a free creative studio offering ${toolsList.length}+ browser-local PDF, image, video, audio, 3D mockup, and AI tools. No signup, no watermarks, and files never leave the user's device.`,
+            '',
+            '## Highlights',
+            '- 100% client-side execution (Canvas 2D, WebAssembly, pdf-lib, pdfjs-dist, Web Audio, Transformers.js ONNX)',
+            '- Zero server uploads, zero accounts required, zero watermarks',
+            '- Instant Start Over / Reset and direct per-tool URLs (`https://makebun.site/tools/<slug>/`)',
+            '',
+            `## All ${toolsList.length} Browser-Local Tools`,
+          ];
+          const llmsLines = toolsList.map(
+            (t) => `- [${t.name}](https://makebun.site/tools/${t.slug}/): ${t.description}`
+          );
+          const llmsTxt = [...llmsHeader, ...llmsLines, '', '## Full Reference', '- [llms-full.txt](https://makebun.site/llms-full.txt)'].join('\n');
+          fs.writeFileSync(path.join(assetsDir, 'llms.txt'), llmsTxt, 'utf8');
+          fs.writeFileSync(path.join(assetsDir, 'llms-full.txt'), [...llmsHeader, ...llmsLines].join('\n'), 'utf8');
         }
       }
     },
