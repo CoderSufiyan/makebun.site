@@ -5,6 +5,7 @@ import {
   Clock,
   Download,
   FolderKanban,
+  Github,
   HardDrive,
   Heart,
   Layers,
@@ -375,9 +376,20 @@ export function App() {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE58F] text-[#171717] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Make cool stuff. For free.</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE58F] text-[#171717] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Make cool stuff. For free.</span>
+                  </div>
+                  <a
+                    href="https://github.com/CoderSufiyan/makebun.site"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9A7F5] text-[#171717] border-[1.5px] border-[#242424] text-xs font-extrabold bun-shadow-sm hover:bg-[#D5EFD8] transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>Open Source · Star on GitHub ↗</span>
+                  </a>
                 </div>
 
                 <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.14] tracking-tight">
@@ -463,6 +475,7 @@ export function App() {
                     'No watermarks',
                     'Completely free',
                     'Files stay on your device',
+                    'Open source (MIT)',
                   ].map((item) => (
                     <span key={item} className="inline-flex items-center gap-1.5">
                       <span className="w-4 h-4 rounded-full bg-[#D5EFD8] text-[#171717] border border-[#242424] flex items-center justify-center">
@@ -923,11 +936,20 @@ export function App() {
             </div>
             <div className="space-y-1.5">
               <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
+                <Github className="w-4 h-4" />
               </div>
-              <h3 className="font-display font-extrabold text-base">Honest, working tools only</h3>
+              <h3 className="font-display font-extrabold text-base">Open source &amp; transparent</h3>
               <p className="text-xs leading-relaxed text-[#171717]/80">
-                No simulated exports or fake counters. Next up after your landing page review: Screenshot Beautifier end-to-end.
+                MIT licensed on{' '}
+                <a
+                  href="https://github.com/CoderSufiyan/makebun.site"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold underline underline-offset-2 hover:text-[#7C3AED]"
+                >
+                  GitHub
+                </a>
+                . Inspect every line, self-host anywhere, or contribute a new browser-local tool.
               </p>
             </div>
           </section>
@@ -941,8 +963,16 @@ export function App() {
               <span>·</span>
               <span>Make cool stuff. For free.</span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <span>makebun.site · Local-first browser creative studio</span>
+              <a
+                href="https://github.com/CoderSufiyan/makebun.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-[#7C3AED]"
+              >
+                Open Source (MIT)
+              </a>
               <button
                 type="button"
                 onClick={handleOpenContact}

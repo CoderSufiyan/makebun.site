@@ -5,6 +5,7 @@ import {
   Clock,
   Compass,
   FolderKanban,
+  Github,
   Grid,
   Heart,
   Layers,
@@ -272,6 +273,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <MessageCircle className="w-3.5 h-3.5" />
             Contact / DM on X
           </button>
+          <a
+            href="https://github.com/CoderSufiyan/makebun.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full px-2.5 py-2 rounded-xl bg-[#C9A7F5] border-[1.5px] border-[#242424] text-[#171717] hover:bg-[#FFE58F] transition-colors flex items-center justify-between gap-1.5"
+          >
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold">
+              <Github className="w-3.5 h-3.5 shrink-0" />
+              Open Source (MIT)
+            </span>
+            <span className="text-[10px] font-extrabold opacity-80">GitHub ↗</span>
+          </a>
           <div className="px-2.5 py-2 rounded-xl bg-[#D5EFD8] border-[1.5px] border-[#242424] text-[#171717] flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#242424] shrink-0" />
             <span className="text-[11px] font-bold">100% Browser-Local</span>

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
   ChevronDown,
+  Github,
   Menu,
   Moon,
   Search,
@@ -205,6 +206,17 @@ export const Header: React.FC<HeaderProps> = ({
               paste
             </span>
           </div>
+
+          <a
+            href="https://github.com/CoderSufiyan/makebun.site"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C9A7F5] text-[#171717] border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider hover:bg-[#FFE58F] transition-colors"
+            title="Makebun is open source (MIT) on GitHub"
+          >
+            <Github className="w-3 h-3" />
+            Open Source
+          </a>
 
           <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D5EFD8] text-[#171717] border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider">
             <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
