@@ -1,0 +1,32 @@
+name: New Tool or Feature Request
+description: Suggest a new 100% browser-local tool or improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Tool / Feature Idea
+      description: Describe what the tool or feature should do and why it's useful.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - PDF & Documents
+        - Image & Privacy
+        - Video, Screen & Audio
+        - Mockups, Design & Social
+        - On-Device AI
+        - Studio UX / Core
+    validations:
+      required: true
+  - type: checkboxes
+    id: local_only
+    attributes:
+      label: Browser-Local Check
+      options:
+        - label: This feature can run 100% client-side in the browser without uploading user files to a server.
+          required: true

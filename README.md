@@ -1,5 +1,10 @@
 # Makebun — 143+ Free Browser-Local Creative & Document Tools
 
+[![CI](https://github.com/CoderSufiyan/makebun.site/actions/workflows/ci.yml/badge.svg)](https://github.com/CoderSufiyan/makebun.site/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![Live App](https://img.shields.io/badge/Live-makebun.site-orange)](https://makebun.site)
+
 > **Live App:** [https://makebun.site](https://makebun.site) · **LLM Index:** [llms.txt](https://makebun.site/llms.txt)
 
 **Makebun** is an open-source creative studio packed with **143+ browser-local PDF, image, video, audio, 3D mockup, and on-device AI tools**. Everything runs 100% locally in your browser — **no signups, no watermarks, and files never leave your device.**
@@ -47,6 +52,21 @@ npm run build
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4, Vite 6, Lucide Icons
 - **Client Engines**: `pdf-lib`, `pdfjs-dist`, `jszip`, `gifenc`, `qrcode`, `three`, `@huggingface/transformers`
 - **Hosting**: Cloudflare Workers Static Assets (`cf deploy` / `cloudflare.config.ts`)
+
+## Project Structure
+
+```text
+src/
+├── components/     # Shared UI & EditorShell (Dropzone, Export Bar, Reset, Quick Switch)
+├── data/           # Tool registry, categories, quickUtilityTools.ts
+├── engines/        # Client-side storage (IndexedDB), export engine, brand kit
+├── tools/          # 143+ lazy-loaded tool workspaces & ToolWorkspaceRouter.tsx
+scripts/            # Build-time sitemap, llms.txt, and per-tool HTML generators
+```
+
+## Self-Hosting
+
+Makebun is a 100% static client-side app — after running `npm run build`, serve `dist/` on any static host (Cloudflare Workers/Pages, Vercel, Netlify, GitHub Pages, or Nginx) with SPA fallback to `index.html`.
 
 ---
 

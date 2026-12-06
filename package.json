@@ -2,9 +2,32 @@
   "name": "makebun",
   "private": true,
   "version": "0.1.0",
+  "description": "143+ free, 100% browser-local PDF, image, video, audio, 3D mockup, and on-device AI tools.",
+  "license": "MIT",
+  "homepage": "https://makebun.site",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CoderSufiyan/makebun.site.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CoderSufiyan/makebun.site/issues"
+  },
+  "keywords": [
+    "pdf",
+    "image-editor",
+    "video-editor",
+    "audio-editor",
+    "browser-local",
+    "privacy",
+    "webassembly",
+    "transformers-js",
+    "react",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "typecheck": "tsc -b --noEmit",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",

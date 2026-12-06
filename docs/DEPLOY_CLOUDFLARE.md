@@ -3,7 +3,7 @@
 Makebun is 100% static and browser-local — no backend servers, databases, or paid APIs are required.
 
 ## 1. Cloudflare Pages Build Settings
-Connect the private GitHub repository (`CoderSufiyan/makebun.site`) in **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**:
+Connect the GitHub repository (`CoderSufiyan/makebun.site`) in **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**:
 
 - **Production branch:** `main`
 - **Build command:** `npm run build` (or `bun run build`)
