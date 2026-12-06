@@ -12,9 +12,11 @@ import {
   Lock,
   Search,
   Sparkles,
+  Star,
   Trash2,
   X,
 } from 'lucide-react';
+import { useGitHubStars } from '@/hooks/useGitHubStars';
 import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { ContactModal } from '@/components/layout/ContactModal';
@@ -61,6 +63,7 @@ export function App() {
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
   const [contactOpen, setContactOpen] = useState<boolean>(false);
+  const stars = useGitHubStars();
   const [brandKitOpen, setBrandKitOpen] = useState<boolean>(false);
   const [activeEditorTool, setActiveEditorTool] = useState<ToolDefinition | null>(() => {
     const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
@@ -400,6 +403,29 @@ export function App() {
                     tools.
                   </span>
                 </h1>
+
+                {/* Big Open Source Highlight */}
+                <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
+                  <span className="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-[var(--bun-hero-text)]">
+                    Now{' '}
+                    <span className="inline-block rotate-1 bg-[#C9A7F5] text-[#171717] px-2.5 py-0.5 rounded-xl border-[2px] border-[#242424] bun-shadow-sm">
+                      100% Open Source
+                    </span>
+                  </span>
+                  <a
+                    href="https://github.com/CoderSufiyan/makebun.site"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#D5EFD8] text-[#171717] text-xs sm:text-sm font-extrabold bun-btn hover:bg-[#FFE58F] transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>Star on GitHub</span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#171717] text-[#FFE58F] text-xs font-extrabold">
+                      <Star className="w-3 h-3 fill-[#FFE58F]" />
+                      {stars !== null ? stars.toLocaleString() : 'MIT'}
+                    </span>
+                  </a>
+                </div>
 
                 <p className="text-sm sm:text-base text-[var(--bun-hero-muted)] max-w-xl leading-relaxed font-medium">
                   Create videos, animations, designs, presentations, mockups and more — all in your browser. Completely free.
@@ -951,6 +977,46 @@ export function App() {
                 </a>
                 . Inspect every line, self-host anywhere, or contribute a new browser-local tool.
               </p>
+            </div>
+          </section>
+
+          {/* BIG OPEN SOURCE CALLOUT BANNER */}
+          <section className="bun-card rounded-3xl bg-[#C9A7F5] text-[#171717] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFE58F] border-[1.5px] border-[#242424] text-[11px] font-extrabold uppercase tracking-wider">
+                <Github className="w-3.5 h-3.5" />
+                MIT Open Source
+              </div>
+              <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight">
+                Makebun is 100% Open Source.
+              </h2>
+              <p className="text-sm font-semibold text-[#171717]/85 leading-relaxed">
+                Every tool runs locally in your browser with zero hidden servers. Star the repo, fork it, self-host it, or open a PR to add your own browser-local tool.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href="https://github.com/CoderSufiyan/makebun.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#171717] text-[#FFFDF7] text-sm font-extrabold border-2 border-[#242424] bun-shadow-sm hover:bg-[#27272A] transition-colors"
+              >
+                <Github className="w-4 h-4" />
+                <span>Star on GitHub</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#FFE58F] text-[#171717] text-xs font-extrabold">
+                  <Star className="w-3.5 h-3.5 fill-[#171717]" />
+                  {stars !== null ? stars.toLocaleString() : '0'}
+                </span>
+              </a>
+              <a
+                href="https://github.com/CoderSufiyan/makebun.site/blob/main/CONTRIBUTING.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-[#FFE58F] text-[#171717] text-sm font-extrabold bun-btn"
+              >
+                <span>Contribute</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </div>
           </section>
 

@@ -5,6 +5,7 @@ import {
   Menu,
   Moon,
   Search,
+  Star,
   Sun,
   Sparkles,
   ArrowRight,
@@ -12,6 +13,7 @@ import {
 import { BunMascot } from '@/components/mascot/BunMascot';
 import { CATEGORIES, STUDIOS } from '@/data/toolRegistry';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+import { useGitHubStars } from '@/hooks/useGitHubStars';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
@@ -34,6 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [openMenu, setOpenMenu] = useState<'tools' | 'studios' | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const stars = useGitHubStars();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -215,7 +218,13 @@ export const Header: React.FC<HeaderProps> = ({
             title="Makebun is open source (MIT) on GitHub"
           >
             <Github className="w-3 h-3" />
-            Open Source
+            <span>Open Source</span>
+            {stars !== null && (
+              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-[#171717] text-[#FFE58F] text-[10px] font-extrabold">
+                <Star className="w-2.5 h-2.5 fill-[#FFE58F]" />
+                {stars.toLocaleString()}
+              </span>
+            )}
           </a>
 
           <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D5EFD8] text-[#171717] border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider">
