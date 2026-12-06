@@ -64,6 +64,31 @@ const MarkdownToPdfTool = lazy(() =>
     default: m.MarkdownToPdfTool,
   }))
 );
+const ImageFormatConverterTool = lazy(() =>
+  import('@/tools/images/ImageFormatConverterTool').then((m) => ({
+    default: m.ImageFormatConverterTool,
+  }))
+);
+const ExifMetadataTool = lazy(() =>
+  import('@/tools/images/ExifMetadataTool').then((m) => ({
+    default: m.ExifMetadataTool,
+  }))
+);
+const ImageWatermarkTool = lazy(() =>
+  import('@/tools/images/ImageWatermarkTool').then((m) => ({
+    default: m.ImageWatermarkTool,
+  }))
+);
+const ColorBlindnessSimulatorTool = lazy(() =>
+  import('@/tools/images/ColorBlindnessSimulatorTool').then((m) => ({
+    default: m.ColorBlindnessSimulatorTool,
+  }))
+);
+const ImageUpscalerTool = lazy(() =>
+  import('@/tools/images/ImageUpscalerTool').then((m) => ({
+    default: m.ImageUpscalerTool,
+  }))
+);
 const VideoToAudioTool = lazy(() =>
   import('@/tools/video/VideoToAudioTool').then((m) => ({
     default: m.VideoToAudioTool,
@@ -700,6 +725,46 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'markdown-to-pdf':
         return (
           <MarkdownToPdfTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'image-format-converter':
+        return (
+          <ImageFormatConverterTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'exif-metadata-remover':
+        return (
+          <ExifMetadataTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'image-watermark':
+        return (
+          <ImageWatermarkTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'color-blindness-simulator':
+        return (
+          <ColorBlindnessSimulatorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'image-upscaler':
+        return (
+          <ImageUpscalerTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}
