@@ -492,7 +492,7 @@ export function App() {
             <div className="lg:col-span-5 grid grid-cols-3 gap-3">
               <div className="bun-card rounded-2xl p-4 flex flex-col justify-between">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
-                  Launch Target
+                  Live Now
                 </span>
                 <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
                   {TOOL_REGISTRY.length}
