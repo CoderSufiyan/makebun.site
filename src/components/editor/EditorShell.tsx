@@ -4,6 +4,8 @@ import {
   Check,
   Download,
   Redo2,
+  RotateCcw,
+  Search,
   SlidersHorizontal,
   Undo2,
   Upload,
@@ -11,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { ToolDefinition } from '@/types/tool';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+import { useToolWorkspace } from './ToolWorkspaceContext';
 
 interface EditorShellProps {
   tool: ToolDefinition;
@@ -27,6 +30,7 @@ interface EditorShellProps {
   onExport?: () => void;
   statusMessage?: string | null;
   savedIndicator?: string | null;
+  onReset?: () => void;
   controls: React.ReactNode;
   children: React.ReactNode;
 }
@@ -46,10 +50,25 @@ export const EditorShell: React.FC<EditorShellProps> = ({
   onExport,
   statusMessage,
   savedIndicator,
+  onReset,
   controls,
   children,
 }) => {
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [justExported, setJustExported] = useState(false);
+  const { resetTool, openSearch } = useToolWorkspace();
+
+  const handleReset = () => {
+    setJustExported(false);
+    if (onReset) onReset();
+    else resetTool();
+  };
+
+  const handleExportClick = async () => {
+    if (!onExport) return;
+    await Promise.resolve(onExport());
+    setJustExported(true);
+  };
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
@@ -141,10 +160,30 @@ export const EditorShell: React.FC<EditorShellProps> = ({
             <SlidersHorizontal className="w-4 h-4" />
           </button>
 
+          <button
+            type="button"
+            onClick={openSearch}
+            className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold"
+            title="Switch tool (⌘K)"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span>Switch</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold"
+            title="Start over / clear current file"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Start Over</span>
+          </button>
+
           {onExport && (
             <button
               type="button"
-              onClick={onExport}
+              onClick={() => void handleExportClick()}
               disabled={isExporting}
               className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-extrabold bun-btn disabled:opacity-60"
             >
@@ -159,6 +198,19 @@ export const EditorShell: React.FC<EditorShellProps> = ({
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
         {/* Center Canvas Area */}
         <div className="flex-1 min-w-0 p-3 sm:p-6 flex flex-col items-center justify-center bun-dot-grid relative overflow-auto">
+          {justExported && (
+            <div className="mb-3 flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#D5EFD8] text-[#171717] border-2 border-[#171717] text-xs font-bold bun-shadow-sm">
+              <Check className="w-4 h-4 text-[#16A34A]" />
+              <span>Done! File downloaded.</span>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#171717] text-white px-2.5 py-1 text-[11px] font-extrabold hover:opacity-90"
+              >
+                <RotateCcw className="w-3 h-3" /> Start New / Reset
+              </button>
+            </div>
+          )}
           {statusMessage && (
             <div className="mb-3 px-3.5 py-1.5 rounded-full bg-[#D5EFD8] text-[#171717] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
               {statusMessage}

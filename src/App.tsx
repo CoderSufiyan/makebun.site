@@ -24,6 +24,7 @@ import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
 import { ToolPreviewModal } from '@/components/discovery/ToolPreviewModal';
 import { UniversalDropCard } from '@/components/discovery/UniversalDropCard';
+import { ToolWorkspaceProvider } from '@/components/editor/ToolWorkspaceContext';
 import { ToolWorkspaceRouter, WORKING_TOOL_IDS } from '@/tools/ToolWorkspaceRouter';
 import { deleteProject, exportProjectFile, listProjects } from '@/engines/storage/db';
 import type { MakebunProject } from '@/engines/project-schema/types';
@@ -61,11 +62,12 @@ export function App() {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [brandKitOpen, setBrandKitOpen] = useState<boolean>(false);
   const [activeEditorTool, setActiveEditorTool] = useState<ToolDefinition | null>(() => {
-    const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
+    const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
     if (!match) return null;
     const found = TOOL_REGISTRY.find((t) => t.slug === match[1]);
     return found && WORKING_TOOL_IDS.has(found.id) ? found : null;
   });
+  const [toolResetCount, setToolResetCount] = useState(0);
   const [handoffFile, setHandoffFile] = useState<File | null>(null);
   const [savedProjects, setSavedProjects] = useState<MakebunProject[]>([]);
   const dropFileInputRef = useRef<HTMLInputElement | null>(null);
@@ -73,8 +75,7 @@ export function App() {
   // Sync dynamic per-tool SEO title, canonical, OpenGraph & meta description
   useEffect(() => {
     const defaultTitle = 'Makebun: One creative studio. A world of tools.';
-    const defaultDesc =
-      'Make cool stuff. For free. 133+ browser-local creative, PDF, video, image, and AI tools. No signup, no watermarks, files stay on your device.';
+    const defaultDesc = `Make cool stuff. For free. ${TOOL_REGISTRY.length}+ browser-local creative, PDF, video, image, and AI tools. No signup, no watermarks, files stay on your device.`;
     const pageTitle = activeEditorTool
       ? `${activeEditorTool.name} — Free Browser-Local Tool | Makebun`
       : defaultTitle;
@@ -103,7 +104,7 @@ export function App() {
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)$/i);
+      const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
       if (!match) {
         setActiveEditorTool(null);
         return;
@@ -189,6 +190,11 @@ export function App() {
     setActiveEditorTool(null);
     setHandoffFile(null);
     window.history.pushState({}, '', '/');
+  };
+
+  const handleResetTool = () => {
+    setHandoffFile(null);
+    setToolResetCount((c) => c + 1);
   };
 
   const handleNavigateSection = (sectionId: string) => {
@@ -289,11 +295,17 @@ export function App() {
 
         {activeEditorTool ? (
           <div className="flex-1 min-w-0 flex flex-col">
-            <ToolWorkspaceRouter
-              tool={activeEditorTool}
-              initialFile={handoffFile}
-              onBack={handleExitTool}
-            />
+            <ToolWorkspaceProvider
+              onReset={handleResetTool}
+              onOpenSearch={() => setCommandPaletteOpen(true)}
+            >
+              <ToolWorkspaceRouter
+                key={`${activeEditorTool.id}-${toolResetCount}`}
+                tool={activeEditorTool}
+                initialFile={handoffFile}
+                onBack={handleExitTool}
+              />
+            </ToolWorkspaceProvider>
             <section
               aria-label={`About ${activeEditorTool.name}`}
               className="border-t-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] px-4 sm:px-8 py-8 space-y-6"
@@ -381,27 +393,67 @@ export function App() {
                   Create videos, animations, designs, presentations, mockups and more — all in your browser. Completely free.
                 </p>
 
-                {/* CTAs */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveView('all');
-                      handleNavigateSection('tools-grid');
-                    }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-sm font-bold bun-btn"
-                  >
-                    Explore all tools
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                {/* CTAs + Instant Search */}
+                <div className="space-y-3 pt-1">
+                  <div className="flex flex-wrap items-center gap-2 max-w-xl">
+                    <div className="flex-1 min-w-[220px] flex items-center gap-2 rounded-xl border-2 border-[#242424] bg-white px-3 py-2 text-[#171717]">
+                      <Search className="w-4 h-4 shrink-0 text-[#52525B]" />
+                      <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => {
+                          setSearchQuery(e.target.value);
+                          if (e.target.value.trim() && activeView === 'explore') {
+                            setActiveView('all');
+                          }
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') handleNavigateSection('tools-grid');
+                        }}
+                        placeholder="What do you want to do? (e.g. merge pdf, watermark, resize...)"
+                        className="w-full bg-transparent text-xs sm:text-sm font-semibold outline-none placeholder:text-[#71717A]"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleNavigateSection('tools-grid')}
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs sm:text-sm font-bold bun-btn"
+                    >
+                      Find Tool
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleNavigateSection('studios-section')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#171717] text-sm font-bold bun-btn"
-                  >
-                    See our studios
-                  </button>
+                  {/* 1-Click Popular Task Pills */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--bun-hero-muted)] mr-1">
+                      1-Click Start:
+                    </span>
+                    {[
+                      { id: 'merge-pdf', label: 'Merge PDF' },
+                      { id: 'sign-pdf', label: 'Sign PDF' },
+                      { id: 'pdf-watermark', label: 'Watermark PDF' },
+                      { id: 'pdf-redact', label: 'Redact PDF' },
+                      { id: 'image-format-converter', label: 'Convert Image' },
+                      { id: 'exif-metadata-remover', label: 'Strip EXIF' },
+                      { id: 'background-remover', label: 'Remove BG' },
+                      { id: 'video-editor', label: 'Video Editor' },
+                      { id: 'screen-recorder', label: 'Record Screen' },
+                    ].map((quick) => {
+                      const t = TOOL_REGISTRY.find((x) => x.id === quick.id);
+                      if (!t) return null;
+                      return (
+                        <button
+                          key={quick.id}
+                          type="button"
+                          onClick={() => handleSelectTool(t)}
+                          className="rounded-lg border border-[#242424] bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#171717] hover:bg-[#FFDE00] transition"
+                        >
+                          {quick.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Trust Highlights */}
