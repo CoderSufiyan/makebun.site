@@ -39,6 +39,31 @@ const PdfToImagesTool = lazy(() =>
     default: m.PdfToImagesTool,
   }))
 );
+const PdfWatermarkTool = lazy(() =>
+  import('@/tools/pdf/PdfWatermarkTool').then((m) => ({
+    default: m.PdfWatermarkTool,
+  }))
+);
+const PdfOrganizerTool = lazy(() =>
+  import('@/tools/pdf/PdfOrganizerTool').then((m) => ({
+    default: m.PdfOrganizerTool,
+  }))
+);
+const PdfRedactTool = lazy(() =>
+  import('@/tools/pdf/PdfRedactTool').then((m) => ({
+    default: m.PdfRedactTool,
+  }))
+);
+const InvoiceGeneratorTool = lazy(() =>
+  import('@/tools/pdf/InvoiceGeneratorTool').then((m) => ({
+    default: m.InvoiceGeneratorTool,
+  }))
+);
+const MarkdownToPdfTool = lazy(() =>
+  import('@/tools/pdf/MarkdownToPdfTool').then((m) => ({
+    default: m.MarkdownToPdfTool,
+  }))
+);
 const VideoToAudioTool = lazy(() =>
   import('@/tools/video/VideoToAudioTool').then((m) => ({
     default: m.VideoToAudioTool,
@@ -635,6 +660,46 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'sign-pdf':
         return (
           <PdfQuickPackTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-watermark':
+        return (
+          <PdfWatermarkTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-organizer':
+        return (
+          <PdfOrganizerTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-redact':
+        return (
+          <PdfRedactTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'invoice-generator':
+        return (
+          <InvoiceGeneratorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'markdown-to-pdf':
+        return (
+          <MarkdownToPdfTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}
