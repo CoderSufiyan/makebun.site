@@ -11,7 +11,7 @@ import {
 import type { ToolDefinition } from '@/types/tool';
 import { TOOL_REGISTRY } from '@/data/toolRegistry';
 import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
-import { BunMascot } from '@/components/mascot/BunMascot';
+import { MakebunLogo } from '@/components/ui/MakebunLogo';
 
 interface ToolPreviewModalProps {
   tool: ToolDefinition | null;
@@ -92,8 +92,8 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
         </p>
 
         {/* Honest Status Banner */}
-        <div className="mt-4 p-3.5 rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] text-[#171717] flex items-center gap-3">
-          <BunMascot pose="pencil" className="w-12 h-12 shrink-0" />
+        <div className="mt-4 p-3.5 rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] text-white flex items-center gap-3">
+          <MakebunLogo className="w-10 h-10 border border-white/30 shrink-0" />
           <div className="text-xs leading-relaxed">
             <div className="font-bold">Coming in {tool.launchPhase}</div>
             <p className="mt-0.5">

@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import type { ToolDefinition } from '@/types/tool';
-import { BunMascot } from '@/components/mascot/BunMascot';
+import { MakebunLogo } from '@/components/ui/MakebunLogo';
 import { EXPANDED_50_TOOLS } from '@/data/expandedTools50';
 import { QUICK_UTILITY_TOOLS } from '@/data/quickUtilityTools';
 
@@ -865,9 +865,9 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[var(--bun-bg)] text-[var(--bun-text)]">
-          <BunMascot pose="canvas" className="w-16 h-16 animate-bounce" />
-          <p className="font-display font-bold text-base">
+        <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[var(--bun-bg)] text-[var(--bun-text)]">
+          <MakebunLogo className="w-12 h-12 border-[1.5px] border-[var(--bun-border)] animate-pulse" />
+          <p className="font-mono text-xs font-bold uppercase tracking-wider">
             Opening {tool.name}...
           </p>
         </div>

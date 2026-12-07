@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy, ExternalLink, Mail, MessageCircle, Sparkles, X } from 'lucide-react';
-import { BunMascot } from '@/components/mascot/BunMascot';
+import { MakebunLogo } from '@/components/ui/MakebunLogo';
 
 const X_HANDLE = 'heyysufiyan';
 const X_PROFILE_URL = `https://x.com/${X_HANDLE}`;
@@ -47,7 +47,7 @@ export const ContactModal: React.FC<{
           </div>
 
           <div className="flex items-start gap-2">
-            <BunMascot pose="waving" className="w-16 h-16 shrink-0" />
+            <MakebunLogo className="w-11 h-11 border border-[var(--bun-border)] shrink-0" />
             <button
               type="button"
               onClick={onClose}
