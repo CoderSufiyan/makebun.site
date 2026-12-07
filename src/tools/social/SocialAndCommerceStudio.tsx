@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import {
   BackdropPicker,
   ControlSection,
@@ -67,6 +68,7 @@ export const SocialAndCommerceStudio: React.FC<{
   const [fontSize, setFontSize] = useState(isMeme ? 64 : 58);
   const [showSafeZone, setShowSafeZone] = useState(isYtBanner);
   const [uploadedImg, setUploadedImg] = useState<HTMLImageElement | null>(null);
+  const [hasEnteredCanvas, setHasEnteredCanvas] = useState(() => Boolean(initialFile));
   const [format, setFormat] = useState<ImageExportFormat>('png');
   const [isExporting, setIsExporting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -75,6 +77,7 @@ export const SocialAndCommerceStudio: React.FC<{
     try {
       const img = await loadImageFromFile(file);
       setUploadedImg(img);
+      setHasEnteredCanvas(true);
       setStatusMessage(`Loaded ${file.name}`);
     } catch (e) {
       setStatusMessage(e instanceof Error ? e.message : 'Failed to load image');
@@ -352,14 +355,26 @@ export const SocialAndCommerceStudio: React.FC<{
       uploadLabel="Add Photo"
       exportLabel={`Export ${format.toUpperCase()}`}
       isExporting={isExporting}
-      onExport={() => void handleExport()}
+      onExport={hasEnteredCanvas ? () => void handleExport() : undefined}
+      onReset={hasEnteredCanvas ? () => { setUploadedImg(null); setHasEnteredCanvas(false); } : undefined}
       statusMessage={statusMessage}
       controls={controls}
     >
-      <canvas
-        ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
-      />
+      {!hasEnteredCanvas ? (
+        <ToolDropzoneCard
+          accept="image/*"
+          title={`Drop a photo to start in ${tool.name}`}
+          subtitle="Upload an image or start with a customizable local canvas."
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setHasEnteredCanvas(true)}
+          sampleLabel="Or start with a blank template canvas"
+        />
+      ) : (
+        <canvas
+          ref={canvasRef}
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        />
+      )}
     </EditorShell>
   );
 };

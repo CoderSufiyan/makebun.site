@@ -70,13 +70,16 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenChangelog}
-            className={`transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               isChangelogActive
                 ? 'text-[#FF4F00]'
                 : 'text-[var(--bun-text)] hover:text-[#FF4F00]'
             }`}
           >
-            Changelog
+            <span>Changelog</span>
+            <span className="px-1.5 py-0.5 bg-[#FF4F00] text-white font-mono text-[9px] font-extrabold uppercase tracking-wider">
+              What&apos;s New
+            </span>
           </button>
         </nav>
 

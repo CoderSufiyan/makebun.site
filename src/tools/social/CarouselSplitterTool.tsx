@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import JSZip from 'jszip';
 import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
+import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import { ControlSection, RangeControl } from '@/components/editor/SharedControls';
 import {
   canvasToBlob,
@@ -43,7 +44,7 @@ export const CarouselSplitterTool: React.FC<{
   initialFile?: File | null;
   onBack: () => void;
 }> = ({ tool, initialFile, onBack }) => {
-  const [source, setSource] = useState<HTMLCanvasElement>(() => createSamplePanorama());
+  const [source, setSource] = useState<HTMLCanvasElement | null>(null);
   const [fileName, setFileName] = useState('carousel');
   const [slideCount, setSlideCount] = useState(3);
   const [aspect, setAspect] = useState<SlideAspect>('1:1');
@@ -92,6 +93,7 @@ export const CarouselSplitterTool: React.FC<{
     const ctx = out.getContext('2d')!;
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, w, h);
+    if (!source) return out;
 
     const sliceW = source.width / slideCount;
     const sx = index * sliceW;
@@ -213,26 +215,38 @@ export const CarouselSplitterTool: React.FC<{
       onUploadFile={(f) => void handleUpload(f)}
       exportLabel={`Download All ${slideCount} Slides (.zip)`}
       isExporting={isExporting}
-      onExport={() => void handleExportZip()}
+      onExport={source ? () => void handleExportZip() : undefined}
+      onReset={source ? () => { setSource(null); setSlides([]); } : undefined}
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {slides.map((src, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => void handleDownloadSingle(idx)}
-            title={`Click to download Slide ${idx + 1}`}
-            className="group relative rounded-none overflow-hidden border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] bun-shadow-sm hover:-translate-y-0.5 transition-transform"
-          >
-            <img src={src} alt={`Slide ${idx + 1}`} className="w-full h-auto block" />
-            <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--bun-surface)] border border-[var(--bun-border)] opacity-0 group-hover:opacity-100 transition-opacity">
-              Save #{idx + 1}
-            </span>
-          </button>
-        ))}
-      </div>
+      {!source ? (
+        <ToolDropzoneCard
+          accept="image/*"
+          title="Drop a wide photo or panorama to split into slides"
+          subtitle="Slices any wide image into seamless 1:1, 4:5, or 16:9 carousel slides and exports as ZIP."
+          onFileSelect={(f) => void handleUpload(f)}
+          onUseSample={() => setSource(createSamplePanorama())}
+          sampleLabel="Or try with sample panorama"
+        />
+      ) : (
+        <div className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {slides.map((src, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => void handleDownloadSingle(idx)}
+              title={`Click to download Slide ${idx + 1}`}
+              className="group relative rounded-none overflow-hidden border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] bun-shadow-sm hover:-translate-y-0.5 transition-transform"
+            >
+              <img src={src} alt={`Slide ${idx + 1}`} className="w-full h-auto block" />
+              <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--bun-surface)] border border-[var(--bun-border)] opacity-0 group-hover:opacity-100 transition-opacity">
+                Save #{idx + 1}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
     </EditorShell>
   );
 };
