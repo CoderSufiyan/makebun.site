@@ -448,7 +448,7 @@ export const MotionExpansionTools: React.FC<{
               onClick={() => setAspect(a)}
               className={`py-1 rounded-none text-[11px] font-bold border-[1.5px] ${
                 aspect === a
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -466,7 +466,7 @@ export const MotionExpansionTools: React.FC<{
                 onClick={() => setAccentColor(c)}
                 style={{ backgroundColor: c }}
                 className={`w-6 h-6 rounded-full border-[1.5px] ${
-                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
+                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[var(--bun-border)]'
                 }`}
                 aria-label={c}
               />
@@ -491,7 +491,7 @@ export const MotionExpansionTools: React.FC<{
                   onClick={() => setMotionPreset(m)}
                   className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                     motionPreset === m
-                      ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                      ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                       : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                   }`}
                 >
@@ -525,7 +525,7 @@ export const MotionExpansionTools: React.FC<{
                 onClick={() => setExportFmt(fmt)}
                 className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                   exportFmt === fmt
-                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                    ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >

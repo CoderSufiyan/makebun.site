@@ -332,7 +332,7 @@ export const LocalOcrTool: React.FC<{
                   type="button"
                   onClick={() => void handleCopyText()}
                   disabled={!combinedText.trim()}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] px-3 py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[#059669] px-3 py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Copied All Text!' : 'Copy Extracted Text'}
@@ -361,7 +361,7 @@ export const LocalOcrTool: React.FC<{
         />
       ) : isRunning ? (
         <div className="mx-auto max-w-lg rounded-none border-2 border-[var(--bun-border)] bg-white p-6 text-center  space-y-4">
-          <div className="mx-auto w-12 h-12 rounded-none bg-[#FF4F00] border-2 border-[var(--bun-border)] flex items-center justify-center">
+          <div className="mx-auto w-12 h-12 rounded-none bg-[#059669] border-2 border-[var(--bun-border)] flex items-center justify-center">
             <ScanText className="w-6 h-6 text-[#171717] animate-pulse" />
           </div>
           <div className="space-y-1">
@@ -400,7 +400,7 @@ export const LocalOcrTool: React.FC<{
               <button
                 type="button"
                 onClick={() => void handleCopyText()}
-                className="inline-flex items-center gap-1 rounded-none border border-[var(--bun-border)] bg-[#FF4F00] px-2 py-0.5 text-[11px] font-extrabold"
+                className="inline-flex items-center gap-1 rounded-none border border-[var(--bun-border)] bg-[#059669] px-2 py-0.5 text-[11px] font-extrabold"
               >
                 {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 {copied ? 'Copied' : 'Copy All'}

@@ -286,7 +286,7 @@ export const VideoStudioTools: React.FC<{
               onClick={() => setCropAspect(ar)}
               className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 cropAspect === ar
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -305,7 +305,7 @@ export const VideoStudioTools: React.FC<{
               onClick={() => setSpeed(s)}
               className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 speed === s
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -371,7 +371,7 @@ export const VideoStudioTools: React.FC<{
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Upload an MP4 or WebM clip. All trimming, cropping, speed, and merging runs locally in your browser.
           </p>
-          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input

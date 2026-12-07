@@ -210,7 +210,7 @@ export const ScreenshotComparisonTool: React.FC<{
               onClick={() => setLayout(l)}
               className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                 layout === l
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >

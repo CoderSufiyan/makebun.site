@@ -597,7 +597,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
               key={p.label}
               type="button"
               onClick={() => updateState(p.patch)}
-              className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FF4F00] hover:text-white hover:text-[#171717] transition-colors"
+              className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#059669] hover:text-white hover:text-[#171717] transition-colors"
             >
               {p.label}
             </button>
@@ -648,7 +648,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
               onClick={() => updateState({ pattern: pat })}
               className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 state.pattern === pat
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -701,7 +701,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
                 onClick={() => updateState({ frameStyle: id })}
                 className={`py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] ${
                   state.frameStyle === id
-                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                    ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -731,7 +731,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
                 onClick={() => updateState({ deviceColor: finish })}
                 className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                   state.deviceColor === finish
-                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                    ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -828,7 +828,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             type="checkbox"
             checked={state.glassBorder}
             onChange={(e) => updateState({ glassBorder: e.target.checked })}
-            className="accent-[#FF4F00]"
+            className="accent-[#059669]"
           />
           Frosted glass outer ring
         </label>

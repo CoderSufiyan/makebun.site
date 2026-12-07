@@ -140,7 +140,7 @@ export const ScreenRecorderTool: React.FC<{
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="w-full py-2.5 px-4 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
             >
               <CircleDot className="w-4 h-4 text-[#DC2626]" />
               Start Recording
@@ -194,7 +194,7 @@ export const ScreenRecorderTool: React.FC<{
         />
       ) : (
         <div className="bun-card rounded-none p-8 sm:p-12 text-center max-w-md space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#059669] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <CircleDot className={`w-7 h-7 text-[#171717] ${isRecording ? 'animate-pulse text-[#DC2626]' : ''}`} />
           </div>
           <h2 className="font-display font-extrabold text-xl">
@@ -207,7 +207,7 @@ export const ScreenRecorderTool: React.FC<{
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
+              className="px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn"
             >
               Choose Tab / Window / Screen
             </button>

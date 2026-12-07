@@ -317,7 +317,7 @@ export const PresentationAndCarouselStudio: React.FC<{
               onClick={() => setActiveIndex(idx)}
               className={`px-2.5 py-1 rounded-none text-xs font-bold border-[1.5px] ${
                 idx === activeIndex
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -430,7 +430,7 @@ export const PresentationAndCarouselStudio: React.FC<{
             type="button"
             onClick={() => void handleExportGif()}
             disabled={isExporting}
-            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white"
+            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white"
           >
             Export as Animated GIF
           </button>
@@ -442,7 +442,7 @@ export const PresentationAndCarouselStudio: React.FC<{
             <button
               type="button"
               onClick={() => setPresentMode(true)}
-              className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white inline-flex items-center justify-center gap-1.5"
+              className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white inline-flex items-center justify-center gap-1.5"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               Present Fullscreen

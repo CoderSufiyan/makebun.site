@@ -268,7 +268,7 @@ export const LocalAiStudioTools: React.FC<{
           type="button"
           onClick={() => void runLocalAi()}
           disabled={isRunning}
-          className="mt-2 w-full py-2.5 px-4 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+          className="mt-2 w-full py-2.5 px-4 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
         >
           <Sparkles className="w-4 h-4" />
           {isRunning ? `Running (${progressPct}%)` : isWhisper ? 'Run Whisper Locally' : 'Run Local AI'}
@@ -278,7 +278,7 @@ export const LocalAiStudioTools: React.FC<{
           <div className="mt-2 space-y-1">
             <div className="h-2 rounded-full bg-[var(--bun-surface-muted)] overflow-hidden border border-[var(--bun-border)]">
               <div
-                className="h-full bg-[#FF4F00] transition-all"
+                className="h-full bg-[#059669] transition-all"
                 style={{ width: `${Math.max(5, progressPct)}%` }}
               />
             </div>
@@ -296,7 +296,7 @@ export const LocalAiStudioTools: React.FC<{
               type="checkbox"
               checked={blurDetected}
               onChange={(e) => setBlurDetected(e.target.checked)}
-              className="accent-[#FF4F00]"
+              className="accent-[#059669]"
             />
             Blur detected objects/people
           </label>
@@ -304,7 +304,7 @@ export const LocalAiStudioTools: React.FC<{
             {detections.map((d, i) => (
               <span
                 key={i}
-                className="px-2 py-0.5 rounded-full bg-[#FF4F00] text-white border border-[var(--bun-border)] text-[10px] font-bold"
+                className="px-2 py-0.5 rounded-full bg-[#059669] text-white border border-[var(--bun-border)] text-[10px] font-bold"
               >
                 {d.label} ({Math.round(d.score * 100)}%)
               </span>
@@ -324,7 +324,7 @@ export const LocalAiStudioTools: React.FC<{
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--bun-surface-muted)] overflow-hidden mt-0.5">
                   <div
-                    className="h-full bg-[#FF4F00]"
+                    className="h-full bg-[#059669]"
                     style={{ width: `${Math.round(c.score * 100)}%` }}
                   />
                 </div>

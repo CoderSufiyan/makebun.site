@@ -487,7 +487,7 @@ export const CaptionStudioTools: React.FC<{
           type="button"
           onClick={toggleDictation}
           className={`w-full py-2 rounded-none border-[1.5px] border-[var(--bun-border)] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 ${
-            isListening ? 'bg-[#EF4444] text-white' : 'bg-[#FF4F00] text-white'
+            isListening ? 'bg-[#EF4444] text-white' : 'bg-[#059669] text-white'
           }`}
         >
           {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -504,7 +504,7 @@ export const CaptionStudioTools: React.FC<{
               onClick={() => setCaptionColor(c)}
               style={{ backgroundColor: c }}
               className={`w-7 h-7 rounded-full border-[1.5px] ${
-                captionColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
+                captionColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[var(--bun-border)]'
               }`}
               aria-label={c}
             />
@@ -557,7 +557,7 @@ export const CaptionStudioTools: React.FC<{
         ) : (
           <label className="bun-card rounded-none p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-none bg-[#FF4F00] border border-[var(--bun-border)] flex items-center justify-center text-[#171717]">
+              <div className="w-10 h-10 rounded-none bg-[#059669] border border-[var(--bun-border)] flex items-center justify-center text-[#171717]">
                 <Upload className="w-5 h-5" />
               </div>
               <div>

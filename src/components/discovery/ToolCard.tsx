@@ -27,13 +27,13 @@ export const ToolCard: React.FC<ToolCardProps> = ({
           onSelect(tool);
         }
       }}
-      className="group text-left bun-card bun-card-interactive p-4 sm:p-5 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF4F00]"
+      className="group text-left bun-card bun-card-interactive p-4 sm:p-5 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
     >
       <div>
         {/* Top Row: Monospace Spec Eyebrow + Favorite */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#FF4F00]">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669]">
               {tool.category.replace('-', ' ')} · {tool.isNew ? 'NEW' : 'LOCAL'}
             </span>
           </div>
@@ -51,7 +51,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
               aria-label={isFavorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
               className={`p-1.5 border transition-colors ${
                 isFavorite
-                  ? 'bg-[#FF4F00] border-[#FF4F00] text-white'
+                  ? 'bg-[#059669] border-[#059669] text-white'
                   : 'border-transparent hover:border-[var(--bun-border)]/30 text-[var(--bun-text-secondary)]'
               }`}
             >
@@ -61,7 +61,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({
         </div>
 
         {/* Title & Description */}
-        <h3 className="font-display font-extrabold text-[15px] leading-snug text-[var(--bun-text)] group-hover:text-[#FF4F00] transition-colors flex items-center justify-between gap-1">
+        <h3 className="font-display font-extrabold text-[15px] leading-snug text-[var(--bun-text)] group-hover:text-[#059669] transition-colors flex items-center justify-between gap-1">
           <span>{tool.name}</span>
           <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
         </h3>

@@ -176,7 +176,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
               onClick={() => setPipCorner(id)}
               className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 pipCorner === id
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -190,7 +190,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startRecording()}
-            className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <CircleDot className="w-4 h-4 text-[#DC2626]" /> Start Screen + Cam
           </button>
@@ -238,7 +238,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
       )}
       {!isRecording && !recordedUrl && (
         <div className="bun-card rounded-none p-8 text-center max-w-md space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#059669] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <CircleDot className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">Screen & Webcam Recorder</h2>
@@ -248,7 +248,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startRecording()}
-            className="px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
+            className="px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn"
           >
             Start Recording
           </button>
@@ -412,14 +412,14 @@ export const RecordingBeautifierTool: React.FC<{
         </div>
       ) : (
         <label className="bun-card rounded-none p-8 text-center max-w-md space-y-4 cursor-pointer">
-          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#059669] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <Upload className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">Recording Beautifier</h2>
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Wrap any screen recording in a smooth backdrop, rounded corners, shadow, and manual zoom curve.
           </p>
-          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input
@@ -768,7 +768,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               }}
               className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 !isPlaying && manualScene === idx
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -779,7 +779,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
         <button
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
-          className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white inline-flex items-center justify-center gap-1.5"
+          className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white inline-flex items-center justify-center gap-1.5"
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           {isPlaying ? 'Pause Timeline' : 'Play Full Reel'}
@@ -795,7 +795,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               onClick={() => setTheme(t)}
               className={`py-1 rounded-none text-[11px] font-bold capitalize border-[1.5px] ${
                 theme === t
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -884,7 +884,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               onClick={() => setAspect(a)}
               className={`py-1 rounded-none text-[11px] font-bold border-[1.5px] ${
                 aspect === a
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -902,7 +902,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
                 onClick={() => setAccentColor(c)}
                 style={{ backgroundColor: c }}
                 className={`w-6 h-6 rounded-full border-[1.5px] ${
-                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
+                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[var(--bun-border)]'
                 }`}
                 aria-label={c}
               />
@@ -918,7 +918,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               onClick={() => setExportFmt(fmt)}
               className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                 exportFmt === fmt
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >

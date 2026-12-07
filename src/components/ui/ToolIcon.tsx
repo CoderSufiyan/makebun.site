@@ -113,18 +113,18 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export const ACCENT_BG: Record<AccentColorToken, string> = {
-  lavender: 'bg-[#FF4F00]',
-  peach: 'bg-[#FF4F00]',
-  yellow: 'bg-[#FF4F00]',
+  lavender: 'bg-[#059669]',
+  peach: 'bg-[#059669]',
+  yellow: 'bg-[#059669]',
   mint: 'bg-[var(--bun-surface-muted)]',
   pink: 'bg-[var(--bun-surface-muted)]',
   sky: 'bg-[var(--bun-surface-muted)]',
 };
 
 export const ACCENT_STRONG_BG: Record<AccentColorToken, string> = {
-  lavender: 'bg-[#FF4F00]',
-  peach: 'bg-[#FF4F00]',
-  yellow: 'bg-[#FF4F00]',
+  lavender: 'bg-[#059669]',
+  peach: 'bg-[#059669]',
+  yellow: 'bg-[#059669]',
   mint: 'bg-[var(--bun-surface-muted)]',
   pink: 'bg-[var(--bun-surface-muted)]',
   sky: 'bg-[var(--bun-surface-muted)]',

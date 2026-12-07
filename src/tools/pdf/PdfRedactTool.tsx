@@ -362,7 +362,7 @@ export const PdfRedactTool: React.FC<{
                 type="button"
                 disabled={!pdfFile || !query.trim()}
                 onClick={() => runSearchAndBlackout(query, useRegex, caseSensitive)}
-                className="w-full rounded-none border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
+                className="w-full rounded-none border-[1.5px] border-[var(--bun-border)] bg-[#059669] py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
               >
                 Blackout All Matches
               </button>
@@ -383,7 +383,7 @@ export const PdfRedactTool: React.FC<{
                         setQuery(preset.pattern);
                         runSearchAndBlackout(preset.pattern, true, false);
                       }}
-                      className="rounded-none border border-[var(--bun-border)] bg-white px-2 py-1 text-[11px] font-bold text-[#171717] hover:bg-[#FF4F00] hover:text-white transition-colors disabled:opacity-40"
+                      className="rounded-none border border-[var(--bun-border)] bg-white px-2 py-1 text-[11px] font-bold text-[#171717] hover:bg-[#059669] hover:text-white transition-colors disabled:opacity-40"
                     >
                       {preset.label}
                     </button>
@@ -507,7 +507,7 @@ export const PdfRedactTool: React.FC<{
                     setBoxes((prev) => prev.filter((item) => item.id !== b.id));
                   }}
                   style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }}
-                  className="absolute bg-black hover:ring-2 hover:ring-[#FF4F00] cursor-pointer"
+                  className="absolute bg-black hover:ring-2 hover:ring-[#059669] cursor-pointer"
                 />
               ))}
               {draft && (
@@ -518,7 +518,7 @@ export const PdfRedactTool: React.FC<{
                     width: `${Math.abs(draft.x1 - draft.x0)}%`,
                     height: `${Math.abs(draft.y1 - draft.y0)}%`,
                   }}
-                  className="absolute border-2 border-[#FF4F00] bg-black/80"
+                  className="absolute border-2 border-[#059669] bg-black/80"
                 />
               )}
             </div>

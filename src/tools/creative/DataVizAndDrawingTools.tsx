@@ -232,7 +232,7 @@ export const ChartStudioTool: React.FC<{
                 type="button"
                 onClick={() => setChartType(t)}
                 className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
-                  chartType === t ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+                  chartType === t ? 'bg-[#059669] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
                 {t}
@@ -245,7 +245,7 @@ export const ChartStudioTool: React.FC<{
               type="checkbox"
               checked={isDonut}
               onChange={(e) => setIsDonut(e.target.checked)}
-              className="accent-[#FF4F00]"
+              className="accent-[#059669]"
             />
             Donut cutout
           </label>
@@ -253,12 +253,12 @@ export const ChartStudioTool: React.FC<{
         <div className="space-y-1.5">
           {!isPie && (
             <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="accent-[#FF4F00]" />
+              <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="accent-[#059669]" />
               Show gridlines
             </label>
           )}
           <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input type="checkbox" checked={darkTheme} onChange={(e) => setDarkTheme(e.target.checked)} className="accent-[#FF4F00]" />
+            <input type="checkbox" checked={darkTheme} onChange={(e) => setDarkTheme(e.target.checked)} className="accent-[#059669]" />
             Dark chart theme
           </label>
         </div>
@@ -367,7 +367,7 @@ export const DigitalWhiteboardTool: React.FC<{
               onClick={() => setMode(m)}
               className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                 mode === m
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -385,7 +385,7 @@ export const DigitalWhiteboardTool: React.FC<{
               onClick={() => setColor(c)}
               style={{ backgroundColor: c }}
               className={`w-7 h-7 rounded-full border-[1.5px] ${
-                color === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
+                color === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[var(--bun-border)]'
               }`}
               aria-label={c}
             />
@@ -600,7 +600,7 @@ export const ImageEffectsStudio: React.FC<{
               void navigator.clipboard?.writeText(asciiText);
               setStatusMessage('Copied ASCII art to clipboard!');
             }}
-            className="w-full py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
+            className="w-full py-2 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn"
           >
             Copy ASCII Text
           </button>

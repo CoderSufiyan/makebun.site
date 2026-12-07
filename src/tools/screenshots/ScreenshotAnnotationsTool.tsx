@@ -228,7 +228,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
               onClick={() => setKind(id)}
               className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 kind === id
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -256,7 +256,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
               onClick={() => setColor(c)}
               style={{ backgroundColor: c }}
               className={`w-7 h-7 rounded-full border-[1.5px] ${
-                color === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00] scale-110' : 'border-[var(--bun-border)]'
+                color === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669] scale-110' : 'border-[var(--bun-border)]'
               }`}
               aria-label={`Color ${c}`}
             />

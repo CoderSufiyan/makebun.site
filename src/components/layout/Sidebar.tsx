@@ -94,7 +94,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         title={collapsed && !isMobile ? item.label : undefined}
         className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-none text-[13px] font-semibold transition-all ${
           isActive
-            ? 'bg-[#FF4F00] text-white border-[1.5px] border-[var(--bun-border)] bun-shadow-sm'
+            ? 'bg-[#059669] text-white border-[1.5px] border-[var(--bun-border)] bun-shadow-sm'
             : 'hover:bg-[var(--bun-surface-muted)] border-[1.5px] border-transparent'
         }`}
       >
@@ -236,7 +236,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   title={collapsed && !isMobile ? cat.name : undefined}
                   className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-none text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-[#FF4F00] text-white border-[1.5px] border-[var(--bun-border)] bun-shadow-sm'
+                      ? 'bg-[#059669] text-white border-[1.5px] border-[var(--bun-border)] bun-shadow-sm'
                       : 'hover:bg-[var(--bun-surface-muted)] border-[1.5px] border-transparent'
                   }`}
                 >

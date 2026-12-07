@@ -453,7 +453,7 @@ export const Mockup3DStudio: React.FC<{
               onClick={() => setDeviceType(d.id)}
               className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 deviceType === d.id
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -469,7 +469,7 @@ export const Mockup3DStudio: React.FC<{
               onClick={() => setDeviceFinish(f)}
               className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 deviceFinish === f
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -515,7 +515,7 @@ export const Mockup3DStudio: React.FC<{
             type="checkbox"
             checked={autoSpin}
             onChange={(e) => setAutoSpin(e.target.checked)}
-            className="accent-[#FF4F00]"
+            className="accent-[#059669]"
           />
           Auto-orbit animation
         </label>
@@ -530,7 +530,7 @@ export const Mockup3DStudio: React.FC<{
               onClick={() => setExportFmt(fmt)}
               className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                 exportFmt === fmt
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >

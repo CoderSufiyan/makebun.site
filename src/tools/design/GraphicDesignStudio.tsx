@@ -333,7 +333,7 @@ export const GraphicDesignStudio: React.FC<{
               onClick={() => setStyle(s)}
               className={`py-1 px-1.5 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 style === s
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -368,7 +368,7 @@ export const GraphicDesignStudio: React.FC<{
                 onClick={() => setAccentColor(c)}
                 style={{ backgroundColor: c }}
                 className={`w-6 h-6 rounded-full border-[1.5px] ${
-                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
+                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[var(--bun-border)]'
                 }`}
                 aria-label={c}
               />
@@ -419,11 +419,11 @@ export const GraphicDesignStudio: React.FC<{
         />
         <RangeControl label="Title Size" value={titleSize} min={36} max={110} unit="px" onChange={setTitleSize} />
         <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-          <input type="checkbox" checked={borderFrame} onChange={(e) => setBorderFrame(e.target.checked)} className="accent-[#FF4F00]" />
+          <input type="checkbox" checked={borderFrame} onChange={(e) => setBorderFrame(e.target.checked)} className="accent-[#059669]" />
           Card border frame
         </label>
         <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-          <input type="checkbox" checked={patternDots} onChange={(e) => setPatternDots(e.target.checked)} className="accent-[#FF4F00]" />
+          <input type="checkbox" checked={patternDots} onChange={(e) => setPatternDots(e.target.checked)} className="accent-[#059669]" />
           Background dot pattern
         </label>
       </ControlSection>
@@ -433,7 +433,7 @@ export const GraphicDesignStudio: React.FC<{
         <button
           type="button"
           onClick={() => void handleExportPdf()}
-          className="mt-2 w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white"
+          className="mt-2 w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white"
         >
           Export Print PDF
         </button>

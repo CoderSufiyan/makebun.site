@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --bun-bg: #F7F5F0;
-    --bun-surface: #F7F5F0;
+    --bun-bg: #F5F7F4;
+    --bun-surface: #F5F7F4;
     --bun-surface-solid: #FFFFFF;
-    --bun-surface-muted: #EFECE4;
+    --bun-surface-muted: #E9EEE7;
     --bun-lavender: #E5E7EB;
     --bun-lavender-light: #F3F4F6;
     --bun-peach: #FFEDD5;
@@ -15,21 +15,21 @@
     --bun-mint: #DCFCE7;
     --bun-pink: #FCE7F3;
     --bun-sky: #E0F2FE;
-    --bun-text: #141414;
-    --bun-text-secondary: #525252;
-    --bun-border: #141414;
-    --bun-shadow: rgba(20, 20, 20, 0.08);
-    --bun-accent: #FF4F00;
-    --bun-hero-bg: #F7F5F0;
-    --bun-hero-text: #141414;
-    --bun-hero-muted: #525252;
+    --bun-text: #0F172A;
+    --bun-text-secondary: #475569;
+    --bun-border: #0F172A;
+    --bun-shadow: rgba(15, 23, 42, 0.08);
+    --bun-accent: #059669;
+    --bun-hero-bg: #F5F7F4;
+    --bun-hero-text: #0F172A;
+    --bun-hero-muted: #475569;
   }
 
   [data-theme="dark"] {
-    --bun-bg: #121212;
-    --bun-surface: #181818;
-    --bun-surface-solid: #1E1E1E;
-    --bun-surface-muted: #222222;
+    --bun-bg: #0B110E;
+    --bun-surface: #111A15;
+    --bun-surface-solid: #15201A;
+    --bun-surface-muted: #1A2820;
     --bun-lavender: #27272A;
     --bun-lavender-light: #1F1F23;
     --bun-peach: #3B281E;
@@ -37,14 +37,14 @@
     --bun-mint: #12362B;
     --bun-pink: #3D1F30;
     --bun-sky: #162E42;
-    --bun-text: #F5F5F4;
-    --bun-text-secondary: #A3A3A3;
-    --bun-border: #3F3F46;
+    --bun-text: #F8FAFC;
+    --bun-text-secondary: #94A3B8;
+    --bun-border: #2C3E35;
     --bun-shadow: rgba(0, 0, 0, 0.4);
-    --bun-accent: #FF4F00;
-    --bun-hero-bg: #181818;
-    --bun-hero-text: #F5F5F4;
-    --bun-hero-muted: #A3A3A3;
+    --bun-accent: #059669;
+    --bun-hero-bg: #111A15;
+    --bun-hero-text: #F8FAFC;
+    --bun-hero-muted: #94A3B8;
   }
 
   html {
@@ -71,7 +71,7 @@
 
   .bun-card-interactive:hover {
     background-color: var(--bun-surface-solid);
-    border-color: #FF4F00;
+    border-color: #059669;
   }
 
   .bun-card-interactive:active {
@@ -85,7 +85,7 @@
   }
 
   .bun-btn:hover {
-    border-color: #FF4F00;
+    border-color: #059669;
   }
 
   .bun-btn:active {

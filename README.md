@@ -8,7 +8,7 @@
   [![CI](https://github.com/CoderSufiyan/makebun.site/actions/workflows/ci.yml/badge.svg)](https://github.com/CoderSufiyan/makebun.site/actions/workflows/ci.yml)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-  [![Live App](https://img.shields.io/badge/Live-makebun.site-FF4F00)](https://makebun.site)
+  [![Live App](https://img.shields.io/badge/Live-makebun.site-059669)](https://makebun.site)
 
   **[Try it Live](https://makebun.site)** · **[Changelog](https://makebun.site/changelog)** · **[Report a Bug](https://github.com/CoderSufiyan/makebun.site/issues/new?template=bug_report.yml)** · **[Request a Tool](https://github.com/CoderSufiyan/makebun.site/issues/new?template=feature_request.yml)** · **[llms.txt](https://makebun.site/llms.txt)**
 </div>

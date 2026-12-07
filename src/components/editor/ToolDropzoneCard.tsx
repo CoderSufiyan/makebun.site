@@ -51,8 +51,8 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         onDrop={handleDrop}
         className={`flex flex-col items-center justify-center gap-4 p-8 sm:p-10 border-[1.5px] border-dashed transition-colors cursor-pointer text-center ${
           isDragging
-            ? 'border-[#FF4F00] bg-[#FF4F00]/5'
-            : 'border-[var(--bun-border)]/45 bg-[var(--bun-surface-muted)] hover:border-[#FF4F00]'
+            ? 'border-[#059669] bg-[#059669]/5'
+            : 'border-[var(--bun-border)]/45 bg-[var(--bun-surface-muted)] hover:border-[#059669]'
         }`}
       >
         {/* Crisp Editorial Swiss Drop SVG */}
@@ -64,10 +64,10 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <rect x="14" y="10" width="56" height="52" fill="#EFECE4" stroke="#141414" strokeWidth="2" />
-          <rect x="24" y="16" width="56" height="52" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
-          <path d="M24 16H46V26H24V16Z" fill="#141414" />
-          <rect x="60" y="42" width="22" height="22" fill="#FF4F00" stroke="#141414" strokeWidth="2" />
+          <rect x="14" y="10" width="56" height="52" fill="#E9EEE7" stroke="#0F172A" strokeWidth="2" />
+          <rect x="24" y="16" width="56" height="52" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2" />
+          <path d="M24 16H46V26H24V16Z" fill="#0F172A" />
+          <rect x="60" y="42" width="22" height="22" fill="#059669" stroke="#0F172A" strokeWidth="2" />
           <path
             d="M71 58V48M71 48L67 52M71 48L75 52"
             stroke="#FFFFFF"
@@ -86,7 +86,7 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF4F00] text-white text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#059669] text-white text-xs font-bold">
             <Upload className="w-3.5 h-3.5" />
             Choose File
           </span>
@@ -117,7 +117,7 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
           <button
             type="button"
             onClick={onUseSample}
-            className="text-xs font-bold underline underline-offset-2 text-[var(--bun-text-secondary)] hover:text-[#FF4F00] cursor-pointer"
+            className="text-xs font-bold underline underline-offset-2 text-[var(--bun-text-secondary)] hover:text-[#059669] cursor-pointer"
           >
             {sampleLabel}
           </button>

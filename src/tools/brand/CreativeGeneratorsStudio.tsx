@@ -389,7 +389,7 @@ export const CreativeGeneratorsStudio: React.FC<{
                 onClick={() => setExportFmt(fmt)}
                 className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                   exportFmt === fmt
-                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                    ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -443,7 +443,7 @@ export const CreativeGeneratorsStudio: React.FC<{
               void navigator.clipboard?.writeText(signatureHtml);
               setStatusMessage('Copied HTML signature!');
             }}
-            className="px-4 py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
+            className="px-4 py-2 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn"
           >
             Copy HTML Snippet
           </button>

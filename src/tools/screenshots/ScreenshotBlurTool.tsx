@@ -178,7 +178,7 @@ export const ScreenshotBlurTool: React.FC<{
               onClick={() => setMode(m)}
               className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                 mode === m
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >

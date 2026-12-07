@@ -137,11 +137,11 @@ export const CodeScreenshotTool: React.FC<{
             <BackdropPicker value={backdropId} onChange={setBackdropId} />
             <div className="pt-2 space-y-1.5">
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" checked={darkWindow} onChange={(e) => setDarkWindow(e.target.checked)} className="accent-[#FF4F00]" />
+                <input type="checkbox" checked={darkWindow} onChange={(e) => setDarkWindow(e.target.checked)} className="accent-[#059669]" />
                 Dark editor window
               </label>
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" checked={showLineNums} onChange={(e) => setShowLineNums(e.target.checked)} className="accent-[#FF4F00]" />
+                <input type="checkbox" checked={showLineNums} onChange={(e) => setShowLineNums(e.target.checked)} className="accent-[#059669]" />
                 Line numbers
               </label>
               <RangeControl label="Font Size" value={fontSize} min={14} max={32} unit="px" onChange={setFontSize} />
@@ -242,7 +242,7 @@ export const InteractiveHtmlDemoTool: React.FC<{
         <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
           Interactive Preview · {title}
         </div>
-        <div className="p-5 rounded-none bg-[#FF4F00] text-white border-[1.5px] border-[var(--bun-border)] space-y-2">
+        <div className="p-5 rounded-none bg-[#059669] text-white border-[1.5px] border-[var(--bun-border)] space-y-2">
           <h3 className="font-display font-extrabold text-xl">{steps[activeStep]?.title}</h3>
           <p className="text-sm">{steps[activeStep]?.desc}</p>
         </div>
@@ -260,7 +260,7 @@ export const InteractiveHtmlDemoTool: React.FC<{
           <button
             type="button"
             onClick={() => setActiveStep((i) => Math.min(steps.length - 1, i + 1))}
-            className="px-4 py-1.5 rounded-none bg-[#FF4F00] text-white text-xs font-bold bun-btn"
+            className="px-4 py-1.5 rounded-none bg-[#059669] text-white text-xs font-bold bun-btn"
           >
             Next
           </button>
@@ -319,7 +319,7 @@ export const TeleprompterTool: React.FC<{
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
-                className="flex-1 py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
               >
                 {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 {playing ? 'Pause' : 'Start Scroll'}
@@ -350,7 +350,7 @@ export const TeleprompterTool: React.FC<{
       }
     >
       <div className="w-full max-w-3xl h-[68vh] rounded-none bg-[#141318] text-[#F7F4ED] border-[2px] border-[var(--bun-border)] bun-shadow-md p-8 overflow-hidden relative">
-        <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-[#FF4F00]/35 pointer-events-none" />
+        <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-[#059669]/35 pointer-events-none" />
         <div
           style={{
             transform: `translateY(${120 - scrollY}px) ${mirror ? 'scaleX(-1)' : ''}`,

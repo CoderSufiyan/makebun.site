@@ -237,7 +237,7 @@ export const AudioStudioTools: React.FC<{
             <button
               type="button"
               onClick={() => void startMicRecord()}
-              className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
             >
               <Mic className="w-4 h-4" /> Start Recording
             </button>
@@ -285,7 +285,7 @@ export const AudioStudioTools: React.FC<{
               type="checkbox"
               checked={normalize}
               onChange={(e) => setNormalize(e.target.checked)}
-              className="accent-[#FF4F00]"
+              className="accent-[#059669]"
             />
             Normalize peak volume
           </label>
@@ -302,7 +302,7 @@ export const AudioStudioTools: React.FC<{
               onClick={() => setBarColor(c)}
               style={{ backgroundColor: c }}
               className={`w-6 h-6 rounded-full border-[1.5px] ${
-                barColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
+                barColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[var(--bun-border)]'
               }`}
               aria-label={c}
             />

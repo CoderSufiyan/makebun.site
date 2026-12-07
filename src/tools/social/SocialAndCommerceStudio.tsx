@@ -336,7 +336,7 @@ export const SocialAndCommerceStudio: React.FC<{
         <RangeControl label="Font Size" value={fontSize} min={28} max={96} unit="px" onChange={setFontSize} />
         {isYtBanner && (
           <label className="flex items-center gap-2 text-xs font-semibold pt-1 cursor-pointer">
-            <input type="checkbox" checked={showSafeZone} onChange={(e) => setShowSafeZone(e.target.checked)} className="accent-[#FF4F00]" />
+            <input type="checkbox" checked={showSafeZone} onChange={(e) => setShowSafeZone(e.target.checked)} className="accent-[#059669]" />
             Show YouTube safe zone
           </label>
         )}

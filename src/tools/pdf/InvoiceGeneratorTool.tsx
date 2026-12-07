@@ -313,7 +313,7 @@ export const InvoiceGeneratorTool: React.FC<{
             placeholder="Notes / payment instructions..."
             className="min-w-[220px] flex-1 rounded border border-[#E4E4E2] px-2.5 py-1.5 text-xs"
           />
-          <div className="rounded-none border border-[var(--bun-border)] bg-[#FF4F00] px-4 py-2 font-display text-lg font-extrabold text-[#111111]">
+          <div className="rounded-none border border-[var(--bun-border)] bg-[#059669] px-4 py-2 font-display text-lg font-extrabold text-[#111111]">
             Total: {currency}
             {total.toFixed(2)}
           </div>

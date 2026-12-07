@@ -78,14 +78,14 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={onBack}
-            className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:border-[#FF4F00] hover:text-[#FF4F00] shrink-0 transition-colors cursor-pointer"
+            className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:border-[#059669] hover:text-[#059669] shrink-0 transition-colors cursor-pointer"
             aria-label="Back to Makebun home"
             title="Back to all tools"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <div className="w-8 h-8 border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] flex items-center justify-center shrink-0 text-[#FF4F00]">
+          <div className="w-8 h-8 border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] flex items-center justify-center shrink-0 text-[#059669]">
             <ToolIcon name={tool.icon} className="w-4 h-4" />
           </div>
 
@@ -112,7 +112,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
                 type="button"
                 onClick={onUndo}
                 disabled={!canUndo}
-                className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#FF4F00]"
+                className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#059669]"
                 aria-label="Undo"
                 title="Undo"
               >
@@ -122,7 +122,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
                 type="button"
                 onClick={onRedo}
                 disabled={!canRedo}
-                className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#FF4F00]"
+                className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#059669]"
                 aria-label="Redo"
                 title="Redo"
               >
@@ -132,7 +132,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           )}
 
           {onUploadFile && (
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#FF4F00] text-xs font-bold cursor-pointer transition-colors">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] text-xs font-bold cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{uploadLabel}</span>
               <input
@@ -152,7 +152,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={() => setMobileSheetOpen(true)}
-            className="lg:hidden p-2 border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white"
+            className="lg:hidden p-2 border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white"
             aria-label="Open editor settings"
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -161,7 +161,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={openSearch}
-            className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#FF4F00] text-xs font-bold transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] text-xs font-bold transition-colors cursor-pointer"
             title="Switch tool (⌘K)"
           >
             <Search className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#FF4F00] text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] text-xs font-bold transition-colors cursor-pointer"
             title="Start over / clear current file"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -183,7 +183,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
               type="button"
               onClick={() => void handleExportClick()}
               disabled={isExporting}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 bg-[#FF4F00] text-white text-xs font-bold hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 bg-[#059669] text-white text-xs font-bold hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isExporting ? 'Exporting...' : exportLabel}</span>

@@ -134,8 +134,8 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
       {/* Swiss Inspector Header */}
       <div className="flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[var(--bun-border)] pb-2.5">
         <span>INSTANT FILE INSPECTOR</span>
-        <span className="hidden sm:inline text-[#FF4F00]">⌘V TO PASTE</span>
-        <span className="sm:hidden text-[#FF4F00]">TAP TO ATTACH</span>
+        <span className="hidden sm:inline text-[#059669]">⌘V TO PASTE</span>
+        <span className="sm:hidden text-[#059669]">TAP TO ATTACH</span>
       </div>
 
       {!inspection ? (
@@ -150,7 +150,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             }
           }}
           className={`flex-1 flex flex-col items-center justify-center border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] px-6 py-10 sm:p-10 text-center space-y-4 transition-colors cursor-pointer ${
-            isDragging ? 'border-[#FF4F00] bg-[#FF4F00]/5' : 'hover:border-[#FF4F00]'
+            isDragging ? 'border-[#059669] bg-[#059669]/5' : 'hover:border-[#059669]'
           }`}
         >
           <div className="space-y-1.5">
@@ -169,7 +169,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2 bg-[#FF4F00] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2 bg-[#059669] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
             >
               <FileUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               Attach / Choose File
@@ -178,7 +178,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={handlePasteClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-bold hover:border-[#FF4F00] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-bold hover:border-[#059669] transition-colors cursor-pointer"
             >
               <Clipboard className="w-3.5 h-3.5" />
               Paste ⌘V
@@ -186,7 +186,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
           </div>
 
           {pasteHint && (
-            <p className="text-[11px] font-semibold text-[#FF4F00]">{pasteHint}</p>
+            <p className="text-[11px] font-semibold text-[#059669]">{pasteHint}</p>
           )}
         </div>
       ) : (
@@ -217,7 +217,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
                   {inspection.warnings.map((w) => (
                     <span
                       key={w}
-                      className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#FF4F00] text-white font-mono text-[10px] font-bold"
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#059669] text-white font-mono text-[10px] font-bold"
                     >
                       <AlertTriangle className="w-3 h-3" />
                       {w}
@@ -235,7 +235,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={clearInspection}
-              className="p-1.5 border border-[var(--bun-border)]/30 hover:border-[#FF4F00] shrink-0 cursor-pointer"
+              className="p-1.5 border border-[var(--bun-border)]/30 hover:border-[#059669] shrink-0 cursor-pointer"
               aria-label="Clear file"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -243,7 +243,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
           </div>
 
           <div className="space-y-1.5 pt-2 border-t border-[var(--bun-border)]/20">
-            <div className="font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 text-[#FF4F00]">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 text-[#059669]">
               <Sparkles className="w-3 h-3" />
               1-Click Actions for this file:
             </div>
@@ -253,7 +253,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
                   key={tool.id}
                   type="button"
                   onClick={() => onSelectTool(tool, inspection.file)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:bg-[#FF4F00] hover:text-white hover:border-[#FF4F00] text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:bg-[#059669] hover:text-white hover:border-[#059669] text-xs font-bold transition-colors cursor-pointer"
                 >
                   <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
                   {tool.name}
@@ -275,7 +275,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
           <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Uploaded</div>
         </div>
         <div>
-          <div className="text-lg sm:text-xl font-extrabold text-[#FF4F00]">MIT</div>
+          <div className="text-lg sm:text-xl font-extrabold text-[#059669]">MIT</div>
           <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Open Source</div>
         </div>
       </div>

@@ -208,7 +208,7 @@ export const BrandAndAssetTools: React.FC<{
           <button
             type="button"
             onClick={randomizePalette}
-            className="w-full py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 mb-2"
+            className="w-full py-2 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 mb-2"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Randomize Palette
           </button>
@@ -231,7 +231,7 @@ export const BrandAndAssetTools: React.FC<{
           <button
             type="button"
             onClick={() => setMeshSeed((s) => s + 1)}
-            className="w-full py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Shuffle Mesh
           </button>

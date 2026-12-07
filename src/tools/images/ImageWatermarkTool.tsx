@@ -146,7 +146,7 @@ export const ImageWatermarkTool: React.FC<{
                   type="button"
                   onClick={() => setColor(c)}
                   className={`h-7 flex-1 rounded-none border-2 ${
-                    color === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[#E4E4E2]'
+                    color === c ? 'border-[var(--bun-border)] ring-2 ring-[#059669]' : 'border-[#E4E4E2]'
                   }`}
                   style={{ backgroundColor: c }}
                 />

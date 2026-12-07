@@ -178,7 +178,7 @@ export const ImageCropperResizerTool: React.FC<{
                 type="checkbox"
                 checked={lockAspect}
                 onChange={(e) => setLockAspect(e.target.checked)}
-                className="accent-[#FF4F00]"
+                className="accent-[#059669]"
               />
               Lock aspect ratio
             </label>

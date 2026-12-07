@@ -34,7 +34,7 @@ export const ContactModal: React.FC<{
       >
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF4F00] text-white border border-[var(--bun-border)] text-[11px] font-bold">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#059669] text-white border border-[var(--bun-border)] text-[11px] font-bold">
               <Sparkles className="w-3 h-3" />
               Say hello
             </div>
@@ -68,7 +68,7 @@ export const ContactModal: React.FC<{
               rel="noopener noreferrer"
               className="flex-1 flex items-center gap-3 min-w-0 group"
             >
-              <span className="w-10 h-10 rounded-none bg-[#FF4F00] text-white border border-[var(--bun-border)] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-none bg-[#059669] text-white border border-[var(--bun-border)] flex items-center justify-center shrink-0">
                 <MessageCircle className="w-5 h-5" />
               </span>
               <div className="min-w-0">
@@ -102,7 +102,7 @@ export const ContactModal: React.FC<{
               href={`mailto:${CONTACT_EMAIL}`}
               className="flex-1 flex items-center gap-3 min-w-0 group"
             >
-              <span className="w-10 h-10 rounded-none bg-[#FF4F00] text-white border border-[var(--bun-border)] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-none bg-[#059669] text-white border border-[var(--bun-border)] flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" />
               </span>
               <div className="min-w-0">

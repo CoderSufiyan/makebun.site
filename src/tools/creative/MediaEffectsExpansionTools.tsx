@@ -143,7 +143,7 @@ export const AnimatedCounterTool: React.FC<{
                   type="button"
                   onClick={() => setExportFmt(fmt)}
                   className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
-                    exportFmt === fmt ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+                    exportFmt === fmt ? 'bg-[#059669] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                   }`}
                 >
                   {fmt}
@@ -273,7 +273,7 @@ export const VideoFrameAndLoopTool: React.FC<{
                 type="button"
                 onClick={() => setReverse(true)}
                 className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
-                  reverse ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+                  reverse ? 'bg-[#059669] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
                 Reverse
@@ -282,7 +282,7 @@ export const VideoFrameAndLoopTool: React.FC<{
                 type="button"
                 onClick={() => setReverse(false)}
                 className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
-                  !reverse ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+                  !reverse ? 'bg-[#059669] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
                 Boomerang
@@ -311,7 +311,7 @@ export const VideoFrameAndLoopTool: React.FC<{
             <Upload className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">{tool.name}</h2>
-          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input

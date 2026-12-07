@@ -206,7 +206,7 @@ export const MarkdownToPdfTool: React.FC<{
               return (
                 <blockquote
                   key={idx}
-                  className="border-l-4 border-[#FF4F00] pl-3 italic text-[#52525B]"
+                  className="border-l-4 border-[#059669] pl-3 italic text-[#52525B]"
                 >
                   {line.slice(2)}
                 </blockquote>

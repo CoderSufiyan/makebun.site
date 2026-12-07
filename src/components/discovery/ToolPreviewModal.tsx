@@ -55,7 +55,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="font-display font-extrabold text-xl">{tool.name}</h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF4F00] text-white border border-[var(--bun-border)]">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#059669] text-white border border-[var(--bun-border)]">
                   {tool.launchPhase}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
         </p>
 
         {/* Honest Status Banner */}
-        <div className="mt-4 p-3.5 rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] text-white flex items-center gap-3">
+        <div className="mt-4 p-3.5 rounded-none bg-[#059669] border-[1.5px] border-[var(--bun-border)] text-white flex items-center gap-3">
           <MakebunLogo className="w-10 h-10 border border-white/30 shrink-0" />
           <div className="text-xs leading-relaxed">
             <div className="font-bold">Coming in {tool.launchPhase}</div>

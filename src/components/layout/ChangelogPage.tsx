@@ -31,14 +31,14 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onBack }) => {
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#FF4F00] hover:text-[#FF4F00] font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] hover:text-[#059669] font-mono text-xs font-bold uppercase transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Studio
           </button>
 
           <div>
-            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#FF4F00]">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#059669]">
               RELEASE LOG · MAKEBUN
             </div>
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.035em] mt-1">
@@ -61,8 +61,8 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onBack }) => {
                 onClick={() => setFilter(opt)}
                 className={`px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
-                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#FF4F00]'
+                    ? 'bg-[#059669] text-white border-[#059669]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#059669]'
                 }`}
               >
                 {opt}
@@ -83,14 +83,14 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onBack }) => {
             <div className="lg:col-span-3 p-5 sm:p-6 border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-muted)] flex flex-col justify-between gap-3">
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold text-[var(--bun-text)]">
-                  <Calendar className="w-3.5 h-3.5 text-[#FF4F00]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#059669]" />
                   <span>{entry.date}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2 py-0.5 bg-[#141414] text-white font-mono text-[10px] font-bold uppercase">
                     {entry.version}
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#FF4F00] text-[#FF4F00] font-mono text-[10px] font-bold uppercase">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#059669] text-[#059669] font-mono text-[10px] font-bold uppercase">
                     <Tag className="w-2.5 h-2.5" />
                     {entry.category}
                   </span>
@@ -118,7 +118,7 @@ export const ChangelogPage: React.FC<ChangelogPageProps> = ({ onBack }) => {
                     key={detail}
                     className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[var(--bun-text)]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#FF4F00] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                     <span>{detail}</span>
                   </li>
                 ))}

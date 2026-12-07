@@ -442,7 +442,7 @@ export const SocialGraphicStudio: React.FC<{
               }}
               className={`py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] ${
                 styleId === s.id
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -488,7 +488,7 @@ export const SocialGraphicStudio: React.FC<{
                     type="button"
                     onClick={() => setStickerEmoji(em)}
                     className={`w-7 h-7 rounded-none border text-sm ${
-                      stickerEmoji === em ? 'bg-[#FF4F00] border-[var(--bun-border)]' : 'border-transparent'
+                      stickerEmoji === em ? 'bg-[#059669] border-[var(--bun-border)]' : 'border-transparent'
                     }`}
                   >
                     {em}
@@ -500,7 +500,7 @@ export const SocialGraphicStudio: React.FC<{
                   type="checkbox"
                   checked={showArrow}
                   onChange={(e) => setShowArrow(e.target.checked)}
-                  className="accent-[#FF4F00]"
+                  className="accent-[#059669]"
                 />
                 Arrow
               </label>
@@ -526,7 +526,7 @@ export const SocialGraphicStudio: React.FC<{
               onClick={() => setAspect(a)}
               className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 aspect === a
-                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                  ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -539,7 +539,7 @@ export const SocialGraphicStudio: React.FC<{
             type="checkbox"
             checked={showSafeZone}
             onChange={(e) => setShowSafeZone(e.target.checked)}
-            className="accent-[#FF4F00]"
+            className="accent-[#059669]"
           />
           Show safe-zone guides
         </label>

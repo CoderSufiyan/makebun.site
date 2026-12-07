@@ -41,7 +41,7 @@ export const RangeControl: React.FC<{
       step={step}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full accent-[#FF4F00] cursor-pointer"
+      className="w-full accent-[#059669] cursor-pointer"
     />
   </div>
 );
@@ -61,7 +61,7 @@ export const BackdropPicker: React.FC<{
         style={{ background: preset.previewCss }}
         className={`h-8 border-[1.5px] transition-transform ${
           value === preset.id
-            ? 'border-[#FF4F00] ring-2 ring-[#FF4F00]/40 scale-105'
+            ? 'border-[#059669] ring-2 ring-[#059669]/40 scale-105'
             : 'border-[var(--bun-border)] hover:scale-105'
         }`}
       />
@@ -84,7 +84,7 @@ export const FormatScaleControls: React.FC<{
           onClick={() => onFormatChange(fmt)}
           className={`py-1.5 text-xs font-bold uppercase border-[1.5px] transition-colors ${
             format === fmt
-              ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
+              ? 'bg-[#059669] text-white border-[#059669]'
               : 'bg-[var(--bun-bg)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
           }`}
         >
@@ -102,7 +102,7 @@ export const FormatScaleControls: React.FC<{
             onClick={() => onScaleChange(s)}
             className={`py-1.5 text-xs font-bold border-[1.5px] transition-colors ${
               scale === s
-                ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
+                ? 'bg-[#059669] text-white border-[#059669]'
                 : 'bg-[var(--bun-bg)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
             }`}
           >
@@ -127,7 +127,7 @@ export const CustomGradientControls: React.FC<{
         type="checkbox"
         checked={enabled}
         onChange={(e) => onChange({ enabled: e.target.checked })}
-        className="accent-[#FF4F00]"
+        className="accent-[#059669]"
       />
       Custom Gradient Colors
     </label>
@@ -165,7 +165,7 @@ export const FontAndAlignControls: React.FC<{
           type="button"
           onClick={() => onFontChange(f)}
           className={`py-1 text-[10px] font-bold capitalize border-[1.5px] ${
-            font === f ? 'bg-[#FF4F00] text-white border-[#FF4F00]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+            font === f ? 'bg-[#059669] text-white border-[#059669]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
           }`}
         >
           {f}
@@ -180,7 +180,7 @@ export const FontAndAlignControls: React.FC<{
             type="button"
             onClick={() => onAlignChange(a)}
             className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
-              align === a ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+              align === a ? 'bg-[#059669] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
             }`}
           >
             {a}
@@ -205,7 +205,7 @@ export const TemplatePresetsBar: React.FC<{
           key={tpl.label}
           type="button"
           onClick={tpl.apply}
-          className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FF4F00] hover:text-white hover:text-[#171717] transition-colors text-left truncate"
+          className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#059669] hover:text-white hover:text-[#171717] transition-colors text-left truncate"
           title={tpl.label}
         >
           ✦ {tpl.label}

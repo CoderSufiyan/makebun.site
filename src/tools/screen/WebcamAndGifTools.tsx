@@ -113,7 +113,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startCamera()}
-            className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
+            className="w-full py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn"
           >
             Enable Camera
           </button>
@@ -121,7 +121,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={startRecording}
-            className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <CircleDot className="w-4 h-4 text-[#DC2626]" />
             Start Recording
@@ -180,7 +180,7 @@ export const WebcamRecorderTool: React.FC<{
         />
       ) : (
         <div className="bun-card rounded-none p-8 text-center max-w-md space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#059669] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <Camera className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">Webcam Recorder</h2>
@@ -190,7 +190,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startCamera()}
-            className="px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
+            className="px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn"
           >
             Enable Camera
           </button>
@@ -351,7 +351,7 @@ export const VideoToGifTool: React.FC<{
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Drop or choose an MP4 or WebM clip to convert into an optimized GIF locally.
           </p>
-          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#059669] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input

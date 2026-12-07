@@ -311,7 +311,7 @@ export const AnimatedStudioTools: React.FC<{
           <button
             type="button"
             onClick={handleExportSvg}
-            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white"
+            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white"
           >
             Download Vector SVG
           </button>
@@ -324,7 +324,7 @@ export const AnimatedStudioTools: React.FC<{
                 onClick={() => setExportFmt(fmt)}
                 className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                   exportFmt === fmt
-                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
+                    ? 'bg-[#059669] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
