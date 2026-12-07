@@ -19,6 +19,7 @@ import { useGitHubStars } from '@/hooks/useGitHubStars';
 import { Header } from '@/components/layout/Header';
 import { ContactModal } from '@/components/layout/ContactModal';
 import { BrandKitModal } from '@/components/layout/BrandKitModal';
+import { ChangelogPage } from '@/components/layout/ChangelogPage';
 import { MakebunLogo } from '@/components/ui/MakebunLogo';
 import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
@@ -67,6 +68,9 @@ export function App() {
     const found = TOOL_REGISTRY.find((t) => t.slug === match[1]);
     return found && WORKING_TOOL_IDS.has(found.id) ? found : null;
   });
+  const [showChangelog, setShowChangelog] = useState<boolean>(
+    () => /^\/changelog\/?$/i.test(window.location.pathname)
+  );
   const [toolResetCount, setToolResetCount] = useState(0);
   const [handoffFile, setHandoffFile] = useState<File | null>(null);
   const [droppedGlobalFile, setDroppedGlobalFile] = useState<File | null>(null);
@@ -149,7 +153,10 @@ export function App() {
   // Sync browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
-      const match = window.location.pathname.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
+      const path = window.location.pathname;
+      const isLog = /^\/changelog\/?$/i.test(path);
+      setShowChangelog(isLog);
+      const match = path.match(/^\/tools\/([a-z0-9-]+)\/?$/i);
       if (!match) {
         setActiveEditorTool(null);
         return;
@@ -221,6 +228,7 @@ export function App() {
   const handleSelectTool = (tool: ToolDefinition, file?: File) => {
     setRecentIds(recordRecentTool(tool.id));
     if (WORKING_TOOL_IDS.has(tool.id)) {
+      setShowChangelog(false);
       setSelectedTool(null);
       setHandoffFile(file ?? null);
       setActiveEditorTool(tool);
@@ -233,8 +241,17 @@ export function App() {
 
   const handleExitTool = () => {
     setActiveEditorTool(null);
+    setShowChangelog(false);
     setHandoffFile(null);
     window.history.pushState({}, '', '/');
+  };
+
+  const handleOpenChangelog = () => {
+    setActiveEditorTool(null);
+    setHandoffFile(null);
+    setShowChangelog(true);
+    window.history.pushState({}, '', '/changelog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleResetTool = () => {
@@ -243,7 +260,7 @@ export function App() {
   };
 
   const handleNavigateSection = (sectionId: string) => {
-    if (activeEditorTool) {
+    if (activeEditorTool || showChangelog) {
       handleExitTool();
       setTimeout(() => {
         const el = document.getElementById(sectionId);
@@ -293,15 +310,19 @@ export function App() {
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
         onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onSelectCategory={(catId) => {
-          if (activeEditorTool) handleExitTool();
+          if (activeEditorTool || showChangelog) handleExitTool();
           setActiveView(catId);
         }}
         onNavigateSection={handleNavigateSection}
+        onOpenChangelog={handleOpenChangelog}
+        isChangelogActive={showChangelog}
       />
 
       <div className="flex-1 flex flex-col">
 
-        {activeEditorTool ? (
+        {showChangelog ? (
+          <ChangelogPage onBack={handleExitTool} />
+        ) : activeEditorTool ? (
           <div className="flex-1 min-w-0 flex flex-col">
             <ToolWorkspaceProvider
               onReset={handleResetTool}
@@ -967,6 +988,13 @@ export function App() {
               <span>100% browser-local creative studio</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={handleOpenChangelog}
+                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-[#FF4F00] cursor-pointer"
+              >
+                Changelog
+              </button>
               <a
                 href="https://github.com/CoderSufiyan/makebun.site"
                 target="_blank"

@@ -1,0 +1,100 @@
+export type ChangelogCategory = 'Feature' | 'Design' | 'Privacy' | 'Open Source' | 'SEO';
+
+export interface ChangelogEntry {
+  id: string;
+  date: string;
+  version: string;
+  title: string;
+  category: ChangelogCategory;
+  summary: string;
+  details: string[];
+}
+
+export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
+  {
+    id: '2026-12-07-swiss-redesign',
+    date: '2026-12-07',
+    version: 'v2.2',
+    title: 'Editorial Swiss Craft Redesign & Geometric Logo',
+    category: 'Design',
+    summary:
+      'Complete UI overhaul to a full-width, sidebar-free Editorial Swiss layout with Signal Orange accents and a simplified geometric M favicon.',
+    details: [
+      'Removed the sidebar for a full-width architectural workspace with a 5/7 split Hero + enlarged Drop Inspector.',
+      'Redesigned Header, Command Palette (⌘K), Tool Cards, EditorShell, SharedControls, Dropzone, and custom Sort dropdown.',
+      'Created a new minimalist Signal Orange (#FF4F00) geometric M logo and SVG favicon.',
+      'Streamlined mobile layout by removing clutter and making the Attach / Drop zone tap-friendly above the fold.',
+    ],
+  },
+  {
+    id: '2026-12-07-ocr-redact-inspector',
+    date: '2026-12-07',
+    version: 'v2.1',
+    title: 'Local OCR, Search & Blackout PDF Redactor & Instant File Inspector',
+    category: 'Privacy',
+    summary:
+      'Three flagship browser-local tools that replace paid desktop suites — zero files ever leave your device.',
+    details: [
+      'Local OCR & Searchable PDF (/tools/local-ocr): Run Tesseract.js WebAssembly OCR on scanned PDFs & photos across 10 languages, copy text, export .TXT, or download a searchable PDF with an invisible selectable text layer.',
+      'PDF Search & Blackout (/tools/pdf-redact): Search keywords or regex across all pages, apply 1-click PII presets (Emails, Phones, SSNs, Cards), and export permanently flattened PDFs.',
+      'Instant File Inspector: Drop or ⌘V any file anywhere on the site to inspect resolution, PDF page count, binary JPEG EXIF/GPS warnings, PDF author metadata, and scanned-PDF detection.',
+    ],
+  },
+  {
+    id: '2026-12-07-open-source',
+    date: '2026-12-07',
+    version: 'v2.0',
+    title: 'Makebun Goes 100% Open Source (MIT)',
+    category: 'Open Source',
+    summary:
+      'Published the full source code on GitHub under the MIT license with live GitHub stars integration and contributor tooling.',
+    details: [
+      'Open-sourced CoderSufiyan/makebun.site under MIT with README, CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, and CODEOWNERS.',
+      'Added hardened GitHub Actions CI (typecheck, Vitest, Vite build) and Dependabot security updates.',
+      'Added live GitHub star counter in the Header, Hero, and Open Source callout banner.',
+    ],
+  },
+  {
+    id: '2026-12-06-privacy-pdf-packs',
+    date: '2026-12-06',
+    version: 'v1.4',
+    title: '10 New Image Privacy & PDF Tools (143 Tools Total)',
+    category: 'Feature',
+    summary:
+      'Expanded the PDF and Image & Privacy suites with batch conversion, EXIF GPS removal, watermarking, and PDF organization.',
+    details: [
+      'Image & Privacy Pack: Batch Format Converter (PNG/JPEG/WebP + ZIP), EXIF Metadata Viewer & Stripper, Batch Photo Watermarker, Color Blindness UI Simulator, and 2×/4× Image Upscaler.',
+      'PDF Pack: PDF Watermark Stamper, PDF Page Organizer & Rotator, PDF Redact & Blackout, Invoice & Receipt PDF Generator, and Markdown to PDF.',
+      'Added universal Start Over reset across tools and preserved direct /tools/<slug> URLs on reload.',
+    ],
+  },
+  {
+    id: '2026-12-06-seo-llms',
+    date: '2026-12-06',
+    version: 'v1.3',
+    title: 'Auto-Generated llms.txt, Per-Tool SEO & Sitemap',
+    category: 'SEO',
+    summary:
+      'Automated build-time generation of AI-readable documentation and static per-tool HTML metadata for all tools.',
+    details: [
+      'Generated llms.txt and llms-full.txt dynamically during Vite build.',
+      'Generated static per-tool HTML shells with canonical URLs, OpenGraph tags, FAQs, and related tool links.',
+      'Added robots.txt, sitemap.xml, and search engine verification.',
+    ],
+  },
+  {
+    id: '2026-12-04-studios-ai-launch',
+    date: '2026-12-04',
+    version: 'v1.0',
+    title: 'Initial Studio Launch: Video Editor, 3D Mockups & On-Device AI',
+    category: 'Feature',
+    summary:
+      'Launched Makebun with 133 browser-local creative tools powered by Canvas 2D, WebCodecs, Three.js, pdf-lib, and Transformers.js.',
+    details: [
+      'Built multi-track Timeline Video Editor Studio, Video Compressor, Trimmer, Merger, and Video-to-GIF/Audio.',
+      'Built Three.js 3D Device Showcase, Screenshot Beautifier, Annotations, Blur, and Comparison tools.',
+      'Integrated on-device AI via Transformers.js: Neural Background Removal (MODNet), Whisper Speech-to-Text, Object Detection (DETR), and Image Classifier (ViT).',
+      'Added IndexedDB local project persistence, Brand Kit storage, and .makebun.json export.',
+    ],
+  },
+];

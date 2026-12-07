@@ -9,6 +9,8 @@ interface HeaderProps {
   onOpenCommandPalette: () => void;
   onSelectCategory: (categoryId: string) => void;
   onNavigateSection: (sectionId: string) => void;
+  onOpenChangelog: () => void;
+  isChangelogActive?: boolean;
 }
 
 const NAV_ITEMS = [
@@ -16,6 +18,7 @@ const NAV_ITEMS = [
   { id: 'pdf', label: 'PDF & OCR' },
   { id: 'images', label: 'Images' },
   { id: 'video', label: 'Video' },
+  { id: 'screen-recording', label: 'Screen Rec' },
   { id: 'ai-tools', label: 'Local AI' },
 ];
 
@@ -25,6 +28,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCommandPalette,
   onSelectCategory,
   onNavigateSection,
+  onOpenChangelog,
+  isChangelogActive = false,
 }) => {
   const stars = useGitHubStars();
 
@@ -62,6 +67,17 @@ export const Header: React.FC<HeaderProps> = ({
               {item.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={onOpenChangelog}
+            className={`transition-colors cursor-pointer ${
+              isChangelogActive
+                ? 'text-[#FF4F00]'
+                : 'text-[var(--bun-text)] hover:text-[#FF4F00]'
+            }`}
+          >
+            Changelog
+          </button>
         </nav>
 
         {/* Right: Global Search (⌘K) + MIT Open Source + Theme */}
