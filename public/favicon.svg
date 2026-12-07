@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="#C9A7F5" stroke="#242424" stroke-width="3"/>
-  <path d="M16 40C16 26 22 18 32 18C42 18 48 26 48 40C48 45.5 43 48 32 48C21 48 16 45.5 16 40Z" fill="#FFE58F" stroke="#242424" stroke-width="3"/>
-  <circle cx="26" cy="33" r="2.6" fill="#242424"/>
-  <circle cx="38" cy="33" r="2.6" fill="#242424"/>
-  <ellipse cx="22.5" cy="36.5" rx="2.5" ry="1.5" fill="#FFC5A8"/>
-  <ellipse cx="41.5" cy="36.5" rx="2.5" ry="1.5" fill="#FFC5A8"/>
-  <path d="M29 36.5C30.2 38.2 33.8 38.2 35 36.5" stroke="#242424" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M27 23C28.5 21 31 20.5 33 21.5" stroke="#242424" stroke-width="2" stroke-linecap="round"/>
+  <rect width="64" height="64" fill="#141414"/>
+  <!-- Left vertical pillar -->
+  <rect x="11" y="13" width="11" height="38" fill="#F7F5F0"/>
+  <!-- Right vertical pillar -->
+  <rect x="42" y="13" width="11" height="38" fill="#F7F5F0"/>
+  <!-- Geometric M center chevron + Signal Orange focal square -->
+  <path d="M22 13L32 28L42 13V29L32 43L22 29V13Z" fill="#FF4F00"/>
+  <!-- Crisp top-right Swiss registration dot -->
+  <rect x="29" y="13" width="6" height="6" fill="#F7F5F0"/>
 </svg>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ArrowRight,
+  ChevronDown,
   Clock,
   Download,
   FolderKanban,
@@ -18,7 +19,7 @@ import { useGitHubStars } from '@/hooks/useGitHubStars';
 import { Header } from '@/components/layout/Header';
 import { ContactModal } from '@/components/layout/ContactModal';
 import { BrandKitModal } from '@/components/layout/BrandKitModal';
-import { BunMascot } from '@/components/mascot/BunMascot';
+import { MakebunLogo } from '@/components/ui/MakebunLogo';
 import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
 import { ToolPreviewModal } from '@/components/discovery/ToolPreviewModal';
@@ -27,7 +28,7 @@ import { ToolWorkspaceProvider } from '@/components/editor/ToolWorkspaceContext'
 import { ToolWorkspaceRouter, WORKING_TOOL_IDS } from '@/tools/ToolWorkspaceRouter';
 import { deleteProject, exportProjectFile, listProjects } from '@/engines/storage/db';
 import type { MakebunProject } from '@/engines/project-schema/types';
-import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+import { ToolIcon } from '@/components/ui/ToolIcon';
 import {
   CATEGORIES,
   STUDIOS,
@@ -52,6 +53,7 @@ export function App() {
   const [activeView, setActiveView] = useState<string>('explore');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'popular' | 'new' | 'az'>('popular');
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
 
   const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
   const [recentIds, setRecentIds] = useState<string[]>(() => loadRecentTools());
@@ -475,14 +477,14 @@ export function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder='Search tools by task, e.g. "remove photo background", "trim video", "mockup"...'
-                  className="w-full pl-10 pr-9 py-2.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A7F5] bun-shadow-sm"
+                  placeholder='Filter all 144 tools by task (e.g. "ocr", "redact pdf", "strip exif", "video")...'
+                  className="w-full pl-10 pr-9 py-2.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-sm font-medium focus:outline-none focus:border-[#FF4F00]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-[var(--bun-surface-muted)]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 hover:bg-[var(--bun-surface-muted)]"
                     aria-label="Clear search"
                   >
                     <X className="w-4 h-4" />
@@ -490,29 +492,64 @@ export function App() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
-                <select
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as 'popular' | 'new' | 'az')}
+              <div className="relative flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSortMenuOpen((o) => !o)}
                   aria-label="Sort tools"
-                  className="px-3 py-2.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-bold focus:outline-none bun-shadow-sm"
+                  aria-expanded={sortMenuOpen}
+                  className="inline-flex items-center gap-2 px-3.5 py-2.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#FF4F00] font-mono text-xs font-bold uppercase focus:outline-none cursor-pointer transition-colors"
                 >
-                  <option value="popular">Sort: Popular</option>
-                  <option value="new">Sort: Recently added</option>
-                  <option value="az">Sort: A–Z</option>
-                </select>
+                  <span>
+                    SORT: {sortBy === 'popular' ? 'POPULAR' : sortBy === 'new' ? 'NEWEST' : 'A–Z'}
+                  </span>
+                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${sortMenuOpen ? 'rotate-180 text-[#FF4F00]' : ''}`} />
+                </button>
+                {sortMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-20"
+                      onClick={() => setSortMenuOpen(false)}
+                    />
+                    <div className="absolute right-0 top-full mt-1.5 w-44 z-30 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] p-1 space-y-0.5">
+                      {(
+                        [
+                          { id: 'popular', label: 'POPULAR' },
+                          { id: 'new', label: 'NEWEST' },
+                          { id: 'az', label: 'A–Z' },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => {
+                            setSortBy(opt.id);
+                            setSortMenuOpen(false);
+                          }}
+                          className={`w-full text-left px-3 py-2 font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
+                            sortBy === opt.id
+                              ? 'bg-[#FF4F00] text-white'
+                              : 'text-[var(--bun-text)] hover:bg-[var(--bun-surface-muted)]'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
-            {/* Horizontally scrollable category pills */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            {/* Horizontally scrollable Swiss category tabs */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
               <button
                 type="button"
                 onClick={() => setActiveView('explore')}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] shrink-0 transition-all ${
+                className={`px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] shrink-0 transition-colors cursor-pointer ${
                   activeView === 'explore'
-                    ? 'bg-[#242424] text-white border-[#242424]'
-                    : 'bg-[var(--bun-surface)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
+                    ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#FF4F00]'
                 }`}
               >
                 Featured
@@ -520,10 +557,10 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setActiveView('all')}
-                className={`px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] shrink-0 transition-all ${
+                className={`px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] shrink-0 transition-colors cursor-pointer ${
                   activeView === 'all'
-                    ? 'bg-[#242424] text-white border-[#242424]'
-                    : 'bg-[var(--bun-surface)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
+                    ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#FF4F00]'
                 }`}
               >
                 All ({TOOL_REGISTRY.length})
@@ -535,10 +572,10 @@ export function App() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveView(cat.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border-[1.5px] shrink-0 transition-all ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] shrink-0 transition-colors cursor-pointer ${
                       isActive
-                        ? `${ACCENT_BG[cat.color]} text-[#171717] border-[#242424] bun-shadow-sm`
-                        : 'bg-[var(--bun-surface)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
+                        ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
+                        : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#FF4F00]'
                     }`}
                   >
                     <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
@@ -551,13 +588,16 @@ export function App() {
 
           {/* TOOLS GRID */}
           <section id="tools-grid" className="space-y-4 scroll-mt-20">
-            <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-end justify-between gap-3 flex-wrap border-b border-[var(--bun-border)]/25 pb-3">
               <div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF4F00]">
+                  01 / TOOL WORKSPACES
+                </div>
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl mt-0.5">
                   {activeView === 'explore' && !searchQuery
-                    ? 'Popular & Launch Tools'
+                    ? 'Featured Local Tools'
                     : activeView === 'all'
-                      ? 'All Launch-Day Tools'
+                      ? `All ${TOOL_REGISTRY.length} Local Tools`
                       : activeView === 'favorites'
                         ? 'Your Favorites'
                         : activeView === 'recent'
@@ -566,7 +606,7 @@ export function App() {
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
                   {activeCategoryMeta?.description ??
-                    `Showing ${displayedTools.length} of ${filteredTools.length} matching tools — click any tool to inspect specs.`}
+                    `Showing ${displayedTools.length} of ${filteredTools.length} matching tools — click any tool to launch locally.`}
                 </p>
               </div>
 
@@ -574,7 +614,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setActiveView('all')}
-                  className="text-xs font-bold px-3 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)] inline-flex items-center gap-1"
+                  className="font-mono text-xs font-bold uppercase px-3 py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] hover:border-[#FF4F00] hover:text-[#FF4F00] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   View all {TOOL_REGISTRY.length} tools
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -583,7 +623,7 @@ export function App() {
             </div>
 
             {displayedTools.length === 0 ? (
-              <div className="bun-card rounded-2xl p-8 text-center space-y-2">
+              <div className="bun-card p-8 text-center space-y-2">
                 <p className="font-display font-bold text-lg">No matching tools found</p>
                 <p className="text-sm text-[var(--bun-text-secondary)]">
                   Try clearing your search or switching back to all tools.
@@ -594,13 +634,13 @@ export function App() {
                     setSearchQuery('');
                     setActiveView('all');
                   }}
-                  className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-bold bun-btn"
+                  className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF4F00] text-white text-xs font-bold cursor-pointer"
                 >
                   Reset filters
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
                 {displayedTools.map((tool) => (
                   <ToolCard
                     key={tool.id}
@@ -616,19 +656,20 @@ export function App() {
 
           {/* STUDIO CARDS */}
           <section id="studios-section" className="space-y-4 scroll-mt-20">
-            <div className="flex items-end justify-between gap-3">
-              <div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl">
-                  Creative Studios
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
-                  Powered by shared canvas, timeline, 3D, and local AI engines — projects move seamlessly between studios.
-                </p>
+            <div className="border-b border-[var(--bun-border)]/25 pb-3">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF4F00]">
+                02 / CREATIVE STUDIOS
               </div>
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl mt-0.5">
+                Creative Studios
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
+                Powered by shared canvas, timeline, 3D, and local AI engines — projects move seamlessly between studios.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-              {STUDIOS.map((studio) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+              {STUDIOS.map((studio, idx) => (
                 <div
                   key={studio.id}
                   onClick={() => {
@@ -644,32 +685,31 @@ export function App() {
                       handleNavigateSection('tools-grid');
                     }
                   }}
-                  className={`bun-card bun-card-interactive rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-4 text-[#171717] ${ACCENT_BG[studio.color]}`}
+                  className="group bun-card bun-card-interactive p-5 cursor-pointer flex flex-col justify-between gap-4"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1.5">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white border border-[#242424]">
-                        {studio.toolCount} tools
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider">
+                      <span className="text-[#FF4F00]">
+                        {String(idx + 1).padStart(2, '0')} · {studio.toolCount} TOOLS
                       </span>
-                      <h3 className="font-display font-extrabold text-lg leading-snug">
-                        {studio.name}
-                      </h3>
-                      <p className="text-xs font-semibold text-[#171717]/80">
-                        {studio.tagline}
-                      </p>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#FF4F00] transition-opacity" />
                     </div>
-                    <BunMascot pose={studio.mascotPose} className="w-16 h-16 shrink-0" />
+                    <h3 className="font-display font-extrabold text-lg leading-snug group-hover:text-[#FF4F00] transition-colors">
+                      {studio.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-[var(--bun-text)]">
+                      {studio.tagline}
+                    </p>
+                    <p className="text-xs leading-relaxed text-[var(--bun-text-secondary)]">
+                      {studio.description}
+                    </p>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-[#171717]/85">
-                    {studio.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
+                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--bun-border)]/20">
                     {studio.highlights.map((h) => (
                       <span
                         key={h}
-                        className="px-2 py-0.5 rounded-md bg-white/85 border border-[#242424] text-[10px] font-bold"
+                        className="px-2 py-0.5 font-mono bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25 text-[10px] font-bold text-[var(--bun-text-secondary)]"
                       >
                         {h}
                       </span>
@@ -684,16 +724,14 @@ export function App() {
           {(favoriteTools.length > 0 || recentTools.length > 0) && (
             <section id="projects-section" className="grid grid-cols-1 lg:grid-cols-2 gap-4 scroll-mt-20">
               {/* Favorites */}
-              <div className="bun-card rounded-2xl p-5 space-y-3">
-                <div className="flex items-center justify-between">
+              <div className="bun-card p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--bun-border)]/20 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-[#F8D5E1] border border-[#242424] flex items-center justify-center text-[#171717]">
-                      <Heart className="w-3.5 h-3.5 fill-[#171717]" />
-                    </span>
+                    <Heart className="w-4 h-4 text-[#FF4F00] fill-[#FF4F00]" />
                     <h3 className="font-display font-bold text-base">Saved Favorites</h3>
                   </div>
-                  <span className="text-[11px] font-semibold text-[var(--bun-text-secondary)]">
-                    Stored locally
+                  <span className="font-mono text-[10px] font-bold uppercase text-[var(--bun-text-secondary)]">
+                    STORED LOCALLY
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -702,7 +740,7 @@ export function App() {
                       key={tool.id}
                       type="button"
                       onClick={() => handleSelectTool(tool)}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 border border-[var(--bun-border)]/40 bg-[var(--bun-surface-solid)] hover:border-[#FF4F00] hover:text-[#FF4F00] text-xs font-bold transition-colors cursor-pointer"
                     >
                       <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
                       {tool.name}
@@ -712,19 +750,17 @@ export function App() {
               </div>
 
               {/* Recently Used / Local Projects */}
-              <div className="bun-card rounded-2xl p-5 space-y-3">
-                <div className="flex items-center justify-between">
+              <div className="bun-card p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-[var(--bun-border)]/20 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-lg bg-[#DCEBFA] border border-[#242424] flex items-center justify-center text-[#171717]">
-                      <Clock className="w-3.5 h-3.5" />
-                    </span>
+                    <Clock className="w-4 h-4 text-[#FF4F00]" />
                     <h3 className="font-display font-bold text-base">
                       {savedProjects.length > 0 ? 'Saved Projects (IndexedDB)' : 'Recently Viewed'}
                     </h3>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--bun-text-secondary)]">
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase text-[var(--bun-text-secondary)]">
                     <FolderKanban className="w-3.5 h-3.5" />
-                    {savedProjects.length} saved
+                    {savedProjects.length} SAVED
                   </span>
                 </div>
                 {savedProjects.length > 0 ? (
@@ -734,12 +770,12 @@ export function App() {
                       return (
                         <div
                           key={proj.id}
-                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
+                          className="flex items-center justify-between gap-2 px-3 py-2 border border-[var(--bun-border)]/40 bg-[var(--bun-surface-solid)] text-xs"
                         >
                           <button
                             type="button"
                             onClick={() => t && handleSelectTool(t)}
-                            className="font-bold truncate text-left hover:underline flex-1"
+                            className="font-bold truncate text-left hover:text-[#FF4F00] flex-1"
                           >
                             {proj.name}
                           </button>
@@ -747,7 +783,7 @@ export function App() {
                             <button
                               type="button"
                               onClick={() => exportProjectFile(proj)}
-                              className="p-1 rounded hover:bg-[var(--bun-surface-muted)]"
+                              className="p-1 hover:text-[#FF4F00]"
                               title="Export .makebun.json"
                               aria-label="Export project file"
                             >
@@ -760,7 +796,7 @@ export function App() {
                                   setSavedProjects((p) => p.filter((x) => x.id !== proj.id))
                                 );
                               }}
-                              className="p-1 rounded hover:bg-[#F8D5E1] text-[#171717]"
+                              className="p-1 hover:text-[#FF4F00]"
                               title="Delete project"
                               aria-label="Delete project"
                             >
@@ -778,7 +814,7 @@ export function App() {
                         key={tool.id}
                         type="button"
                         onClick={() => handleSelectTool(tool)}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-bold transition-colors"
+                        className="inline-flex items-center gap-2 px-3 py-1.5 border border-[var(--bun-border)]/40 bg-[var(--bun-surface-solid)] hover:border-[#FF4F00] hover:text-[#FF4F00] text-xs font-bold transition-colors cursor-pointer"
                       >
                         <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
                         {tool.name}
@@ -792,19 +828,20 @@ export function App() {
 
           {/* TEMPLATE COLLECTIONS */}
           <section id="templates-section" className="space-y-4 scroll-mt-20">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl">
-                  Template Collections
-                </h2>
-                <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
-                  Start from clean, customizable presets — zero watermarks on export.
-                </p>
+            <div className="border-b border-[var(--bun-border)]/25 pb-3">
+              <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#FF4F00]">
+                03 / PRESET COLLECTIONS
               </div>
+              <h2 className="font-display font-extrabold text-xl sm:text-2xl mt-0.5">
+                Template Collections
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--bun-text-secondary)]">
+                Start from clean, customizable presets — zero watermarks on export.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {TEMPLATE_COLLECTIONS.map((col) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {TEMPLATE_COLLECTIONS.map((col, idx) => (
                 <button
                   key={col.id}
                   type="button"
@@ -812,20 +849,20 @@ export function App() {
                     setActiveView(col.category);
                     handleNavigateSection('tools-grid');
                   }}
-                  className="text-left bun-card bun-card-interactive rounded-2xl p-4 space-y-3"
+                  className="group text-left bun-card bun-card-interactive p-4 space-y-3 cursor-pointer"
                 >
-                  <div
-                    className={`h-24 rounded-xl border-[1.5px] border-[#242424] p-3 flex flex-col justify-between text-[#171717] ${ACCENT_BG[col.color]}`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded-full bg-white border border-[#242424] text-[10px] font-bold">
-                        {col.count} templates
+                  <div className="border border-[var(--bun-border)]/25 bg-[var(--bun-surface-muted)] p-3 space-y-3">
+                    <div className="flex items-center justify-between font-mono text-[10px] font-bold">
+                      <span className="text-[#FF4F00]">
+                        {String(idx + 1).padStart(2, '0')} · {col.count} PRESETS
                       </span>
-                      <span className="text-[10px] font-bold opacity-75">{col.aspect}</span>
+                      <span className="text-[var(--bun-text-secondary)]">{col.aspect}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Layers className="w-4 h-4" />
-                      <span className="font-display font-bold text-sm">{col.title}</span>
+                      <Layers className="w-4 h-4 text-[#FF4F00]" />
+                      <span className="font-display font-extrabold text-sm group-hover:text-[#FF4F00] transition-colors">
+                        {col.title}
+                      </span>
                     </div>
                   </div>
                   <p className="text-xs text-[var(--bun-text-secondary)] leading-relaxed">
@@ -921,8 +958,8 @@ export function App() {
 
           {/* FOOTER */}
           <footer className="pt-6 pb-10 border-t-[1.5px] border-[var(--bun-border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--bun-text-secondary)]">
-            <div className="flex items-center gap-2">
-              <span className="w-3.5 h-3.5 bg-[#FF4F00] inline-block" />
+            <div className="flex items-center gap-2.5">
+              <MakebunLogo className="w-5 h-5 border border-[var(--bun-border)]" />
               <span className="font-display font-extrabold text-sm text-[var(--bun-text)]">
                 MAKEBUN
               </span>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Github, Moon, Search, Star, Sun } from 'lucide-react';
 import { useGitHubStars } from '@/hooks/useGitHubStars';
+import { MakebunLogo } from '@/components/ui/MakebunLogo';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
@@ -30,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 h-[58px] bg-[var(--bun-bg)] border-b-[1.5px] border-[var(--bun-border)]">
       <div className="h-full max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
-        {/* Left: Swiss Orange Square + MAKEBUN */}
+        {/* Left: Swiss Geometric M Logo + MAKEBUN */}
         <a
           href="#top"
           onClick={(e) => {
@@ -38,10 +39,10 @@ export const Header: React.FC<HeaderProps> = ({
             onSelectCategory('explore');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-3 shrink-0"
+          className="flex items-center gap-2.5 shrink-0 group"
         >
-          <span className="w-5 h-5 bg-[#FF4F00] inline-block shrink-0" />
-          <span className="font-display font-extrabold text-base sm:text-lg tracking-tight uppercase">
+          <MakebunLogo className="w-7 h-7 border border-[var(--bun-border)] shrink-0" />
+          <span className="font-display font-extrabold text-base sm:text-lg tracking-tight uppercase group-hover:text-[#FF4F00] transition-colors">
             MAKEBUN
           </span>
         </a>

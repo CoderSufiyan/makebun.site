@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Search, X, ArrowRight, CornerDownLeft } from 'lucide-react';
 import { searchTools, CATEGORIES } from '@/data/toolRegistry';
 import type { ToolDefinition } from '@/types/tool';
-import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+import { ToolIcon } from '@/components/ui/ToolIcon';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -66,23 +66,23 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         aria-modal="true"
         aria-label="Search Makebun tools"
         onKeyDown={handleKeyDown}
-        className="relative w-full max-w-xl bun-card rounded-2xl overflow-hidden bg-[var(--bun-surface)] z-10"
+        className="relative w-full max-w-xl bun-card overflow-hidden bg-[var(--bun-surface-solid)] z-10"
       >
         {/* Search Input */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b-[1.5px] border-[var(--bun-border)]">
-          <Search className="w-5 h-5 text-[var(--bun-text-secondary)] shrink-0" />
+          <Search className="w-4 h-4 text-[#FF4F00] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder='Try "remove photo background", "trim video", "gif"...'
-            className="flex-1 bg-transparent text-sm sm:text-base font-medium focus:outline-none placeholder:text-[var(--bun-text-secondary)]"
+            placeholder='Global search (e.g. "ocr", "redact pdf", "strip exif")...'
+            className="flex-1 bg-transparent text-sm font-medium focus:outline-none placeholder:text-[var(--bun-text-secondary)]"
           />
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-[var(--bun-surface-muted)]"
+            className="p-1 border border-transparent hover:border-[var(--bun-border)]/30"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />
@@ -91,9 +91,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
         {/* Quick Category Chips when empty */}
         {!query && (
-          <div className="px-4 py-2.5 border-b-[1.5px] border-[var(--bun-border)]/20 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold text-[var(--bun-text-secondary)] shrink-0 mr-1">
-              Jump to:
+          <div className="px-4 py-2.5 border-b border-[var(--bun-border)]/25 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)] shrink-0 mr-1">
+              Jump:
             </span>
             {CATEGORIES.slice(0, 6).map((cat) => (
               <button
@@ -103,7 +103,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   onSelectCategory(cat.id);
                   onClose();
                 }}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold border border-[#242424] text-[#171717] shrink-0 ${ACCENT_BG[cat.color]}`}
+                className="px-2.5 py-1 font-mono text-[10px] font-bold uppercase border border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] text-[var(--bun-text)] hover:border-[#FF4F00] hover:text-[#FF4F00] shrink-0 transition-colors"
               >
                 {cat.shortName}
               </button>
@@ -115,7 +115,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="max-h-[55vh] overflow-y-auto p-2 space-y-1">
           {results.length === 0 ? (
             <div className="py-10 text-center text-sm text-[var(--bun-text-secondary)]">
-              No tools matched <span className="font-bold text-[var(--bun-text)]">"{query}"</span>. Try "screenshot", "gif", or "thumbnail".
+              No tools matched <span className="font-bold text-[var(--bun-text)]">"{query}"</span>. Try "ocr", "redact", or "video".
             </div>
           ) : (
             results.map((tool, index) => {
@@ -129,14 +129,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onSelectTool(tool);
                     onClose();
                   }}
-                  className={`w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors ${
+                  className={`w-full flex items-center gap-3 p-2.5 text-left transition-colors ${
                     isSelected
-                      ? 'bg-[#E8DAFA] text-[#171717] border-[1.5px] border-[#242424]'
+                      ? 'bg-[#FF4F00] text-white border-[1.5px] border-[#FF4F00]'
                       : 'border-[1.5px] border-transparent hover:bg-[var(--bun-surface-muted)]'
                   }`}
                 >
                   <span
-                    className={`w-9 h-9 rounded-xl border border-[#242424] flex items-center justify-center shrink-0 text-[#171717] ${ACCENT_BG[tool.color]}`}
+                    className={`w-8 h-8 border flex items-center justify-center shrink-0 ${
+                      isSelected
+                        ? 'border-white/40 bg-white/15 text-white'
+                        : 'border-[var(--bun-border)]/30 bg-[var(--bun-surface-muted)] text-[var(--bun-text)]'
+                    }`}
                   >
                     <ToolIcon name={tool.icon} className="w-4 h-4" />
                   </span>
@@ -144,14 +148,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     <div className="text-sm font-bold truncate">{tool.name}</div>
                     <div
                       className={`text-xs truncate ${
-                        isSelected ? 'text-[#171717]/80' : 'text-[var(--bun-text-secondary)]'
+                        isSelected ? 'text-white/85' : 'text-[var(--bun-text-secondary)]'
                       }`}
                     >
                       {tool.description}
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--bun-surface)] border border-[#242424] text-[#171717]">
+                    <span
+                      className={`font-mono text-[10px] font-bold px-2 py-0.5 border ${
+                        isSelected
+                          ? 'border-white/40 bg-white/15 text-white'
+                          : 'border-[var(--bun-border)]/30 bg-[var(--bun-surface-muted)] text-[var(--bun-text-secondary)]'
+                      }`}
+                    >
                       {tool.outputFormats[0]}
                     </span>
                     {isSelected && <ArrowRight className="w-4 h-4" />}
@@ -163,15 +173,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer hints */}
-        <div className="px-4 py-2 bg-[var(--bun-surface-muted)] border-t-[1.5px] border-[var(--bun-border)] flex items-center justify-between text-[11px] text-[var(--bun-text-secondary)]">
+        <div className="px-4 py-2 bg-[var(--bun-surface-muted)] border-t-[1.5px] border-[var(--bun-border)] flex items-center justify-between font-mono text-[10px] text-[var(--bun-text-secondary)]">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
-              <CornerDownLeft className="w-3 h-3" /> Open
+              <CornerDownLeft className="w-3 h-3" /> OPEN
             </span>
-            <span>↑↓ Navigate</span>
-            <span>ESC Close</span>
+            <span>↑↓ NAVIGATE</span>
+            <span>ESC CLOSE</span>
           </div>
-          <span className="font-semibold">50 launch-day tools</span>
+          <span className="font-bold uppercase">144 LOCAL TOOLS</span>
         </div>
       </div>
     </div>

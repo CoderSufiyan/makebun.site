@@ -41,7 +41,7 @@ export const RangeControl: React.FC<{
       step={step}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="w-full accent-[#C9A7F5] cursor-pointer"
+      className="w-full accent-[#FF4F00] cursor-pointer"
     />
   </div>
 );
@@ -59,9 +59,9 @@ export const BackdropPicker: React.FC<{
         title={preset.label}
         aria-label={preset.label}
         style={{ background: preset.previewCss }}
-        className={`h-8 rounded-lg border-[1.5px] transition-transform ${
+        className={`h-8 border-[1.5px] transition-transform ${
           value === preset.id
-            ? 'border-[#242424] ring-2 ring-[#C9A7F5] scale-105'
+            ? 'border-[#FF4F00] ring-2 ring-[#FF4F00]/40 scale-105'
             : 'border-[var(--bun-border)] hover:scale-105'
         }`}
       />
@@ -82,9 +82,9 @@ export const FormatScaleControls: React.FC<{
           key={fmt}
           type="button"
           onClick={() => onFormatChange(fmt)}
-          className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] transition-colors ${
+          className={`py-1.5 text-xs font-bold uppercase border-[1.5px] transition-colors ${
             format === fmt
-              ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+              ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
               : 'bg-[var(--bun-bg)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
           }`}
         >
@@ -100,9 +100,9 @@ export const FormatScaleControls: React.FC<{
             key={s}
             type="button"
             onClick={() => onScaleChange(s)}
-            className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] transition-colors ${
+            className={`py-1.5 text-xs font-bold border-[1.5px] transition-colors ${
               scale === s
-                ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]'
+                ? 'bg-[#FF4F00] text-white border-[#FF4F00]'
                 : 'bg-[var(--bun-bg)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
             }`}
           >
@@ -127,7 +127,7 @@ export const CustomGradientControls: React.FC<{
         type="checkbox"
         checked={enabled}
         onChange={(e) => onChange({ enabled: e.target.checked })}
-        className="accent-[#C9A7F5]"
+        className="accent-[#FF4F00]"
       />
       Custom Gradient Colors
     </label>
@@ -164,8 +164,8 @@ export const FontAndAlignControls: React.FC<{
           key={f}
           type="button"
           onClick={() => onFontChange(f)}
-          className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
-            font === f ? 'bg-[#FFE58F] text-[#171717] border-[#242424]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+          className={`py-1 text-[10px] font-bold capitalize border-[1.5px] ${
+            font === f ? 'bg-[#FF4F00] text-white border-[#FF4F00]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
           }`}
         >
           {f}
