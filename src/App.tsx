@@ -378,7 +378,7 @@ export function App() {
           <section className="border-b-[1.5px] border-[var(--bun-border)]">
             <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
               {/* Left Column */}
-              <div className="lg:col-span-7 p-5 sm:p-10 lg:p-12 border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-[var(--bun-border)] flex flex-col justify-between gap-4 sm:gap-6">
+              <div className="lg:col-span-5 p-5 sm:p-8 lg:p-10 border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-[var(--bun-border)] flex flex-col justify-between gap-4 sm:gap-6">
                 <div className="space-y-2.5 sm:space-y-4">
                   <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--bun-text-secondary)]">
                     100% CLIENT-SIDE · ZERO SERVER UPLOADS
@@ -455,8 +455,8 @@ export function App() {
                 </div>
               </div>
 
-              {/* Right Column: Instant File Inspector */}
-              <div className="lg:col-span-5 bg-[var(--bun-surface-muted)] p-5 sm:p-8 lg:p-10">
+              {/* Right Column: Instant File Inspector (Larger primary workspace) */}
+              <div className="lg:col-span-7 bg-[var(--bun-surface-muted)] p-5 sm:p-8 lg:p-10">
                 <UniversalDropCard
                   onSelectTool={handleSelectTool}
                   fileInputRef={dropFileInputRef}

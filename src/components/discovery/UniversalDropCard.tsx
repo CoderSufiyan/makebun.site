@@ -149,7 +149,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
               inputRef.current?.click();
             }
           }}
-          className={`border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] px-5 py-9 sm:p-8 text-center space-y-4 transition-colors cursor-pointer ${
+          className={`flex-1 flex flex-col items-center justify-center border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] px-6 py-10 sm:p-10 text-center space-y-4 transition-colors cursor-pointer ${
             isDragging ? 'border-[#FF4F00] bg-[#FF4F00]/5' : 'hover:border-[#FF4F00]'
           }`}
         >
