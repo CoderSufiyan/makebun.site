@@ -14,7 +14,7 @@ interface HeaderProps {
 const NAV_ITEMS = [
   { id: 'all', label: '144 Tools' },
   { id: 'pdf', label: 'PDF & OCR' },
-  { id: 'images', label: 'Privacy' },
+  { id: 'images', label: 'Images' },
   { id: 'video', label: 'Video' },
   { id: 'ai-tools', label: 'Local AI' },
 ];
