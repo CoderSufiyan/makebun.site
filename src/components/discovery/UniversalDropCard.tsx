@@ -4,13 +4,12 @@ import {
   CheckCircle2,
   Clipboard,
   FileUp,
-  Plus,
   RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { TOOL_REGISTRY } from '@/data/toolRegistry';
 import type { ToolDefinition } from '@/types/tool';
-import { ACCENT_BG, ToolIcon } from '@/components/ui/ToolIcon';
+import { ToolIcon } from '@/components/ui/ToolIcon';
 import { inspectFileLocally, type FileInspection } from '@/engines/inspector/fileInspector';
 
 interface UniversalDropCardProps {
@@ -66,7 +65,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
     }
   }, [externalFile]);
 
-  // Global paste listener so Cmd/Ctrl+V works anywhere on the landing page
+  // Global paste listener so Cmd/Ctrl+V works anywhere on the page
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
@@ -123,9 +122,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
         setIsDragging(false);
         void handleFile(e.dataTransfer.files?.[0]);
       }}
-      className={`bun-card rounded-2xl p-5 sm:p-6 relative transition-all ${
-        isDragging ? 'scale-[1.01] ring-2 ring-violet-500 border-violet-500/50' : ''
-      }`}
+      className="h-full flex flex-col justify-between gap-4"
     >
       <input
         ref={inputRef}
@@ -134,85 +131,72 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
         onChange={(e) => void handleFile(e.target.files?.[0])}
       />
 
-      {/* Top right badge */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div
-          className={`w-11 h-11 rounded-2xl bg-violet-600 text-white shadow-sm flex items-center justify-center transition-transform ${
-            isDragging ? 'scale-110' : ''
-          }`}
-        >
-          <Plus className="w-5 h-5 stroke-[2.5]" />
-        </div>
-
-        <span className="px-2.5 py-1 rounded-full bg-violet-500/12 text-violet-700 dark:text-violet-300 border border-violet-500/20 text-[10px] font-bold uppercase tracking-wider">
-          Instant Local Inspector
-        </span>
+      {/* Swiss Inspector Header */}
+      <div className="flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[var(--bun-border)] pb-2.5">
+        <span>INSTANT FILE INSPECTOR</span>
+        <span className="text-[#FF4F00]">⌘V TO PASTE</span>
       </div>
 
       {!inspection ? (
-        <div className="space-y-3">
-          <div>
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
-              {isInspecting ? 'Inspecting Locally...' : 'Drop Anything or Press ⌘V'}
+        <div
+          className={`border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] p-6 sm:p-8 text-center space-y-4 transition-colors ${
+            isDragging ? 'border-[#FF4F00] bg-[#FF4F00]/5' : ''
+          }`}
+        >
+          <div className="space-y-1.5">
+            <h3 className="font-display font-extrabold text-lg">
+              {isInspecting ? 'Inspecting Locally...' : 'Drop any file here'}
             </h3>
-            <p className="text-xs sm:text-sm font-medium text-[var(--bun-text-secondary)] mt-1">
-              Instant EXIF/GPS leak scan, PDF metadata &amp; OCR check, and 1-click studio actions.
+            <p className="text-xs text-[var(--bun-text-secondary)] max-w-sm mx-auto leading-relaxed">
+              Auto-detects EXIF GPS leaks, PDF metadata, scanned pages &amp; resolution — 0 KB uploaded.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-sm transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF4F00] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
             >
               <FileUp className="w-3.5 h-3.5" />
-              + Drop File
+              Choose File
             </button>
 
             <button
               type="button"
               onClick={handlePasteClick}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border border-[var(--bun-border)] text-xs font-bold hover:border-violet-500/40 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-bold hover:border-[#FF4F00] transition-colors cursor-pointer"
             >
               <Clipboard className="w-3.5 h-3.5" />
-              Paste
-              <kbd className="px-1.5 py-0.5 rounded bg-[var(--bun-surface)] border border-[var(--bun-border)] text-[10px]">
-                ⌘V
-              </kbd>
+              Paste ⌘V
             </button>
-
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:ml-auto">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              0 KB uploaded
-            </span>
           </div>
 
           {pasteHint && (
-            <p className="text-[11px] font-bold text-[#171717]/80 pt-0.5">{pasteHint}</p>
+            <p className="text-[11px] font-semibold text-[#FF4F00]">{pasteHint}</p>
           )}
         </div>
       ) : (
-        <div className="space-y-3">
-          <div className="flex items-start justify-between gap-3 bg-white border-[1.5px] border-[#242424] rounded-xl p-3">
+        <div className="border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] p-4 space-y-3">
+          <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5 min-w-0">
               {inspection.previewUrl && (
                 <img
                   src={inspection.previewUrl}
                   alt={inspection.name}
-                  className="w-12 h-12 rounded-lg border border-[#242424] object-cover shrink-0 bg-[#FAF7F2]"
+                  className="w-12 h-12 border border-[var(--bun-border)] object-cover shrink-0 bg-white"
                 />
               )}
-              <div className="min-w-0 space-y-1">
+              <div className="min-w-0 space-y-1.5">
                 <div className="text-xs font-extrabold truncate">{inspection.name}</div>
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="px-1.5 py-0.5 rounded bg-[#FAF7F2] border border-[#242424]/30 text-[10px] font-bold">
+                  <span className="px-1.5 py-0.5 font-mono text-[10px] font-bold border border-[var(--bun-border)]/30 bg-[var(--bun-surface-muted)]">
                     {inspection.kindLabel}
                   </span>
                   {inspection.specs.map((spec) => (
                     <span
                       key={spec}
-                      className="px-1.5 py-0.5 rounded bg-[#FAF7F2] border border-[#242424]/30 text-[10px] font-bold"
+                      className="px-1.5 py-0.5 font-mono text-[10px] font-bold border border-[var(--bun-border)]/30 bg-[var(--bun-surface-muted)]"
                     >
                       {spec}
                     </span>
@@ -220,14 +204,14 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
                   {inspection.warnings.map((w) => (
                     <span
                       key={w}
-                      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#FED7AA] border border-[#242424] text-[10px] font-extrabold text-[#9A3412]"
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#FF4F00] text-white font-mono text-[10px] font-bold"
                     >
                       <AlertTriangle className="w-3 h-3" />
                       {w}
                     </span>
                   ))}
                   {inspection.cleanBadge && (
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#D5EFD8] border border-[#242424] text-[10px] font-extrabold text-[#166534]">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-emerald-600 text-white font-mono text-[10px] font-bold">
                       <CheckCircle2 className="w-3 h-3" />
                       {inspection.cleanBadge}
                     </span>
@@ -238,25 +222,25 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={clearInspection}
-              className="p-1.5 rounded-lg hover:bg-[#FAF7F2] border border-[#242424]/30 shrink-0"
+              className="p-1.5 border border-[var(--bun-border)]/30 hover:border-[#FF4F00] shrink-0 cursor-pointer"
               aria-label="Clear file"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="space-y-1.5">
-            <div className="text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1">
+          <div className="space-y-1.5 pt-2 border-t border-[var(--bun-border)]/20">
+            <div className="font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 text-[#FF4F00]">
               <Sparkles className="w-3 h-3" />
               1-Click Actions for this file:
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5">
               {suggestedTools.map((tool) => (
                 <button
                   key={tool.id}
                   type="button"
                   onClick={() => onSelectTool(tool, inspection.file)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-[1.5px] border-[#242424] text-xs font-bold bun-btn ${ACCENT_BG[tool.color]}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:bg-[#FF4F00] hover:text-white hover:border-[#FF4F00] text-xs font-bold transition-colors cursor-pointer"
                 >
                   <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
                   {tool.name}
@@ -266,6 +250,22 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
           </div>
         </div>
       )}
+
+      {/* Bottom 3-Column Monospace Metrics */}
+      <div className="grid grid-cols-3 border-t border-[var(--bun-border)] pt-3 font-mono">
+        <div>
+          <div className="text-lg sm:text-xl font-extrabold">{TOOL_REGISTRY.length}</div>
+          <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Tools Ready</div>
+        </div>
+        <div>
+          <div className="text-lg sm:text-xl font-extrabold">0 KB</div>
+          <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Uploaded</div>
+        </div>
+        <div>
+          <div className="text-lg sm:text-xl font-extrabold text-[#FF4F00]">MIT</div>
+          <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Open Source</div>
+        </div>
+      </div>
     </div>
   );
 };
