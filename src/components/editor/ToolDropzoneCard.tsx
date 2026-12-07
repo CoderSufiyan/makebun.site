@@ -41,7 +41,7 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
   };
 
   return (
-    <div className="w-full max-w-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-3xl p-6 sm:p-8 bun-shadow-md">
+    <div className="w-full max-w-xl bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] p-6 sm:p-8">
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -49,58 +49,30 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`flex flex-col items-center justify-center gap-4 p-8 sm:p-10 rounded-2xl border-2 border-dashed transition-all cursor-pointer text-center ${
+        className={`flex flex-col items-center justify-center gap-4 p-8 sm:p-10 border-[1.5px] border-dashed transition-colors cursor-pointer text-center ${
           isDragging
-            ? 'border-[var(--bun-border)] bg-[var(--bun-yellow)]/30 scale-[1.01]'
-            : 'border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] hover:border-[var(--bun-border)]'
+            ? 'border-[#FF4F00] bg-[#FF4F00]/5'
+            : 'border-[var(--bun-border)]/45 bg-[var(--bun-surface-muted)] hover:border-[#FF4F00]'
         }`}
       >
-        {/* Crisp custom Makebun Drop SVG */}
+        {/* Crisp Editorial Swiss Drop SVG */}
         <svg
-          width="112"
-          height="92"
-          viewBox="0 0 112 92"
+          width="96"
+          height="78"
+          viewBox="0 0 96 78"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="drop-shadow-xs"
           aria-hidden="true"
         >
-          <rect
-            x="14"
-            y="14"
-            width="64"
-            height="54"
-            rx="12"
-            transform="rotate(-7 14 14)"
-            fill="#E8DAFA"
-            stroke="#171717"
-            strokeWidth="2.5"
-          />
-          <rect
-            x="30"
-            y="18"
-            width="68"
-            height="56"
-            rx="12"
-            fill="#FFFFFF"
-            stroke="#171717"
-            strokeWidth="2.5"
-          />
-          <circle cx="48" cy="36" r="6" fill="#FDE68A" stroke="#171717" strokeWidth="2" />
+          <rect x="14" y="10" width="56" height="52" fill="#EFECE4" stroke="#141414" strokeWidth="2" />
+          <rect x="24" y="16" width="56" height="52" fill="#FFFFFF" stroke="#141414" strokeWidth="2" />
+          <path d="M24 16H46V26H24V16Z" fill="#141414" />
+          <rect x="60" y="42" width="22" height="22" fill="#FF4F00" stroke="#141414" strokeWidth="2" />
           <path
-            d="M36 62L50 48L62 58L74 44L90 62H36Z"
-            fill="#D5EFD8"
-            stroke="#171717"
+            d="M71 58V48M71 48L67 52M71 48L75 52"
+            stroke="#FFFFFF"
             strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <circle cx="88" cy="68" r="16" fill="#FDE68A" stroke="#171717" strokeWidth="2.5" />
-          <path
-            d="M88 74V62M88 62L83 67M88 62L93 67"
-            stroke="#171717"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            strokeLinecap="square"
           />
         </svg>
 
@@ -114,18 +86,18 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--bun-yellow)] border-[1.5px] border-[var(--bun-border)] text-[#171717] text-xs font-extrabold bun-shadow-sm">
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF4F00] text-white text-xs font-bold">
             <Upload className="w-3.5 h-3.5" />
             Choose File
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--bun-surface)] border border-[var(--bun-border)]/40 text-[11px] font-bold text-[var(--bun-text-secondary)]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] text-[11px] font-bold text-[var(--bun-text)]">
             <Clipboard className="w-3.5 h-3.5" />
             Paste ⌘V
           </span>
         </div>
 
-        <p className="text-[11px] font-semibold text-[var(--bun-text-secondary)]">
-          100% browser-local · Nothing leaves your device
+        <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)]">
+          100% BROWSER-LOCAL · 0 KB UPLOADED
         </p>
 
         <input
@@ -145,7 +117,7 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
           <button
             type="button"
             onClick={onUseSample}
-            className="text-xs font-bold underline underline-offset-2 text-[var(--bun-text-secondary)] hover:text-[var(--bun-text)]"
+            className="text-xs font-bold underline underline-offset-2 text-[var(--bun-text-secondary)] hover:text-[#FF4F00] cursor-pointer"
           >
             {sampleLabel}
           </button>
