@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ArrowRight,
-  Check,
   Clock,
   Download,
   FolderKanban,
@@ -11,7 +10,6 @@ import {
   Layers,
   Lock,
   Search,
-  Sparkles,
   Star,
   Trash2,
   X,
@@ -21,7 +19,6 @@ import { Header } from '@/components/layout/Header';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { ContactModal } from '@/components/layout/ContactModal';
 import { BrandKitModal } from '@/components/layout/BrandKitModal';
-import { HeroWorkspaceIllustration } from '@/components/mascot/HeroWorkspaceIllustration';
 import { BunMascot } from '@/components/mascot/BunMascot';
 import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
@@ -414,159 +411,108 @@ export function App() {
           </div>
         ) : (
         /* Main Content Area */
-        <main className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-8 max-w-[1440px] mx-auto">
-          {/* COMPACT ILLUSTRATED HERO */}
-          <section className="bun-card rounded-3xl bg-[var(--bun-hero-bg)] text-[var(--bun-hero-text)] p-5 sm:p-7 lg:p-8 relative overflow-hidden">
-            {/* Subtle decorative stars */}
-            <div className="absolute top-4 right-6 opacity-25 font-display text-2xl select-none pointer-events-none">
-              ✦ ✧
+        <main className="flex-1 min-w-0 px-3 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 space-y-8 max-w-[1440px] mx-auto">
+          {/* OS SPOTLIGHT HERO */}
+          <section className="pt-2 pb-2 text-center space-y-5 max-w-4xl mx-auto">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bun-surface)] border border-[var(--bun-border)] text-xs font-semibold text-emerald-700 dark:text-emerald-300 shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                100% Browser-Local · Zero Uploads
+              </span>
+              <a
+                href="https://github.com/CoderSufiyan/makebun.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bun-surface)] border border-[var(--bun-border)] hover:border-violet-500/40 text-xs font-bold text-[var(--bun-text)] shadow-sm transition-colors"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>100% Open Source (MIT)</span>
+                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-[11px] font-extrabold">
+                  <Star className="w-3 h-3 fill-current" />
+                  {stars !== null ? stars.toLocaleString() : 'Star'}
+                </span>
+              </a>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFE58F] text-[#171717] border-[1.5px] border-[#242424] text-xs font-bold bun-shadow-sm">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Make cool stuff. For free.</span>
-                  </div>
-                  <a
-                    href="https://github.com/CoderSufiyan/makebun.site"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9A7F5] text-[#171717] border-[1.5px] border-[#242424] text-xs font-extrabold bun-shadow-sm hover:bg-[#D5EFD8] transition-colors"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    <span>Open Source · Star on GitHub ↗</span>
-                  </a>
-                </div>
+            <div className="space-y-2.5">
+              <h1 className="font-display font-extrabold text-3xl sm:text-5xl tracking-tight leading-[1.08] text-[var(--bun-text)]">
+                What are we making today?
+              </h1>
+              <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] max-w-2xl mx-auto font-medium leading-relaxed">
+                {TOOL_REGISTRY.length} local PDF, OCR, image privacy, video, 3D mockup &amp; on-device AI tools. Zero servers, zero signups, zero watermarks.
+              </p>
+            </div>
 
-                <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.14] tracking-tight">
-                  One creative studio.
-                  <br />
-                  A world of{' '}
-                  <span className="inline-block -rotate-2 bg-[#FFE58F] text-[#171717] px-3 py-0.5 rounded-xl border-[2px] border-[#242424] bun-shadow-sm">
-                    tools.
-                  </span>
-                </h1>
-
-                {/* Big Open Source Highlight */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-                  <span className="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-[var(--bun-hero-text)]">
-                    Now{' '}
-                    <span className="inline-block rotate-1 bg-[#C9A7F5] text-[#171717] px-2.5 py-0.5 rounded-xl border-[2px] border-[#242424] bun-shadow-sm">
-                      100% Open Source
-                    </span>
-                  </span>
-                  <a
-                    href="https://github.com/CoderSufiyan/makebun.site"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#D5EFD8] text-[#171717] text-xs sm:text-sm font-extrabold bun-btn hover:bg-[#FFE58F] transition-colors"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>Star on GitHub</span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#171717] text-[#FFE58F] text-xs font-extrabold">
-                      <Star className="w-3 h-3 fill-[#FFE58F]" />
-                      {stars !== null ? stars.toLocaleString() : 'MIT'}
-                    </span>
-                  </a>
-                </div>
-
-                <p className="text-sm sm:text-base text-[var(--bun-hero-muted)] max-w-xl leading-relaxed font-medium">
-                  Create videos, animations, designs, presentations, mockups and more — all in your browser. Completely free.
-                </p>
-
-                {/* CTAs + Instant Search */}
-                <div className="space-y-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-2 max-w-xl">
-                    <div className="flex-1 min-w-[220px] flex items-center gap-2 rounded-xl border-2 border-[#242424] bg-white px-3 py-2 text-[#171717]">
-                      <Search className="w-4 h-4 shrink-0 text-[#52525B]" />
-                      <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => {
-                          setSearchQuery(e.target.value);
-                          if (e.target.value.trim() && activeView === 'explore') {
-                            setActiveView('all');
-                          }
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') handleNavigateSection('tools-grid');
-                        }}
-                        placeholder="What do you want to do? (e.g. merge pdf, watermark, resize...)"
-                        className="w-full bg-transparent text-xs sm:text-sm font-semibold outline-none placeholder:text-[#71717A]"
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleNavigateSection('tools-grid')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs sm:text-sm font-bold bun-btn"
-                    >
-                      Find Tool
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* 1-Click Popular Task Pills */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[var(--bun-hero-muted)] mr-1">
-                      1-Click Start:
-                    </span>
-                    {[
-                      { id: 'merge-pdf', label: 'Merge PDF' },
-                      { id: 'local-ocr', label: 'Local OCR' },
-                      { id: 'pdf-redact', label: 'Redact PDF' },
-                      { id: 'sign-pdf', label: 'Sign PDF' },
-                      { id: 'image-format-converter', label: 'Convert Image' },
-                      { id: 'exif-metadata-remover', label: 'Strip EXIF' },
-                      { id: 'background-remover', label: 'Remove BG' },
-                      { id: 'video-editor', label: 'Video Editor' },
-                      { id: 'screen-recorder', label: 'Record Screen' },
-                    ].map((quick) => {
-                      const t = TOOL_REGISTRY.find((x) => x.id === quick.id);
-                      if (!t) return null;
-                      return (
-                        <button
-                          key={quick.id}
-                          type="button"
-                          onClick={() => handleSelectTool(t)}
-                          className="rounded-lg border border-[#242424] bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#171717] hover:bg-[#FFDE00] transition"
-                        >
-                          {quick.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Trust Highlights */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-bold text-[var(--bun-hero-muted)]">
-                  {[
-                    'No signup',
-                    'No watermarks',
-                    'Completely free',
-                    'Files stay on your device',
-                    'Open source (MIT)',
-                  ].map((item) => (
-                    <span key={item} className="inline-flex items-center gap-1.5">
-                      <span className="w-4 h-4 rounded-full bg-[#D5EFD8] text-[#171717] border border-[#242424] flex items-center justify-center">
-                        <Check className="w-2.5 h-2.5 stroke-[3]" />
-                      </span>
-                      {item}
-                    </span>
-                  ))}
-                </div>
+            {/* Unified Spotlight Search + Drop Bar */}
+            <div className="bun-card rounded-2xl p-2 sm:p-2.5 max-w-3xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="flex-1 flex items-center gap-2.5 px-3 py-1.5">
+                <Search className="w-4 h-4 shrink-0 text-[var(--bun-text-secondary)]" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (e.target.value.trim() && activeView === 'explore') {
+                      setActiveView('all');
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') handleNavigateSection('tools-grid');
+                  }}
+                  placeholder={`Search ${TOOL_REGISTRY.length} tools, or drop / paste ⌘V any file to inspect...`}
+                  className="w-full bg-transparent text-sm font-medium text-[var(--bun-text)] outline-none placeholder:text-[var(--bun-text-secondary)]"
+                />
               </div>
-
-              <div className="lg:col-span-5">
-                <HeroWorkspaceIllustration />
+              <div className="flex items-center gap-2 px-1 sm:px-0">
+                <button
+                  type="button"
+                  onClick={() => dropFileInputRef.current?.click()}
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-sm transition-colors"
+                >
+                  + Drop File
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNavigateSection('tools-grid')}
+                  className="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-xs font-bold text-[var(--bun-text)] hover:border-violet-500/40 transition-colors"
+                >
+                  Explore
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
+            </div>
+
+            {/* 1-Click Popular Task Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {[
+                { id: 'local-ocr', label: 'Local OCR' },
+                { id: 'pdf-redact', label: 'PDF Search & Blackout' },
+                { id: 'exif-metadata-remover', label: 'Strip EXIF GPS' },
+                { id: 'merge-pdf', label: 'Merge PDF' },
+                { id: 'sign-pdf', label: 'Sign PDF' },
+                { id: 'background-remover', label: 'Remove BG' },
+                { id: 'video-editor', label: 'Video Studio' },
+                { id: 'screen-recorder', label: 'Record Screen' },
+              ].map((quick) => {
+                const t = TOOL_REGISTRY.find((x) => x.id === quick.id);
+                if (!t) return null;
+                return (
+                  <button
+                    key={quick.id}
+                    type="button"
+                    onClick={() => handleSelectTool(t)}
+                    className="rounded-full border border-[var(--bun-border)] bg-[var(--bun-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--bun-text)] hover:border-violet-500/45 hover:text-violet-600 dark:hover:text-violet-300 shadow-sm transition-all"
+                  >
+                    {quick.label}
+                  </button>
+                );
+              })}
             </div>
           </section>
 
-          {/* UNIVERSAL DROP + HONEST METRICS STRIP */}
+          {/* INSTANT FILE INSPECTOR + COMPACT OS METRICS */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-8">
               <UniversalDropCard
                 onSelectTool={handleSelectTool}
                 fileInputRef={dropFileInputRef}
@@ -574,42 +520,54 @@ export function App() {
               />
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-              <div className="bun-card rounded-2xl p-4 flex flex-col justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
-                  Live Now
-                </span>
-                <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
-                  {TOOL_REGISTRY.length}
+            <div className="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-3">
+              <div className="bun-card rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)]">
+                    Browser Tools
+                  </span>
+                  <div className="font-display font-extrabold text-2xl sm:text-3xl">
+                    {TOOL_REGISTRY.length}
+                  </div>
                 </div>
-                <span className="text-xs font-semibold text-[var(--bun-text-secondary)] mt-1">
-                  Browser tools
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-500/12 text-violet-700 dark:text-violet-300">
+                  {CATEGORIES.length} Studios
                 </span>
               </div>
 
-              <div className="bun-card rounded-2xl p-4 flex flex-col justify-between">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
-                  Categories
-                </span>
-                <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
-                  {CATEGORIES.length}
+              <div className="bun-card rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)]">
+                    Server Uploads
+                  </span>
+                  <div className="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600 dark:text-emerald-400">
+                    0 KB
+                  </div>
                 </div>
-                <span className="text-xs font-semibold text-[var(--bun-text-secondary)] mt-1">
-                  Creative studios
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+                  100% Local
                 </span>
               </div>
 
-              <div className="bun-card rounded-2xl p-4 flex flex-col justify-between bg-[#D5EFD8] text-[#171717]">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#171717]/70">
-                  Uploads
-                </span>
-                <div className="font-display font-extrabold text-3xl sm:text-4xl mt-2">
-                  0
+              <a
+                href="https://github.com/CoderSufiyan/makebun.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bun-card bun-card-interactive rounded-2xl p-4 flex items-center justify-between"
+              >
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)]">
+                    Open Source
+                  </span>
+                  <div className="font-display font-extrabold text-xl sm:text-2xl">
+                    MIT
+                  </div>
                 </div>
-                <span className="text-xs font-bold text-[#171717]/80 mt-1">
-                  100% on-device
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300">
+                  <Star className="w-3 h-3 fill-current" />
+                  {stars !== null ? stars.toLocaleString() : 'GitHub'}
                 </span>
-              </div>
+              </a>
             </div>
           </section>
 
@@ -986,38 +944,38 @@ export function App() {
           {/* PRIVACY & NON-NEGOTIABLE PRINCIPLES */}
           <section
             id="principles-section"
-            className="bun-card rounded-3xl bg-[#FFE58F] text-[#171717] p-5 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-5 scroll-mt-20"
+            className="bun-card rounded-3xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-3 gap-6 scroll-mt-20"
           >
-            <div className="space-y-1.5">
-              <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
+            <div className="space-y-2">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/20 flex items-center justify-center">
                 <Lock className="w-4 h-4" />
               </div>
               <h3 className="font-display font-extrabold text-base">Zero accounts. Zero paywalls.</h3>
-              <p className="text-xs leading-relaxed text-[#171717]/80">
-                No login walls, no subscriptions, and no watermarks on your exports. Open a tool and ship.
+              <p className="text-xs leading-relaxed text-[var(--bun-text-secondary)]">
+                No login walls, no subscriptions, and no watermarks on your exports. Open any tool and ship.
               </p>
             </div>
-            <div className="space-y-1.5">
-              <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
+            <div className="space-y-2">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20 flex items-center justify-center">
                 <HardDrive className="w-4 h-4" />
               </div>
               <h3 className="font-display font-extrabold text-base">Your files stay on your device</h3>
-              <p className="text-xs leading-relaxed text-[#171717]/80">
-                All image, video, audio, and local AI processing runs inside your browser using WebCodecs, Canvas, and IndexedDB.
+              <p className="text-xs leading-relaxed text-[var(--bun-text-secondary)]">
+                All OCR, PDF redaction, image, video, audio, and local AI processing runs inside your browser tab.
               </p>
             </div>
-            <div className="space-y-1.5">
-              <div className="w-9 h-9 rounded-xl bg-white border-[1.5px] border-[#242424] flex items-center justify-center">
+            <div className="space-y-2">
+              <div className="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-300 border border-violet-500/20 flex items-center justify-center">
                 <Github className="w-4 h-4" />
               </div>
               <h3 className="font-display font-extrabold text-base">Open source &amp; transparent</h3>
-              <p className="text-xs leading-relaxed text-[#171717]/80">
+              <p className="text-xs leading-relaxed text-[var(--bun-text-secondary)]">
                 MIT licensed on{' '}
                 <a
                   href="https://github.com/CoderSufiyan/makebun.site"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold underline underline-offset-2 hover:text-[#7C3AED]"
+                  className="font-bold underline underline-offset-2 hover:text-violet-500"
                 >
                   GitHub
                 </a>
@@ -1027,16 +985,16 @@ export function App() {
           </section>
 
           {/* BIG OPEN SOURCE CALLOUT BANNER */}
-          <section className="bun-card rounded-3xl bg-[#C9A7F5] text-[#171717] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <section className="bun-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 bg-gradient-to-r from-violet-500/10 via-indigo-500/10 to-emerald-500/10">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFE58F] border-[1.5px] border-[#242424] text-[11px] font-extrabold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25 text-[11px] font-bold uppercase tracking-wider">
                 <Github className="w-3.5 h-3.5" />
                 MIT Open Source
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-tight">
                 Makebun is 100% Open Source.
               </h2>
-              <p className="text-sm font-semibold text-[#171717]/85 leading-relaxed">
+              <p className="text-sm font-medium text-[var(--bun-text-secondary)] leading-relaxed">
                 Every tool runs locally in your browser with zero hidden servers. Star the repo, fork it, self-host it, or open a PR to add your own browser-local tool.
               </p>
             </div>
@@ -1045,12 +1003,12 @@ export function App() {
                 href="https://github.com/CoderSufiyan/makebun.site"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#171717] text-[#FFFDF7] text-sm font-extrabold border-2 border-[#242424] bun-shadow-sm hover:bg-[#27272A] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-sm hover:opacity-90 transition-opacity"
               >
                 <Github className="w-4 h-4" />
                 <span>Star on GitHub</span>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#FFE58F] text-[#171717] text-xs font-extrabold">
-                  <Star className="w-3.5 h-3.5 fill-[#171717]" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-500 text-white text-xs font-extrabold">
+                  <Star className="w-3.5 h-3.5 fill-current" />
                   {stars !== null ? stars.toLocaleString() : '0'}
                 </span>
               </a>
@@ -1058,7 +1016,7 @@ export function App() {
                 href="https://github.com/CoderSufiyan/makebun.site/blob/main/CONTRIBUTING.md"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-[#FFE58F] text-[#171717] text-sm font-extrabold bun-btn"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-[var(--bun-surface)] border border-[var(--bun-border)] text-sm font-bold hover:border-violet-500/40 transition-colors"
               >
                 <span>Contribute</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1067,48 +1025,96 @@ export function App() {
           </section>
 
           {/* FOOTER */}
-          <footer className="pt-4 pb-8 border-t-[1.5px] border-[var(--bun-border)]/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--bun-text-secondary)]">
+          <footer className="pt-4 pb-8 border-t border-[var(--bun-border)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--bun-text-secondary)]">
             <div className="flex items-center gap-2">
               <span className="font-display font-extrabold text-sm text-[var(--bun-text)]">
                 Makebun
               </span>
               <span>·</span>
-              <span>Make cool stuff. For free.</span>
+              <span>Creative OS Workbench</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <span>makebun.site · Local-first browser creative studio</span>
+              <span>makebun.site · 100% browser-local</span>
               <a
                 href="https://github.com/CoderSufiyan/makebun.site"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-[#7C3AED]"
+                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-violet-500"
               >
                 Open Source (MIT)
               </a>
               <button
                 type="button"
                 onClick={handleOpenContact}
-                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-[#7C3AED]"
+                className="font-bold underline underline-offset-2 text-[var(--bun-text)] hover:text-violet-500"
               >
                 Contact / DM on X
               </button>
             </div>
           </footer>
+
+          {/* FLOATING OS CATEGORY DOCK */}
+          <nav
+            aria-label="Workspace Dock"
+            className="hidden md:flex fixed bottom-4 left-1/2 -translate-x-1/2 z-30 bun-card rounded-2xl px-3 py-2 items-center gap-1.5 shadow-xl"
+          >
+            {[
+              { id: 'explore', label: 'Launcher' },
+              { id: 'pdf', label: 'PDF & OCR' },
+              { id: 'images', label: 'Images' },
+              { id: 'video', label: 'Video' },
+              { id: 'audio', label: 'Audio' },
+              { id: 'mockups', label: 'Mockups' },
+              { id: 'ai-tools', label: 'Local AI' },
+            ].map((dockItem) => {
+              const isActive = activeView === dockItem.id;
+              return (
+                <button
+                  key={dockItem.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveView(dockItem.id);
+                    if (dockItem.id === 'explore') {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                      handleNavigateSection('tools-grid');
+                    }
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                    isActive
+                      ? 'bg-violet-600 text-white shadow-sm'
+                      : 'text-[var(--bun-text-secondary)] hover:bg-[var(--bun-surface-muted)] hover:text-[var(--bun-text)]'
+                  }`}
+                >
+                  {dockItem.label}
+                </button>
+              );
+            })}
+            <span className="w-px h-4 bg-[var(--bun-border)] mx-0.5" />
+            <a
+              href="https://github.com/CoderSufiyan/makebun.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--bun-text-secondary)] hover:bg-[var(--bun-surface-muted)] hover:text-[var(--bun-text)] transition-colors"
+            >
+              GitHub ↗
+            </a>
+          </nav>
         </main>
         )}
       </div>
 
       {/* Global Drag-and-Drop Overlay */}
       {globalDragActive && (
-        <div className="fixed inset-0 z-50 bg-[#17161B]/75 backdrop-blur-sm flex items-center justify-center p-6 pointer-events-none">
-          <div className="bun-card rounded-3xl bg-[#FFE58F] text-[#171717] p-8 sm:p-10 max-w-md text-center space-y-2 border-4 border-[#242424]">
-            <div className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C9A7F5] border border-[#242424] inline-block">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-6 pointer-events-none">
+          <div className="bun-card rounded-3xl p-8 sm:p-10 max-w-md text-center space-y-2.5 border border-violet-500/40">
+            <div className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 inline-block">
               100% Browser-Local
             </div>
             <h3 className="font-display font-extrabold text-2xl sm:text-3xl">
               Drop anywhere to inspect
             </h3>
-            <p className="text-xs sm:text-sm font-semibold text-[#171717]/80">
+            <p className="text-xs sm:text-sm font-medium text-[var(--bun-text-secondary)]">
               Instant specs, EXIF/GPS privacy check, OCR detection &amp; 1-click tools.
             </p>
           </div>

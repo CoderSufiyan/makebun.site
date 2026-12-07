@@ -27,26 +27,26 @@ export const ToolCard: React.FC<ToolCardProps> = ({
           onSelect(tool);
         }
       }}
-      className="group text-left bun-card bun-card-interactive rounded-2xl p-4 flex flex-col justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A7F5]"
+      className="group text-left bun-card bun-card-interactive rounded-2xl p-4 flex flex-col justify-between gap-3 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED]"
     >
       <div>
-        {/* Top Row: Icon + Badges + Favorite */}
+        {/* Top Row: Squircle App Icon + Badges + Favorite */}
         <div className="flex items-start justify-between gap-2 mb-3">
           <div
-            className={`w-10 h-10 rounded-xl border-[1.5px] border-[#242424] flex items-center justify-center text-[#171717] ${ACCENT_BG[tool.color]}`}
+            className={`w-11 h-11 rounded-2xl border border-black/10 shadow-sm flex items-center justify-center text-[#171717] ${ACCENT_BG[tool.color]}`}
           >
             <ToolIcon name={tool.icon} className="w-5 h-5" />
           </div>
 
           <div className="flex items-center gap-1.5">
-            {tool.status === 'ready' && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D5EFD8] text-[#171717] border border-[#242424]">
-                Ready
+            {tool.isNew && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/25">
+                New
               </span>
             )}
-            {tool.isNew && tool.status !== 'ready' && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFE58F] text-[#171717] border border-[#242424]">
-                New
+            {tool.status === 'ready' && !tool.isNew && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                Local
               </span>
             )}
             <button
@@ -56,19 +56,19 @@ export const ToolCard: React.FC<ToolCardProps> = ({
                 onToggleFavorite(tool.id);
               }}
               aria-label={isFavorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
-              className={`p-1.5 rounded-lg border transition-colors ${
+              className={`p-1.5 rounded-xl border transition-colors ${
                 isFavorite
-                  ? 'bg-[#F8D5E1] border-[#242424] text-[#171717]'
+                  ? 'bg-rose-500/15 border-rose-500/30 text-rose-600 dark:text-rose-300'
                   : 'border-transparent hover:bg-[var(--bun-surface-muted)] text-[var(--bun-text-secondary)]'
               }`}
             >
-              <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-[#171717]' : ''}`} />
+              <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
             </button>
           </div>
         </div>
 
         {/* Title & Description */}
-        <h3 className="font-display font-bold text-base leading-snug group-hover:underline decoration-2 underline-offset-2 flex items-center gap-1">
+        <h3 className="font-display font-bold text-[15px] leading-snug text-[var(--bun-text)] group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA] transition-colors flex items-center gap-1">
           <span>{tool.name}</span>
           <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
         </h3>
@@ -78,12 +78,12 @@ export const ToolCard: React.FC<ToolCardProps> = ({
       </div>
 
       {/* Bottom Row: Output Formats & Mobile indicator */}
-      <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--bun-border)]/15">
+      <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[var(--bun-border)]">
         <div className="flex items-center gap-1 flex-wrap">
           {tool.outputFormats.slice(0, 3).map((fmt) => (
             <span
               key={fmt}
-              className="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border border-[var(--bun-border)]/25"
+              className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[var(--bun-surface-muted)] text-[var(--bun-text-secondary)] border border-[var(--bun-border)]"
             >
               {fmt}
             </span>
@@ -96,7 +96,6 @@ export const ToolCard: React.FC<ToolCardProps> = ({
               <Smartphone className="w-3 h-3" />
             </span>
           )}
-          <span>{tool.launchPhase}</span>
         </div>
       </div>
     </div>

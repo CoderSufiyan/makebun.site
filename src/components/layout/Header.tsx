@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       ref={menuRef}
-      className="sticky top-0 z-40 h-16 bg-[var(--bun-surface)]/95 backdrop-blur-sm border-b-[1.5px] border-[var(--bun-border)]"
+      className="sticky top-0 z-40 h-15 bg-[var(--bun-surface)] backdrop-blur-xl border-b border-[var(--bun-border)]"
     >
       <div className="h-full px-3 sm:px-5 flex items-center justify-between gap-3">
         {/* Left: Mobile drawer trigger + Logo + Desktop Nav */}
@@ -74,15 +74,15 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="flex items-center gap-2 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#C9A7F5] border-[1.5px] border-[#242424] bun-shadow-sm flex items-center justify-center overflow-hidden group-hover:rotate-[-4deg] transition-transform">
-              <BunMascot pose="waving" className="w-8 h-8" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#6366F1] border border-black/10 shadow-sm flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+              <BunMascot pose="waving" className="w-7 h-7" />
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-display font-extrabold text-xl tracking-tight">
+              <span className="font-display font-extrabold text-lg tracking-tight">
                 Makebun
               </span>
-              <span className="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-[#FFE58F] text-[#171717] border border-[#242424]">
-                Free
+              <span className="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-violet-500/12 text-violet-700 dark:text-violet-300 border border-violet-500/20">
+                OS
               </span>
             </div>
           </a>
@@ -214,32 +214,32 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://github.com/CoderSufiyan/makebun.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C9A7F5] text-[#171717] border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider hover:bg-[#FFE58F] transition-colors"
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border border-[var(--bun-border)] text-xs font-semibold hover:border-violet-500/40 transition-colors"
             title="Makebun is open source (MIT) on GitHub"
           >
-            <Github className="w-3 h-3" />
+            <Github className="w-3.5 h-3.5" />
             <span>Open Source</span>
             {stars !== null && (
-              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full bg-[#171717] text-[#FFE58F] text-[10px] font-extrabold">
-                <Star className="w-2.5 h-2.5 fill-[#FFE58F]" />
+              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-[10px] font-bold">
+                <Star className="w-2.5 h-2.5 fill-current" />
                 {stars.toLocaleString()}
               </span>
             )}
           </a>
 
-          <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#D5EFD8] text-[#171717] border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider">
-            <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
-            Local
+          <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            100% Local
           </span>
 
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-1.5 sm:w-64 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-sm text-[var(--bun-text-secondary)] transition-colors"
+            className="flex items-center gap-2 px-3 py-1.5 sm:w-56 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] hover:border-violet-500/35 text-xs font-medium text-[var(--bun-text-secondary)] transition-colors"
           >
-            <Search className="w-4 h-4 shrink-0" />
+            <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline truncate flex-1 text-left">
-              Search 50+ tools...
+              Search 144 tools...
             </span>
             <kbd className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-bold rounded bg-[var(--bun-surface)] border border-[var(--bun-border)] text-[var(--bun-text)]">
               ⌘K
@@ -249,14 +249,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] hover:bg-[var(--bun-surface-muted)] transition-colors"
+            className="p-2 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] hover:border-violet-500/35 transition-colors"
             aria-label="Toggle theme"
-            title={theme === 'light' ? 'Switch to cozy dark mode' : 'Switch to warm light mode'}
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
             {theme === 'light' ? (
               <Moon className="w-4 h-4" />
             ) : (
-              <Sun className="w-4 h-4 text-[#FFE58F]" />
+              <Sun className="w-4 h-4 text-amber-300" />
             )}
           </button>
 
@@ -266,10 +266,10 @@ export const Header: React.FC<HeaderProps> = ({
               onSelectCategory('all');
               onNavigateSection('tools-grid');
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-bold bun-btn"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-sm transition-colors"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Explore all tools
+            All 144 Tools
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

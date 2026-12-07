@@ -264,11 +264,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       {/* Local-first status pill + Contact */}
       {(!collapsed || isMobile) && (
-        <div className="p-3 border-t-[1.5px] border-[var(--bun-border)] space-y-2">
+        <div className="p-3 border-t border-[var(--bun-border)] space-y-2">
           <button
             type="button"
             onClick={() => handleSelect('contact')}
-            className="w-full py-2 px-3 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2 px-3 rounded-xl bg-[var(--bun-surface-muted)] hover:border-violet-500/35 text-[var(--bun-text)] text-xs font-bold border border-[var(--bun-border)] inline-flex items-center justify-center gap-1.5 transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             Contact / DM on X
@@ -277,16 +277,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             href="https://github.com/CoderSufiyan/makebun.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-2.5 py-2 rounded-xl bg-[#C9A7F5] border-[1.5px] border-[#242424] text-[#171717] hover:bg-[#FFE58F] transition-colors flex items-center justify-between gap-1.5"
+            className="w-full px-2.5 py-2 rounded-xl bg-violet-500/12 border border-violet-500/25 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 transition-colors flex items-center justify-between gap-1.5"
           >
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold">
               <Github className="w-3.5 h-3.5 shrink-0" />
               Open Source (MIT)
             </span>
-            <span className="text-[10px] font-extrabold opacity-80">GitHub ↗</span>
+            <span className="text-[10px] font-bold opacity-80">GitHub ↗</span>
           </a>
-          <div className="px-2.5 py-2 rounded-xl bg-[#D5EFD8] border-[1.5px] border-[#242424] text-[#171717] flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#242424] shrink-0" />
+          <div className="px-2.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
             <span className="text-[11px] font-bold">100% Browser-Local</span>
           </div>
         </div>
@@ -298,7 +298,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <>
       {/* Desktop Persistent Collapsible Sidebar */}
       <aside
-        className={`hidden lg:block shrink-0 sticky top-16 h-[calc(100vh-4rem)] border-r-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] transition-[width] duration-200 ${
+        className={`hidden lg:block shrink-0 sticky top-15 h-[calc(100vh-3.75rem)] border-r border-[var(--bun-border)] bg-[var(--bun-surface)] backdrop-blur-xl transition-[width] duration-200 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >

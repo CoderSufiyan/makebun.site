@@ -123,8 +123,8 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
         setIsDragging(false);
         void handleFile(e.dataTransfer.files?.[0]);
       }}
-      className={`bun-card bun-stripes rounded-2xl p-5 sm:p-6 bg-[#FFE58F] text-[#171717] relative transition-transform ${
-        isDragging ? 'scale-[1.01] ring-4 ring-[#C9A7F5]' : ''
+      className={`bun-card rounded-2xl p-5 sm:p-6 relative transition-all ${
+        isDragging ? 'scale-[1.01] ring-2 ring-violet-500 border-violet-500/50' : ''
       }`}
     >
       <input
@@ -137,14 +137,14 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
       {/* Top right badge */}
       <div className="flex items-center justify-between gap-2 mb-3">
         <div
-          className={`w-12 h-12 rounded-xl bg-white border-[1.5px] border-[#242424] bun-shadow-sm flex items-center justify-center transition-transform ${
-            isDragging ? 'rotate-0 scale-110' : '-rotate-3'
+          className={`w-11 h-11 rounded-2xl bg-violet-600 text-white shadow-sm flex items-center justify-center transition-transform ${
+            isDragging ? 'scale-110' : ''
           }`}
         >
-          <Plus className="w-6 h-6 stroke-[2.5]" />
+          <Plus className="w-5 h-5 stroke-[2.5]" />
         </div>
 
-        <span className="px-2.5 py-1 rounded-lg bg-white border-[1.5px] border-[#242424] text-[10px] font-extrabold uppercase tracking-wider bun-shadow-sm">
+        <span className="px-2.5 py-1 rounded-full bg-violet-500/12 text-violet-700 dark:text-violet-300 border border-violet-500/20 text-[10px] font-bold uppercase tracking-wider">
           Instant Local Inspector
         </span>
       </div>
@@ -152,11 +152,11 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
       {!inspection ? (
         <div className="space-y-3">
           <div>
-            <h3 className="font-display font-extrabold text-xl sm:text-2xl tracking-tight uppercase">
-              {isInspecting ? 'Inspecting Locally...' : 'Drop Anything'}
+            <h3 className="font-display font-extrabold text-xl sm:text-2xl tracking-tight">
+              {isInspecting ? 'Inspecting Locally...' : 'Drop Anything or Press ⌘V'}
             </h3>
-            <p className="text-xs sm:text-sm font-semibold text-[#171717]/80 mt-0.5">
-              Drop or ⌘V any PDF, photo, video, or audio — instant specs, EXIF/GPS check &amp; 1-click tools.
+            <p className="text-xs sm:text-sm font-medium text-[var(--bun-text-secondary)] mt-1">
+              Instant EXIF/GPS leak scan, PDF metadata &amp; OCR check, and 1-click studio actions.
             </p>
           </div>
 
@@ -164,27 +164,27 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#242424] text-white text-xs font-bold bun-btn"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-sm transition-colors"
             >
               <FileUp className="w-3.5 h-3.5" />
-              Choose file
+              + Drop File
             </button>
 
             <button
               type="button"
               onClick={handlePasteClick}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-[#171717] text-xs font-bold bun-btn"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border border-[var(--bun-border)] text-xs font-bold hover:border-violet-500/40 transition-colors"
             >
               <Clipboard className="w-3.5 h-3.5" />
               Paste
-              <kbd className="px-1 py-0.5 rounded bg-[#FAF7F2] border border-[#242424]/40 text-[10px]">
+              <kbd className="px-1.5 py-0.5 rounded bg-[var(--bun-surface)] border border-[var(--bun-border)] text-[10px]">
                 ⌘V
               </kbd>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-[#171717]/75 sm:ml-auto">
-              <span className="w-2 h-2 rounded-full bg-[#242424]" />
-              Nothing leaves this device
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 sm:ml-auto">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              0 KB uploaded
             </span>
           </div>
 

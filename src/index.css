@@ -4,123 +4,127 @@
 
 @layer base {
   :root {
-    --bun-bg: #FAF7F2;
-    --bun-surface: #FFFFFF;
-    --bun-surface-muted: #F3EFE7;
-    --bun-lavender: #C9A7F5;
-    --bun-lavender-light: #E8DAFA;
-    --bun-peach: #FFC5A8;
-    --bun-yellow: #FFE58F;
-    --bun-mint: #D5EFD8;
-    --bun-pink: #F8D5E1;
-    --bun-sky: #DCEBFA;
-    --bun-text: #171717;
-    --bun-text-secondary: #626262;
-    --bun-border: #242424;
-    --bun-shadow: #242424;
+    --bun-bg: #F3F6FB;
+    --bun-bg-mesh: radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.09), transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.09), transparent 40%),
+      radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.08), transparent 42%),
+      #F3F6FB;
+    --bun-surface: rgba(255, 255, 255, 0.86);
+    --bun-surface-solid: #FFFFFF;
+    --bun-surface-muted: rgba(241, 245, 249, 0.85);
+    --bun-lavender: #EDE9FE;
+    --bun-lavender-light: #F5F3FF;
+    --bun-peach: #FFEDD5;
+    --bun-yellow: #FEF3C7;
+    --bun-mint: #D1FAE5;
+    --bun-pink: #FCE7F3;
+    --bun-sky: #E0F2FE;
+    --bun-text: #0F172A;
+    --bun-text-secondary: #475569;
+    --bun-border: rgba(15, 23, 42, 0.1);
+    --bun-shadow: rgba(15, 23, 42, 0.06);
+    --bun-accent: #7C3AED;
+    --bun-hero-bg: rgba(255, 255, 255, 0.88);
+    --bun-hero-text: #0F172A;
+    --bun-hero-muted: #475569;
   }
 
   [data-theme="dark"] {
-    --bun-bg: #141318;
-    --bun-surface: #1E1C24;
-    --bun-surface-muted: #292632;
-    --bun-lavender: #C9A7F5;
-    --bun-lavender-light: #2B233E;
-    --bun-peach: #FFC5A8;
-    --bun-yellow: #FFE58F;
-    --bun-mint: #D5EFD8;
-    --bun-pink: #F8D5E1;
-    --bun-sky: #DCEBFA;
-    --bun-text: #F7F4ED;
-    --bun-text-secondary: #B8B2A6;
-    --bun-border: #4E495E;
-    --bun-shadow: #09080C;
-    --bun-hero-bg: #29223B;
-    --bun-hero-text: #F7F4ED;
-    --bun-hero-muted: rgba(247, 244, 237, 0.82);
-  }
-
-  :root {
-    --bun-hero-bg: #E8DAFA;
-    --bun-hero-text: #171717;
-    --bun-hero-muted: rgba(23, 23, 23, 0.8);
+    --bun-bg: #0B0D14;
+    --bun-bg-mesh: radial-gradient(circle at 14% 12%, rgba(124, 58, 237, 0.18), transparent 42%),
+      radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.14), transparent 40%),
+      radial-gradient(circle at 75% 88%, rgba(16, 185, 129, 0.12), transparent 42%),
+      #0B0D14;
+    --bun-surface: rgba(20, 24, 36, 0.82);
+    --bun-surface-solid: #141824;
+    --bun-surface-muted: rgba(30, 36, 54, 0.85);
+    --bun-lavender: #2E244D;
+    --bun-lavender-light: #241D3B;
+    --bun-peach: #3B281E;
+    --bun-yellow: #3B3218;
+    --bun-mint: #12362B;
+    --bun-pink: #3D1F30;
+    --bun-sky: #162E42;
+    --bun-text: #F8FAFC;
+    --bun-text-secondary: #94A3B8;
+    --bun-border: rgba(255, 255, 255, 0.1);
+    --bun-shadow: rgba(0, 0, 0, 0.35);
+    --bun-accent: #A78BFA;
+    --bun-hero-bg: rgba(20, 24, 36, 0.88);
+    --bun-hero-text: #F8FAFC;
+    --bun-hero-muted: #94A3B8;
   }
 
   html {
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bun-bg);
+    background: var(--bun-bg-mesh);
+    background-attachment: fixed;
     color: var(--bun-text);
     scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
   }
 }
 
-/* Soft Neo-Brutalist Surfaces & Controls */
+/* Creative OS Workbench Surfaces & Controls */
 @layer components {
   .bun-card {
     background-color: var(--bun-surface);
-    border: 1.5px solid var(--bun-border);
-    box-shadow: 3px 3px 0px 0px var(--bun-shadow);
-    transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 150ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--bun-border);
+    box-shadow: 0 6px 24px -4px var(--bun-shadow), 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, background-color 180ms ease;
   }
 
   .bun-card-interactive:hover {
-    transform: translate(-1.5px, -1.5px);
-    box-shadow: 5px 5px 0px 0px var(--bun-shadow);
+    transform: translateY(-2px);
+    border-color: rgba(124, 58, 237, 0.32);
+    box-shadow: 0 14px 34px -8px rgba(124, 58, 237, 0.16), 0 4px 12px -2px var(--bun-shadow);
   }
 
   .bun-card-interactive:active {
-    transform: translate(1.5px, 1.5px);
-    box-shadow: 1.5px 1.5px 0px 0px var(--bun-shadow);
+    transform: translateY(0px) scale(0.992);
   }
 
   .bun-btn {
-    border: 1.5px solid var(--bun-border);
-    box-shadow: 2.5px 2.5px 0px 0px var(--bun-shadow);
-    transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 120ms ease;
+    border: 1px solid var(--bun-border);
+    box-shadow: 0 2px 8px -2px var(--bun-shadow);
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease;
   }
 
   .bun-btn:hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0px 0px var(--bun-shadow);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -4px var(--bun-shadow);
   }
 
   .bun-btn:active {
-    transform: translate(1.5px, 1.5px);
-    box-shadow: 1px 1px 0px 0px var(--bun-shadow);
+    transform: translateY(0px) scale(0.985);
   }
 
   .bun-shadow-sm {
-    box-shadow: 2px 2px 0px 0px var(--bun-shadow);
+    box-shadow: 0 2px 10px -2px var(--bun-shadow);
   }
 
   .bun-shadow-md {
-    box-shadow: 4px 4px 0px 0px var(--bun-shadow);
+    box-shadow: 0 10px 30px -6px var(--bun-shadow);
   }
 }
 
-/* Subtle dot-grid background for the hero studio canvas */
 .bun-dot-grid {
-  background-image: radial-gradient(rgba(36, 36, 36, 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 .bun-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 10px,
-    rgba(36, 36, 36, 0.045) 10px,
-    rgba(36, 36, 36, 0.045) 20px
-  );
+  background-image: none;
 }
 
 [data-theme="dark"] .bun-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
 /* Hide scrollbars cleanly where needed */
