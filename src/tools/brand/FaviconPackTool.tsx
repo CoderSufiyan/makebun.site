@@ -158,7 +158,7 @@ export const FaviconPackTool: React.FC<{
           type="text"
           value={appName}
           onChange={(e) => setAppName(e.target.value)}
-          className="w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
+          className="w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
         />
       </ControlSection>
       <ControlSection title="Background & Shape">
@@ -173,7 +173,7 @@ export const FaviconPackTool: React.FC<{
               key={bg.label}
               type="button"
               onClick={() => setBgColor(bg.val)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 bgColor === bg.val
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -214,12 +214,12 @@ export const FaviconPackTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-2xl p-6 bun-shadow-md space-y-5">
+      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-none p-6 bun-shadow-md space-y-5">
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {ICON_SIZES.map((item) => (
             <div
               key={item.name}
-              className="flex flex-col items-center justify-center gap-2 p-4 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25"
+              className="flex flex-col items-center justify-center gap-2 p-4 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25"
             >
               {previewUrls[item.name] && (
                 <img

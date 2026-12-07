@@ -176,9 +176,9 @@ export const ScreenshotBlurTool: React.FC<{
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                 mode === m
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -208,7 +208,7 @@ export const ScreenshotBlurTool: React.FC<{
             setBoxes([]);
             setRedoStack([]);
           }}
-          className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)]"
+          className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)]"
         >
           Clear All Regions
         </button>
@@ -259,7 +259,7 @@ export const ScreenshotBlurTool: React.FC<{
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
         />
       )}
     </EditorShell>

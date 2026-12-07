@@ -184,7 +184,7 @@ export const VideoCompressorTool: React.FC<{
               key={preset.label}
               type="button"
               onClick={() => setTargetMb(preset.mb)}
-              className={`py-2 px-1 rounded-lg text-[11px] font-bold border-[1.5px] flex flex-col items-center ${
+              className={`py-2 px-1 rounded-none text-[11px] font-bold border-[1.5px] flex flex-col items-center ${
                 targetMb === preset.mb
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30 text-[var(--bun-text-secondary)]'
@@ -214,7 +214,7 @@ export const VideoCompressorTool: React.FC<{
               key={h}
               type="button"
               onClick={() => setMaxHeight(h)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 maxHeight === h
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -237,7 +237,7 @@ export const VideoCompressorTool: React.FC<{
 
       {videoMeta && (
         <ControlSection title="File Summary">
-          <div className="p-3 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
+          <div className="p-3 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
             <div className="flex justify-between">
               <span className="text-[var(--bun-text-secondary)]">Original</span>
               <span className="font-bold">{formatFileSize(videoMeta.size)}</span>
@@ -274,9 +274,9 @@ export const VideoCompressorTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-2xl p-6 bun-shadow-md space-y-4">
+      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-none p-6 bun-shadow-md space-y-4">
         {!videoMeta ? (
-          <label className="flex flex-col items-center justify-center gap-2 p-10 rounded-xl border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
+          <label className="flex flex-col items-center justify-center gap-2 p-10 rounded-none border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
             <Upload className="w-8 h-8" />
             <p className="font-display font-bold text-base">Drop a video to compress</p>
             <p className="text-xs text-[var(--bun-text-secondary)]">
@@ -298,7 +298,7 @@ export const VideoCompressorTool: React.FC<{
               ref={videoRef}
               src={videoMeta.url}
               controls
-              className="w-full max-h-[55vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bg-black"
+              className="w-full max-h-[55vh] rounded-none border-[1.5px] border-[var(--bun-border)] bg-black"
             />
             <div className="flex items-center justify-between text-xs text-[var(--bun-text-secondary)]">
               <span className="flex items-center gap-1.5 font-semibold truncate">

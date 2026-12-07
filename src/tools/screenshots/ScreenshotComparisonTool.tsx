@@ -174,7 +174,7 @@ export const ScreenshotComparisonTool: React.FC<{
     <>
       <ControlSection title="Images">
         <div className="grid grid-cols-2 gap-2">
-          <label className="py-2 px-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold text-center cursor-pointer hover:bg-[var(--bun-surface-muted)]">
+          <label className="py-2 px-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold text-center cursor-pointer hover:bg-[var(--bun-surface-muted)]">
             Upload Before
             <input
               type="file"
@@ -186,7 +186,7 @@ export const ScreenshotComparisonTool: React.FC<{
               }}
             />
           </label>
-          <label className="py-2 px-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold text-center cursor-pointer hover:bg-[var(--bun-surface-muted)]">
+          <label className="py-2 px-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold text-center cursor-pointer hover:bg-[var(--bun-surface-muted)]">
             Upload After
             <input
               type="file"
@@ -208,9 +208,9 @@ export const ScreenshotComparisonTool: React.FC<{
               key={l}
               type="button"
               onClick={() => setLayout(l)}
-              className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                 layout === l
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -236,13 +236,13 @@ export const ScreenshotComparisonTool: React.FC<{
             type="text"
             value={beforeLabel}
             onChange={(e) => setBeforeLabel(e.target.value)}
-            className="px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+            className="px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
           />
           <input
             type="text"
             value={afterLabel}
             onChange={(e) => setAfterLabel(e.target.value)}
-            className="px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+            className="px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
           />
         </div>
         <BackdropPicker value={backdropId} onChange={setBackdropId} />
@@ -283,7 +283,7 @@ export const ScreenshotComparisonTool: React.FC<{
       ) : (
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       )}
     </EditorShell>

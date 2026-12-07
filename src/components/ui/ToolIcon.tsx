@@ -113,21 +113,21 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export const ACCENT_BG: Record<AccentColorToken, string> = {
-  lavender: 'bg-[#E8DAFA]',
-  peach: 'bg-[#FFC5A8]',
-  yellow: 'bg-[#FFE58F]',
-  mint: 'bg-[#D5EFD8]',
-  pink: 'bg-[#F8D5E1]',
-  sky: 'bg-[#DCEBFA]',
+  lavender: 'bg-[#FF4F00]',
+  peach: 'bg-[#FF4F00]',
+  yellow: 'bg-[#FF4F00]',
+  mint: 'bg-[var(--bun-surface-muted)]',
+  pink: 'bg-[var(--bun-surface-muted)]',
+  sky: 'bg-[var(--bun-surface-muted)]',
 };
 
 export const ACCENT_STRONG_BG: Record<AccentColorToken, string> = {
-  lavender: 'bg-[#C9A7F5]',
-  peach: 'bg-[#FFC5A8]',
-  yellow: 'bg-[#FFE58F]',
-  mint: 'bg-[#D5EFD8]',
-  pink: 'bg-[#F8D5E1]',
-  sky: 'bg-[#DCEBFA]',
+  lavender: 'bg-[#FF4F00]',
+  peach: 'bg-[#FF4F00]',
+  yellow: 'bg-[#FF4F00]',
+  mint: 'bg-[var(--bun-surface-muted)]',
+  pink: 'bg-[var(--bun-surface-muted)]',
+  sky: 'bg-[var(--bun-surface-muted)]',
 };
 
 export const ToolIcon: React.FC<{ name: string; className?: string }> = ({

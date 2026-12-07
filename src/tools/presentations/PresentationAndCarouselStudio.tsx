@@ -315,9 +315,9 @@ export const PresentationAndCarouselStudio: React.FC<{
               key={s.id}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`px-2.5 py-1 rounded-none text-xs font-bold border-[1.5px] ${
                 idx === activeIndex
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -336,7 +336,7 @@ export const PresentationAndCarouselStudio: React.FC<{
               setSlides((p) => [...p, next]);
               setActiveIndex(slides.length);
             }}
-            className="px-2.5 py-1 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#D5EFD8] text-[#171717] inline-flex items-center gap-1"
+            className="px-2.5 py-1 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)] inline-flex items-center gap-1"
           >
             <Plus className="w-3 h-3" /> Add
           </button>
@@ -347,7 +347,7 @@ export const PresentationAndCarouselStudio: React.FC<{
                 setSlides((p) => p.filter((_, i) => i !== activeIndex));
                 setActiveIndex(Math.max(0, activeIndex - 1));
               }}
-              className="px-2 py-1 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#F8D5E1] text-[#171717]"
+              className="px-2 py-1 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)]"
               aria-label="Delete slide"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -361,13 +361,13 @@ export const PresentationAndCarouselStudio: React.FC<{
           type="text"
           value={activeSlide.title}
           onChange={(e) => updateActiveSlide({ title: e.target.value })}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-2"
+          className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-2"
         />
         <textarea
           rows={3}
           value={activeSlide.body}
           onChange={(e) => updateActiveSlide({ body: e.target.value })}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+          className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
         />
       </ControlSection>
 
@@ -409,7 +409,7 @@ export const PresentationAndCarouselStudio: React.FC<{
               setTextColor('#FFFFFF');
               setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
             }}
-            className="mt-2 w-full py-2 px-3 rounded-xl text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+            className="mt-2 w-full py-2 px-3 rounded-none text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
           >
             ✦ Apply Brand Kit
           </button>
@@ -430,7 +430,7 @@ export const PresentationAndCarouselStudio: React.FC<{
             type="button"
             onClick={() => void handleExportGif()}
             disabled={isExporting}
-            className="w-full py-2 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#E8DAFA] text-[#171717]"
+            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white"
           >
             Export as Animated GIF
           </button>
@@ -442,7 +442,7 @@ export const PresentationAndCarouselStudio: React.FC<{
             <button
               type="button"
               onClick={() => setPresentMode(true)}
-              className="w-full py-2 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#E8DAFA] text-[#171717] inline-flex items-center justify-center gap-1.5"
+              className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white inline-flex items-center justify-center gap-1.5"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               Present Fullscreen
@@ -474,7 +474,7 @@ export const PresentationAndCarouselStudio: React.FC<{
       >
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       </EditorShell>
 
@@ -494,7 +494,7 @@ export const PresentationAndCarouselStudio: React.FC<{
                 renderSlideToCanvas(el, activeSlide, activeIndex, slides.length);
               }
             }}
-            className="max-w-full max-h-[85vh] rounded-xl object-contain"
+            className="max-w-full max-h-[85vh] rounded-none object-contain"
           />
           <div className="flex items-center gap-4 mt-4 text-white text-sm font-bold">
             <button

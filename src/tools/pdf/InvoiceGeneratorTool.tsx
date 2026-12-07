@@ -159,12 +159,12 @@ export const InvoiceGeneratorTool: React.FC<{
                 type="text"
                 value={invoiceNo}
                 onChange={(e) => setInvoiceNo(e.target.value)}
-                className="rounded-lg border border-[#E4E4E2] px-2.5 py-1.5 text-xs font-bold"
+                className="rounded-none border border-[#E4E4E2] px-2.5 py-1.5 text-xs font-bold"
               />
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="rounded-lg border border-[#E4E4E2] px-2.5 py-1.5 text-xs font-bold"
+                className="rounded-none border border-[#E4E4E2] px-2.5 py-1.5 text-xs font-bold"
               >
                 <option value="$">USD ($)</option>
                 <option value="€">EUR (€)</option>
@@ -177,13 +177,13 @@ export const InvoiceGeneratorTool: React.FC<{
                 type="date"
                 value={issueDate}
                 onChange={(e) => setIssueDate(e.target.value)}
-                className="rounded-lg border border-[#E4E4E2] px-2 py-1.5 text-xs"
+                className="rounded-none border border-[#E4E4E2] px-2 py-1.5 text-xs"
               />
               <input
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="rounded-lg border border-[#E4E4E2] px-2 py-1.5 text-xs"
+                className="rounded-none border border-[#E4E4E2] px-2 py-1.5 text-xs"
               />
             </div>
           </ControlSection>
@@ -201,8 +201,8 @@ export const InvoiceGeneratorTool: React.FC<{
         </div>
       }
     >
-      <div className="mx-auto max-w-2xl rounded-2xl border-2 border-[#111111] bg-white p-6 shadow-[4px_4px_0px_0px_#111111] space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#111111] p-4 text-white">
+      <div className="mx-auto max-w-2xl rounded-none border-2 border-[var(--bun-border)] bg-white p-6  space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-none bg-[#111111] p-4 text-white">
           <div>
             <div className="font-display text-xl font-extrabold text-[#FFDE00]">INVOICE</div>
             <div className="font-mono text-xs">{invoiceNo}</div>
@@ -299,7 +299,7 @@ export const InvoiceGeneratorTool: React.FC<{
                 { id: String(Date.now()), description: 'Additional Service', qty: 1, price: 250 },
               ])
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-[#E4E4E2] px-3 py-1.5 text-xs font-bold"
+            className="inline-flex items-center gap-1 rounded-none border border-[#E4E4E2] px-3 py-1.5 text-xs font-bold"
           >
             <Plus className="h-3.5 w-3.5" /> Add Line Item
           </button>
@@ -313,7 +313,7 @@ export const InvoiceGeneratorTool: React.FC<{
             placeholder="Notes / payment instructions..."
             className="min-w-[220px] flex-1 rounded border border-[#E4E4E2] px-2.5 py-1.5 text-xs"
           />
-          <div className="rounded-xl border border-[#111111] bg-[#FFDE00] px-4 py-2 font-display text-lg font-extrabold text-[#111111]">
+          <div className="rounded-none border border-[var(--bun-border)] bg-[#FF4F00] px-4 py-2 font-display text-lg font-extrabold text-[#111111]">
             Total: {currency}
             {total.toFixed(2)}
           </div>

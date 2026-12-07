@@ -200,7 +200,7 @@ export const BackgroundTool: React.FC<{
       <ControlSection title="Key Color & Sensitivity">
         <div className="flex items-center gap-2 text-xs font-semibold mb-2">
           <span
-            className="w-6 h-6 rounded-md border border-[#242424] shrink-0"
+            className="w-6 h-6 rounded-md border border-[var(--bun-border)] shrink-0"
             style={{ backgroundColor: `rgb(${targetColor.join(',')})` }}
           />
           <span className="flex-1">Click image to sample</span>
@@ -211,7 +211,7 @@ export const BackgroundTool: React.FC<{
               sampleCorner(source);
               setStatusMessage('Auto-sampled outer corner color.');
             }}
-            className="px-2 py-1 rounded-lg bg-[var(--bun-yellow)] text-[#171717] border border-[var(--bun-border)] text-[10px] font-bold"
+            className="px-2 py-1 rounded-none bg-[var(--bun-yellow)] text-[#171717] border border-[var(--bun-border)] text-[10px] font-bold"
           >
             Auto
           </button>
@@ -260,7 +260,7 @@ export const BackgroundTool: React.FC<{
         />
       ) : (
         <div
-          className="rounded-xl p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
+          className="rounded-none p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
           style={{
             background:
               'repeating-conic-gradient(#e5e5e5 0% 25%, #ffffff 0% 50%) 50% / 16px 16px',
@@ -269,7 +269,7 @@ export const BackgroundTool: React.FC<{
           <canvas
             ref={canvasRef}
             onClick={handleCanvasClick}
-            className="max-w-full max-h-[70vh] rounded-lg cursor-crosshair object-contain"
+            className="max-w-full max-h-[70vh] rounded-none cursor-crosshair object-contain"
           />
         </div>
       )}
@@ -486,8 +486,8 @@ export const CaptionStudioTools: React.FC<{
         <button
           type="button"
           onClick={toggleDictation}
-          className={`w-full py-2 rounded-xl border-[1.5px] border-[#242424] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 ${
-            isListening ? 'bg-[#EF4444] text-white' : 'bg-[#FFE58F] text-[#171717]'
+          className={`w-full py-2 rounded-none border-[1.5px] border-[var(--bun-border)] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 ${
+            isListening ? 'bg-[#EF4444] text-white' : 'bg-[#FF4F00] text-white'
           }`}
         >
           {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -504,7 +504,7 @@ export const CaptionStudioTools: React.FC<{
               onClick={() => setCaptionColor(c)}
               style={{ backgroundColor: c }}
               className={`w-7 h-7 rounded-full border-[1.5px] ${
-                captionColor === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                captionColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
               }`}
               aria-label={c}
             />
@@ -517,14 +517,14 @@ export const CaptionStudioTools: React.FC<{
           <button
             type="button"
             onClick={handleExportSrt}
-            className="py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
+            className="py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
           >
             Download .SRT
           </button>
           <button
             type="button"
             onClick={handleExportVtt}
-            className="py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
+            className="py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
           >
             Download .VTT
           </button>
@@ -552,12 +552,12 @@ export const CaptionStudioTools: React.FC<{
             ref={videoRef}
             src={videoUrl}
             controls
-            className="w-full max-h-[42vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
+            className="w-full max-h-[42vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
           />
         ) : (
-          <label className="bun-card rounded-2xl p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
+          <label className="bun-card rounded-none p-5 flex items-center justify-between gap-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FFE58F] border border-[#242424] flex items-center justify-center text-[#171717]">
+              <div className="w-10 h-10 rounded-none bg-[#FF4F00] border border-[var(--bun-border)] flex items-center justify-center text-[#171717]">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
@@ -580,7 +580,7 @@ export const CaptionStudioTools: React.FC<{
         )}
 
         {/* Cue List Editor */}
-        <div className="bun-card rounded-2xl p-4 space-y-2.5">
+        <div className="bun-card rounded-none p-4 space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="font-display font-bold text-sm">
               Subtitle Cues ({cues.length})
@@ -599,7 +599,7 @@ export const CaptionStudioTools: React.FC<{
                   },
                 ]);
               }}
-              className="px-2.5 py-1 rounded-lg bg-[#D5EFD8] text-[#171717] border border-[#242424] text-xs font-bold inline-flex items-center gap-1"
+              className="px-2.5 py-1 rounded-none bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border border-[var(--bun-border)] text-xs font-bold inline-flex items-center gap-1"
             >
               <Plus className="w-3.5 h-3.5" /> Add Cue
             </button>
@@ -609,7 +609,7 @@ export const CaptionStudioTools: React.FC<{
             {cues.map((cue, idx) => (
               <div
                 key={cue.id}
-                className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center p-2 rounded-xl bg-[var(--bun-bg)] border border-[var(--bun-border)]/30"
+                className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center p-2 rounded-none bg-[var(--bun-bg)] border border-[var(--bun-border)]/30"
               >
                 <div className="flex items-center gap-1 text-[11px] font-bold shrink-0">
                   <input
@@ -654,7 +654,7 @@ export const CaptionStudioTools: React.FC<{
                 <button
                   type="button"
                   onClick={() => setCues((p) => p.filter((_, i) => i !== idx))}
-                  className="p-1.5 rounded hover:bg-[#F8D5E1] text-[#171717] self-end sm:self-auto"
+                  className="p-1.5 rounded hover:bg-[var(--bun-surface-muted)] text-[var(--bun-text)] self-end sm:self-auto"
                   aria-label="Delete cue"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

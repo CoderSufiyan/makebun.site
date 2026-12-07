@@ -141,7 +141,7 @@ export const ImageCropperResizerTool: React.FC<{
           <button
             type="button"
             onClick={() => setFlipH((f) => !f)}
-            className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
+            className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
           >
             {flipH ? 'Unflip Horizontal' : 'Flip Horizontal'}
           </button>
@@ -158,7 +158,7 @@ export const ImageCropperResizerTool: React.FC<{
                   max={6000}
                   value={targetW}
                   onChange={(e) => handleWidthChange(Number(e.target.value) || 16)}
-                  className="mt-1 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+                  className="mt-1 w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
                 />
               </div>
               <div>
@@ -169,7 +169,7 @@ export const ImageCropperResizerTool: React.FC<{
                   max={6000}
                   value={targetH}
                   onChange={(e) => handleHeightChange(Number(e.target.value) || 16)}
-                  className="mt-1 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+                  className="mt-1 w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
                 />
               </div>
             </div>
@@ -178,7 +178,7 @@ export const ImageCropperResizerTool: React.FC<{
                 type="checkbox"
                 checked={lockAspect}
                 onChange={(e) => setLockAspect(e.target.checked)}
-                className="accent-[#C9A7F5]"
+                className="accent-[#FF4F00]"
               />
               Lock aspect ratio
             </label>
@@ -195,7 +195,7 @@ export const ImageCropperResizerTool: React.FC<{
                     setTargetW(p.w);
                     setTargetH(p.h);
                   }}
-                  className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--bun-border)]/40 bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)]"
+                  className="w-full text-left px-2.5 py-1.5 rounded-none text-xs font-bold border border-[var(--bun-border)]/40 bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)]"
                 >
                   {p.label}
                 </button>
@@ -233,7 +233,7 @@ export const ImageCropperResizerTool: React.FC<{
       ) : (
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       )}
     </EditorShell>

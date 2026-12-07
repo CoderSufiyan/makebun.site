@@ -42,20 +42,20 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={tool.name}
-        className="relative w-full sm:max-w-lg bun-card rounded-t-3xl sm:rounded-2xl bg-[var(--bun-surface)] p-5 sm:p-6 z-10 max-h-[88vh] overflow-y-auto"
+        className="relative w-full sm:max-w-lg bun-card rounded-none sm:rounded-none bg-[var(--bun-surface)] p-5 sm:p-6 z-10 max-h-[88vh] overflow-y-auto"
       >
         {/* Top Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
-              className={`w-12 h-12 rounded-2xl border-[1.5px] border-[#242424] flex items-center justify-center text-[#171717] ${ACCENT_BG[tool.color]}`}
+              className={`w-12 h-12 rounded-none border-[1.5px] border-[var(--bun-border)] flex items-center justify-center text-[#171717] ${ACCENT_BG[tool.color]}`}
             >
               <ToolIcon name={tool.icon} className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="font-display font-extrabold text-xl">{tool.name}</h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFE58F] text-[#171717] border border-[#242424]">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF4F00] text-white border border-[var(--bun-border)]">
                   {tool.launchPhase}
                 </span>
               </div>
@@ -69,8 +69,8 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
             <button
               type="button"
               onClick={() => onToggleFavorite(tool.id)}
-              className={`p-2 rounded-xl border-[1.5px] border-[#242424] ${
-                isFavorite ? 'bg-[#F8D5E1] text-[#171717]' : 'bg-[var(--bun-surface)]'
+              className={`p-2 rounded-none border-[1.5px] border-[var(--bun-border)] ${
+                isFavorite ? 'bg-[var(--bun-surface-muted)] text-[var(--bun-text)]' : 'bg-[var(--bun-surface)]'
               }`}
               aria-label="Toggle favorite"
             >
@@ -79,7 +79,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]"
+              className="p-2 rounded-none border-[1.5px] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" />
@@ -92,7 +92,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
         </p>
 
         {/* Honest Status Banner */}
-        <div className="mt-4 p-3.5 rounded-xl bg-[#E8DAFA] border-[1.5px] border-[#242424] text-[#171717] flex items-center gap-3">
+        <div className="mt-4 p-3.5 rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] text-[#171717] flex items-center gap-3">
           <BunMascot pose="pencil" className="w-12 h-12 shrink-0" />
           <div className="text-xs leading-relaxed">
             <div className="font-bold">Coming in {tool.launchPhase}</div>
@@ -104,7 +104,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
 
         {/* Technical Specs */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-          <div className="p-3 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25">
+          <div className="p-3 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25">
             <div className="font-bold text-[11px] uppercase tracking-wider text-[var(--bun-text-secondary)]">
               Inputs & Outputs
             </div>
@@ -112,7 +112,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
               {tool.inputFormats.join(', ')} → {tool.outputFormats.join(', ')}
             </div>
           </div>
-          <div className="p-3 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25">
+          <div className="p-3 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/25">
             <div className="font-bold text-[11px] uppercase tracking-wider text-[var(--bun-text-secondary)]">
               Shared Engines
             </div>
@@ -150,7 +150,7 @@ export const ToolPreviewModal: React.FC<ToolPreviewModalProps> = ({
                   key={rel.id}
                   type="button"
                   onClick={() => onSelectRelated(rel)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] hover:bg-[var(--bun-surface-muted)] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] hover:bg-[var(--bun-surface-muted)] transition-colors"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   {rel.name}

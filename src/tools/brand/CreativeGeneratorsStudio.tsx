@@ -339,14 +339,14 @@ export const CreativeGeneratorsStudio: React.FC<{
           type="text"
           value={primaryText}
           onChange={(e) => setPrimaryText(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
+          className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
         />
         {(tool.id === 'font-pairing-preview' || isSignature) && (
           <input
             type="text"
             value={secondaryText}
             onChange={(e) => setSecondaryText(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
+            className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
           />
         )}
       </ControlSection>
@@ -373,7 +373,7 @@ export const CreativeGeneratorsStudio: React.FC<{
         <button
           type="button"
           onClick={() => setSeed((s) => s + 1)}
-          className="w-full py-1.5 rounded-lg text-xs font-bold border border-[var(--bun-border)] bg-[var(--bun-bg)] inline-flex items-center justify-center gap-1.5"
+          className="w-full py-1.5 rounded-none text-xs font-bold border border-[var(--bun-border)] bg-[var(--bun-bg)] inline-flex items-center justify-center gap-1.5"
         >
           <RefreshCw className="w-3.5 h-3.5" /> Randomize Seed
         </button>
@@ -387,9 +387,9 @@ export const CreativeGeneratorsStudio: React.FC<{
                 key={fmt}
                 type="button"
                 onClick={() => setExportFmt(fmt)}
-                className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] ${
+                className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                   exportFmt === fmt
-                    ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -409,7 +409,7 @@ export const CreativeGeneratorsStudio: React.FC<{
               downloadSvgString(svg, tool.slug);
               setStatusMessage(`Exported ${tool.slug}.svg`);
             }}
-            className="w-full py-1.5 rounded-lg text-xs font-bold border border-[var(--bun-border)] bg-[#D5EFD8] text-[#171717]"
+            className="w-full py-1.5 rounded-none text-xs font-bold border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)]"
           >
             Download SVG
           </button>
@@ -429,12 +429,12 @@ export const CreativeGeneratorsStudio: React.FC<{
       controls={controls}
     >
       {isSignature ? (
-        <div className="bun-card rounded-2xl p-8 max-w-lg w-full space-y-4">
+        <div className="bun-card rounded-none p-8 max-w-lg w-full space-y-4">
           <div className="text-xs font-bold uppercase text-[var(--bun-text-secondary)]">
             Live Signature Preview
           </div>
           <div
-            className="p-5 rounded-xl bg-white border border-[#242424]"
+            className="p-5 rounded-none bg-white border border-[var(--bun-border)]"
             dangerouslySetInnerHTML={{ __html: signatureHtml }}
           />
           <button
@@ -443,7 +443,7 @@ export const CreativeGeneratorsStudio: React.FC<{
               void navigator.clipboard?.writeText(signatureHtml);
               setStatusMessage('Copied HTML signature!');
             }}
-            className="px-4 py-2 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn"
+            className="px-4 py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
           >
             Copy HTML Snippet
           </button>
@@ -451,7 +451,7 @@ export const CreativeGeneratorsStudio: React.FC<{
       ) : (
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       )}
     </EditorShell>

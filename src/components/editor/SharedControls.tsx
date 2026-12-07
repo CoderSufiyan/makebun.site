@@ -132,7 +132,7 @@ export const CustomGradientControls: React.FC<{
       Custom Gradient Colors
     </label>
     {enabled && (
-      <div className="space-y-2 p-2.5 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30">
+      <div className="space-y-2 p-2.5 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30">
         <div className="grid grid-cols-2 gap-2 text-[11px] font-bold">
           <label className="flex items-center gap-1.5">
             <input type="color" value={color1} onChange={(e) => onChange({ color1: e.target.value })} />
@@ -179,8 +179,8 @@ export const FontAndAlignControls: React.FC<{
             key={a}
             type="button"
             onClick={() => onAlignChange(a)}
-            className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
-              align === a ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+            className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
+              align === a ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
             }`}
           >
             {a}
@@ -205,7 +205,7 @@ export const TemplatePresetsBar: React.FC<{
           key={tpl.label}
           type="button"
           onClick={tpl.apply}
-          className="py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FFE58F] hover:text-[#171717] transition-colors text-left truncate"
+          className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FF4F00] hover:text-white hover:text-[#171717] transition-colors text-left truncate"
           title={tpl.label}
         >
           ✦ {tpl.label}

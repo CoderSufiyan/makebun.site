@@ -170,7 +170,7 @@ export const CarouselSplitterTool: React.FC<{
               key={a}
               type="button"
               onClick={() => setAspect(a)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 aspect === a
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -198,7 +198,7 @@ export const CarouselSplitterTool: React.FC<{
             setAppliedBrand(kit);
             setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
           }}
-          className="mt-2 w-full py-2 px-3 rounded-lg text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+          className="mt-2 w-full py-2 px-3 rounded-none text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
         >
           ✦ Apply Brand Kit
         </button>
@@ -224,7 +224,7 @@ export const CarouselSplitterTool: React.FC<{
             type="button"
             onClick={() => void handleDownloadSingle(idx)}
             title={`Click to download Slide ${idx + 1}`}
-            className="group relative rounded-xl overflow-hidden border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] bun-shadow-sm hover:-translate-y-0.5 transition-transform"
+            className="group relative rounded-none overflow-hidden border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] bun-shadow-sm hover:-translate-y-0.5 transition-transform"
           >
             <img src={src} alt={`Slide ${idx + 1}`} className="w-full h-auto block" />
             <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--bun-surface)] border border-[var(--bun-border)] opacity-0 group-hover:opacity-100 transition-opacity">

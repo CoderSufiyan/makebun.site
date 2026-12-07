@@ -101,7 +101,7 @@ export const WebcamRecorderTool: React.FC<{
         <button
           type="button"
           onClick={() => setMirror((m) => !m)}
-          className="w-full py-2 px-3 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold flex items-center justify-between mb-2"
+          className="w-full py-2 px-3 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold flex items-center justify-between mb-2"
         >
           <span className="inline-flex items-center gap-1.5">
             <FlipHorizontal className="w-4 h-4" /> Mirror Preview
@@ -113,7 +113,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startCamera()}
-            className="w-full py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn"
+            className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
           >
             Enable Camera
           </button>
@@ -121,7 +121,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={startRecording}
-            className="w-full py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <CircleDot className="w-4 h-4 text-[#DC2626]" />
             Start Recording
@@ -130,7 +130,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={stopRecording}
-            className="w-full py-2.5 rounded-xl bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-none bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <Square className="w-3.5 h-3.5 fill-white" />
             Stop ({elapsedSec}s)
@@ -143,7 +143,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full py-2 rounded-xl bg-[#D5EFD8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2 rounded-none bg-[var(--bun-surface-muted)] text-[var(--bun-text)] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <Download className="w-4 h-4" />
             Download WebM ({formatFileSize(recordedBlob.size)})
@@ -166,7 +166,7 @@ export const WebcamRecorderTool: React.FC<{
         <video
           src={recordedUrl}
           controls
-          className="max-w-full max-h-[70vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
+          className="max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
         />
       ) : cameraActive ? (
         <video
@@ -174,13 +174,13 @@ export const WebcamRecorderTool: React.FC<{
           autoPlay
           muted
           playsInline
-          className={`max-w-full max-h-[70vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black ${
+          className={`max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black ${
             mirror ? '-scale-x-100' : ''
           }`}
         />
       ) : (
-        <div className="bun-card rounded-2xl p-8 text-center max-w-md space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFC5A8] border-[1.5px] border-[#242424] flex items-center justify-center">
+        <div className="bun-card rounded-none p-8 text-center max-w-md space-y-4">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <Camera className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">Webcam Recorder</h2>
@@ -190,7 +190,7 @@ export const WebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startCamera()}
-            className="px-5 py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn"
+            className="px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
           >
             Enable Camera
           </button>
@@ -340,18 +340,18 @@ export const VideoToGifTool: React.FC<{
             setDuration(d);
             setEndTime(Math.min(d, 5));
           }}
-          className="max-w-full max-h-[70vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
+          className="max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
         />
       ) : (
-        <label className="bun-card rounded-2xl p-8 text-center max-w-md space-y-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#DCEBFA] border-[1.5px] border-[#242424] flex items-center justify-center">
+        <label className="bun-card rounded-none p-8 text-center max-w-md space-y-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <Upload className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">{tool.name}</h2>
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Drop or choose an MP4 or WebM clip to convert into an optimized GIF locally.
           </p>
-          <span className="inline-block px-5 py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input

@@ -148,7 +148,7 @@ export const ImagesToPdfTool: React.FC<{
               key={p.id}
               type="button"
               onClick={() => setPageSize(p.id)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 pageSize === p.id
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -184,8 +184,8 @@ export const ImagesToPdfTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-2xl p-6 bun-shadow-md space-y-5">
-        <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
+      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-none p-6 bun-shadow-md space-y-5">
+        <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-none border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
           <Upload className="w-7 h-7" />
           <p className="font-display font-bold text-sm">Drop multiple images to combine into PDF</p>
           <p className="text-xs text-[var(--bun-text-secondary)]">
@@ -208,13 +208,13 @@ export const ImagesToPdfTool: React.FC<{
             {images.map((item, idx) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30"
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={item.previewUrl}
                     alt={item.name}
-                    className="w-10 h-10 rounded-lg object-cover border border-[var(--bun-border)]/40 shrink-0"
+                    className="w-10 h-10 rounded-none object-cover border border-[var(--bun-border)]/40 shrink-0"
                   />
                   <div className="min-w-0">
                     <p className="text-xs font-bold truncate flex items-center gap-1.5">
@@ -230,14 +230,14 @@ export const ImagesToPdfTool: React.FC<{
                   <button
                     type="button"
                     onClick={() => moveImage(idx, -1)}
-                    className="p-1.5 rounded-lg hover:bg-[var(--bun-surface)]"
+                    className="p-1.5 rounded-none hover:bg-[var(--bun-surface)]"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => moveImage(idx, 1)}
-                    className="p-1.5 rounded-lg hover:bg-[var(--bun-surface)]"
+                    className="p-1.5 rounded-none hover:bg-[var(--bun-surface)]"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                   </button>
@@ -247,7 +247,7 @@ export const ImagesToPdfTool: React.FC<{
                       URL.revokeObjectURL(item.previewUrl);
                       setImages((prev) => prev.filter((x) => x.id !== item.id));
                     }}
-                    className="p-1.5 rounded-lg hover:bg-red-100 text-red-600"
+                    className="p-1.5 rounded-none hover:bg-red-100 text-red-600"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

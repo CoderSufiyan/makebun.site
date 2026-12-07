@@ -94,7 +94,7 @@ export const Mockup3DStudio: React.FC<{
     });
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.domElement.className = 'w-full h-full object-contain rounded-xl';
+    renderer.domElement.className = 'w-full h-full object-contain rounded-none';
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
@@ -451,9 +451,9 @@ export const Mockup3DStudio: React.FC<{
               key={d.id}
               type="button"
               onClick={() => setDeviceType(d.id)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 deviceType === d.id
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -467,9 +467,9 @@ export const Mockup3DStudio: React.FC<{
               key={f}
               type="button"
               onClick={() => setDeviceFinish(f)}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 deviceFinish === f
-                  ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -495,7 +495,7 @@ export const Mockup3DStudio: React.FC<{
                 setRotY(cam.y);
                 setRotX(cam.x);
               }}
-              className="py-1 rounded-lg text-[10px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-mint)]"
+              className="py-1 rounded-none text-[10px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-mint)]"
             >
               {cam.label}
             </button>
@@ -515,7 +515,7 @@ export const Mockup3DStudio: React.FC<{
             type="checkbox"
             checked={autoSpin}
             onChange={(e) => setAutoSpin(e.target.checked)}
-            className="accent-[#C9A7F5]"
+            className="accent-[#FF4F00]"
           />
           Auto-orbit animation
         </label>
@@ -528,9 +528,9 @@ export const Mockup3DStudio: React.FC<{
               key={fmt}
               type="button"
               onClick={() => setExportFmt(fmt)}
-              className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                 exportFmt === fmt
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -583,7 +583,7 @@ export const Mockup3DStudio: React.FC<{
               BACKDROP_PRESETS.find((b) => b.id === backdropId)?.previewCss ??
               '#E8DAFA',
           }}
-          className="w-full max-w-3xl aspect-[16/10] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-grab active:cursor-grabbing overflow-hidden"
+          className="w-full max-w-3xl aspect-[16/10] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-grab active:cursor-grabbing overflow-hidden"
         />
       )}
     </EditorShell>

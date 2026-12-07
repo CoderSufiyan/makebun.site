@@ -127,7 +127,7 @@ export const ScreenRecorderTool: React.FC<{
             type="button"
             onClick={() => setIncludeMic((m) => !m)}
             disabled={isRecording}
-            className="w-full py-2 px-3 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold flex items-center justify-between disabled:opacity-50"
+            className="w-full py-2 px-3 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold flex items-center justify-between disabled:opacity-50"
           >
             <span className="inline-flex items-center gap-2">
               {includeMic ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
@@ -140,7 +140,7 @@ export const ScreenRecorderTool: React.FC<{
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
             >
               <CircleDot className="w-4 h-4 text-[#DC2626]" />
               Start Recording
@@ -149,7 +149,7 @@ export const ScreenRecorderTool: React.FC<{
             <button
               type="button"
               onClick={stopRecording}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-none bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
             >
               <Square className="w-3.5 h-3.5 fill-white" />
               Stop ({formatTimer(elapsedSec)})
@@ -166,7 +166,7 @@ export const ScreenRecorderTool: React.FC<{
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full py-2 px-4 rounded-xl bg-[#D5EFD8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
+            className="w-full py-2 px-4 rounded-none bg-[var(--bun-surface-muted)] text-[var(--bun-text)] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-2"
           >
             <Download className="w-4 h-4" />
             Download WebM
@@ -190,11 +190,11 @@ export const ScreenRecorderTool: React.FC<{
           ref={videoRef}
           src={recordedUrl}
           controls
-          className="max-w-full max-h-[70vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
+          className="max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
         />
       ) : (
-        <div className="bun-card rounded-2xl p-8 sm:p-12 text-center max-w-md space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFC5A8] border-[1.5px] border-[#242424] flex items-center justify-center">
+        <div className="bun-card rounded-none p-8 sm:p-12 text-center max-w-md space-y-4">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <CircleDot className={`w-7 h-7 text-[#171717] ${isRecording ? 'animate-pulse text-[#DC2626]' : ''}`} />
           </div>
           <h2 className="font-display font-extrabold text-xl">
@@ -207,7 +207,7 @@ export const ScreenRecorderTool: React.FC<{
             <button
               type="button"
               onClick={() => void startRecording()}
-              className="px-5 py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn"
+              className="px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
             >
               Choose Tab / Window / Screen
             </button>
@@ -215,7 +215,7 @@ export const ScreenRecorderTool: React.FC<{
             <button
               type="button"
               onClick={stopRecording}
-              className="px-5 py-2.5 rounded-xl bg-[#EF4444] text-white text-xs font-extrabold bun-btn"
+              className="px-5 py-2.5 rounded-none bg-[#EF4444] text-white text-xs font-extrabold bun-btn"
             >
               Stop Recording
             </button>

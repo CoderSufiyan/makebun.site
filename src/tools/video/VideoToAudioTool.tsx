@@ -112,7 +112,7 @@ export const VideoToAudioTool: React.FC<{
   const controls = (
     <ControlSection title="Audio Info">
       {audioBlob ? (
-        <div className="p-3 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
+        <div className="p-3 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
           <div className="flex justify-between">
             <span className="text-[var(--bun-text-secondary)]">Duration</span>
             <span className="font-bold">{durationSec.toFixed(1)}s</span>
@@ -146,8 +146,8 @@ export const VideoToAudioTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div className="w-full max-w-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-2xl p-6 bun-shadow-md space-y-4">
-        <label className="flex flex-col items-center justify-center gap-2 p-8 rounded-xl border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
+      <div className="w-full max-w-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-none p-6 bun-shadow-md space-y-4">
+        <label className="flex flex-col items-center justify-center gap-2 p-8 rounded-none border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
           <Upload className="w-7 h-7" />
           <p className="font-display font-bold text-sm">Drop a video to extract audio</p>
           <p className="text-xs text-[var(--bun-text-secondary)]">
@@ -165,7 +165,7 @@ export const VideoToAudioTool: React.FC<{
         </label>
 
         {audioUrl && (
-          <div className="p-4 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 space-y-2">
+          <div className="p-4 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 space-y-2">
             <p className="text-xs font-bold flex items-center gap-1.5">
               <Headphones className="w-4 h-4" />
               {sourceName}.wav

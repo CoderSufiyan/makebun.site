@@ -222,7 +222,7 @@ export const ImageCompressorTool: React.FC<{
   const controls = (
     <>
       <ControlSection title="Compression Results">
-        <div className="p-3 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 space-y-1.5 text-xs">
+        <div className="p-3 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 space-y-1.5 text-xs">
           <div className="flex justify-between">
             <span className="text-[var(--bun-text-secondary)]">Original</span>
             <span className="font-bold">{formatFileSize(originalBytes)}</span>
@@ -252,7 +252,7 @@ export const ImageCompressorTool: React.FC<{
               type="button"
               disabled={isTargeting}
               onClick={() => void applyTargetKb(kb)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] transition-colors ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] transition-colors ${
                 targetKb === kb
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)] text-[var(--bun-text)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30 text-[var(--bun-text-secondary)] hover:border-[var(--bun-border)]'
@@ -352,7 +352,7 @@ export const ImageCompressorTool: React.FC<{
           }}
         />
       ) : showCompare && originalUrl && compressedUrl ? (
-        <div className="relative max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md overflow-hidden select-none">
+        <div className="relative max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md overflow-hidden select-none">
           <img
             src={compressedUrl}
             alt="Compressed"
@@ -378,7 +378,7 @@ export const ImageCompressorTool: React.FC<{
       ) : (
         <canvas
           ref={previewCanvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       )}
     </EditorShell>

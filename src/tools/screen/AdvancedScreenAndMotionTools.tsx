@@ -174,9 +174,9 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
               key={id}
               type="button"
               onClick={() => setPipCorner(id)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 pipCorner === id
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -190,7 +190,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startRecording()}
-            className="w-full py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <CircleDot className="w-4 h-4 text-[#DC2626]" /> Start Screen + Cam
           </button>
@@ -198,7 +198,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={stopRecording}
-            className="w-full py-2.5 rounded-xl bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2.5 rounded-none bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <Square className="w-3.5 h-3.5 fill-white" /> Stop ({elapsedSec}s)
           </button>
@@ -224,21 +224,21 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
         <video
           src={recordedUrl}
           controls
-          className="max-w-full max-h-[70vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
+          className="max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
         />
       ) : (
         <canvas
           ref={previewCanvasRef}
           width={1280}
           height={720}
-          className={`max-w-full max-h-[70vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-[#17161B] ${
+          className={`max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-[#17161B] ${
             isRecording ? 'block' : 'hidden'
           }`}
         />
       )}
       {!isRecording && !recordedUrl && (
-        <div className="bun-card rounded-2xl p-8 text-center max-w-md space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFC5A8] border-[1.5px] border-[#242424] flex items-center justify-center">
+        <div className="bun-card rounded-none p-8 text-center max-w-md space-y-4">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <CircleDot className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">Screen & Webcam Recorder</h2>
@@ -248,7 +248,7 @@ export const ScreenAndWebcamRecorderTool: React.FC<{
           <button
             type="button"
             onClick={() => void startRecording()}
-            className="px-5 py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn"
+            className="px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
           >
             Start Recording
           </button>
@@ -396,7 +396,7 @@ export const RecordingBeautifierTool: React.FC<{
     >
       {videoUrl ? (
         <div
-          className="p-6 rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md max-w-3xl w-full"
+          className="p-6 rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md max-w-3xl w-full"
           style={{
             background:
               BACKDROP_PRESETS.find((b) => b.id === backdropId)?.previewCss ??
@@ -411,15 +411,15 @@ export const RecordingBeautifierTool: React.FC<{
           />
         </div>
       ) : (
-        <label className="bun-card rounded-2xl p-8 text-center max-w-md space-y-4 cursor-pointer">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#FFC5A8] border-[1.5px] border-[#242424] flex items-center justify-center">
+        <label className="bun-card rounded-none p-8 text-center max-w-md space-y-4 cursor-pointer">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[#FF4F00] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <Upload className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">Recording Beautifier</h2>
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Wrap any screen recording in a smooth backdrop, rounded corners, shadow, and manual zoom curve.
           </p>
-          <span className="inline-block px-5 py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input
@@ -766,9 +766,9 @@ export const ProductLaunchVideoMakerTool: React.FC<{
                 setIsPlaying(false);
                 setManualScene(idx);
               }}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 !isPlaying && manualScene === idx
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -779,7 +779,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
         <button
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
-          className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#E8DAFA] text-[#171717] inline-flex items-center justify-center gap-1.5"
+          className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white inline-flex items-center justify-center gap-1.5"
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           {isPlaying ? 'Pause Timeline' : 'Play Full Reel'}
@@ -793,9 +793,9 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               key={t}
               type="button"
               onClick={() => setTheme(t)}
-              className={`py-1 rounded-lg text-[11px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[11px] font-bold capitalize border-[1.5px] ${
                 theme === t
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -809,9 +809,9 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               key={f}
               type="button"
               onClick={() => setFx(f)}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 fx === f
-                  ? 'bg-[#D5EFD8] text-[#171717] border-[#242424]'
+                  ? 'bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -829,40 +829,40 @@ export const ProductLaunchVideoMakerTool: React.FC<{
             value={badgeText}
             onChange={(e) => setBadgeText(e.target.value)}
             placeholder="Intro badge"
-            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
           <input
             type="text"
             value={productName}
             onChange={(e) => setProductName(e.target.value)}
             placeholder="Product name"
-            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
           <input
             type="text"
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
             placeholder="Tagline"
-            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
+            className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
           />
           <div className="grid grid-cols-3 gap-1">
             <input
               type="text"
               value={stat1}
               onChange={(e) => setStat1(e.target.value)}
-              className="px-2 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
+              className="px-2 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
             />
             <input
               type="text"
               value={stat2}
               onChange={(e) => setStat2(e.target.value)}
-              className="px-2 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
+              className="px-2 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
             />
             <input
               type="text"
               value={stat3}
               onChange={(e) => setStat3(e.target.value)}
-              className="px-2 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
+              className="px-2 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-[11px] font-bold"
             />
           </div>
           <input
@@ -870,7 +870,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
             value={ctaText}
             onChange={(e) => setCtaText(e.target.value)}
             placeholder="CTA text"
-            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
         </div>
       </ControlSection>
@@ -882,9 +882,9 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               key={a}
               type="button"
               onClick={() => setAspect(a)}
-              className={`py-1 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1 rounded-none text-[11px] font-bold border-[1.5px] ${
                 aspect === a
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -902,7 +902,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
                 onClick={() => setAccentColor(c)}
                 style={{ backgroundColor: c }}
                 className={`w-6 h-6 rounded-full border-[1.5px] ${
-                  accentColor === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
                 }`}
                 aria-label={c}
               />
@@ -916,9 +916,9 @@ export const ProductLaunchVideoMakerTool: React.FC<{
               key={fmt}
               type="button"
               onClick={() => setExportFmt(fmt)}
-              className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                 exportFmt === fmt
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -944,7 +944,7 @@ export const ProductLaunchVideoMakerTool: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

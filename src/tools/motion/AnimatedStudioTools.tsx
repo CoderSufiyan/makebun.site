@@ -255,7 +255,7 @@ export const AnimatedStudioTools: React.FC<{
             rows={2}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
         </ControlSection>
       ) : (
@@ -298,7 +298,7 @@ export const AnimatedStudioTools: React.FC<{
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] inline-flex items-center justify-center gap-1.5"
+            className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] inline-flex items-center justify-center gap-1.5"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             {isPlaying ? 'Pause Preview' : 'Play Preview'}
@@ -311,7 +311,7 @@ export const AnimatedStudioTools: React.FC<{
           <button
             type="button"
             onClick={handleExportSvg}
-            className="w-full py-2 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#E8DAFA] text-[#171717]"
+            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] text-white"
           >
             Download Vector SVG
           </button>
@@ -322,9 +322,9 @@ export const AnimatedStudioTools: React.FC<{
                 key={fmt}
                 type="button"
                 onClick={() => setExportFmt(fmt)}
-                className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] ${
+                className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                   exportFmt === fmt
-                    ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -349,7 +349,7 @@ export const AnimatedStudioTools: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

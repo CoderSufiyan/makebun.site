@@ -95,9 +95,9 @@ export const ColorBlindnessSimulatorTool: React.FC<{
                   key={opt.id}
                   type="button"
                   onClick={() => setMode(opt.id)}
-                  className={`w-full rounded-lg border px-3 py-2 text-left text-xs font-bold ${
+                  className={`w-full rounded-none border px-3 py-2 text-left text-xs font-bold ${
                     mode === opt.id
-                      ? 'border-[#111111] bg-[#111111] text-white'
+                      ? 'border-[var(--bun-border)] bg-[#111111] text-white'
                       : 'border-[#E4E4E2] bg-white text-[#111111]'
                   }`}
                 >
@@ -120,7 +120,7 @@ export const ColorBlindnessSimulatorTool: React.FC<{
         <div className="flex justify-center">
           <canvas
             ref={canvasRef}
-            className="max-h-[480px] max-w-full rounded-2xl border-2 border-[#111111] bg-white shadow-[4px_4px_0px_0px_#111111]"
+            className="max-h-[480px] max-w-full rounded-none border-2 border-[var(--bun-border)] bg-white "
           />
         </div>
       )}

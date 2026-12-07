@@ -470,7 +470,7 @@ export const LogoMakerTool: React.FC<{
                 setFontMode(p.font);
                 setShowBorder(p.border);
               }}
-              className="py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] hover:bg-[var(--bun-yellow)] transition-colors"
+              className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] hover:bg-[var(--bun-yellow)] transition-colors"
             >
               {p.label}
             </button>
@@ -485,14 +485,14 @@ export const LogoMakerTool: React.FC<{
             value={brandName}
             onChange={(e) => setBrandName(e.target.value)}
             placeholder="Brand name"
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
           <input
             type="text"
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
             placeholder="Optional tagline..."
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-semibold"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-semibold"
           />
           {icon === 'monogram' && (
             <input
@@ -501,7 +501,7 @@ export const LogoMakerTool: React.FC<{
               value={monogram}
               onChange={(e) => setMonogram(e.target.value.toUpperCase())}
               placeholder="2 letters"
-              className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+              className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
             />
           )}
         </div>
@@ -514,7 +514,7 @@ export const LogoMakerTool: React.FC<{
               key={opt.id}
               type="button"
               onClick={() => setIcon(opt.id)}
-              className={`py-1.5 rounded-lg text-[10px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[10px] font-bold border-[1.5px] ${
                 icon === opt.id
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -530,7 +530,7 @@ export const LogoMakerTool: React.FC<{
               key={s}
               type="button"
               onClick={() => setShape(s)}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 shape === s
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -546,7 +546,7 @@ export const LogoMakerTool: React.FC<{
               key={f}
               type="button"
               onClick={() => setFillMode(f)}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 fillMode === f
                   ? 'bg-[var(--bun-lavender)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -572,7 +572,7 @@ export const LogoMakerTool: React.FC<{
               key={l.id}
               type="button"
               onClick={() => setLayout(l.id)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 layout === l.id
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -591,7 +591,7 @@ export const LogoMakerTool: React.FC<{
                 setBgMode(b);
                 setTextColor(b === 'dark' ? '#F8FAFC' : '#0F172A');
               }}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 bgMode === b
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -631,7 +631,7 @@ export const LogoMakerTool: React.FC<{
               downloadSvgString(buildSvgString(), `${brandName || 'logo'}-makebun`);
               setStatusMessage('Downloaded vector SVG');
             }}
-            className="w-full py-2 rounded-xl text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[#D5EFD8] text-[#171717]"
+            className="w-full py-2 rounded-none text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)]"
           >
             Download Vector SVG
           </button>
@@ -642,7 +642,7 @@ export const LogoMakerTool: React.FC<{
               setCopiedSvg(true);
               setTimeout(() => setCopiedSvg(false), 1400);
             }}
-            className="w-full py-1.5 rounded-xl text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] inline-flex items-center justify-center gap-1.5"
+            className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] inline-flex items-center justify-center gap-1.5"
           >
             {copiedSvg ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             {copiedSvg ? 'Copied SVG!' : 'Copy SVG Code'}
@@ -650,7 +650,7 @@ export const LogoMakerTool: React.FC<{
           <button
             type="button"
             onClick={handleSaveToBrandKit}
-            className="w-full py-2 rounded-xl text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2 rounded-none text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] inline-flex items-center justify-center gap-1.5"
           >
             {savedKit ? <Check className="w-3.5 h-3.5" /> : <Palette className="w-3.5 h-3.5" />}
             {savedKit ? 'Saved to Brand Kit!' : 'Save to Global Brand Kit'}
@@ -670,7 +670,7 @@ export const LogoMakerTool: React.FC<{
       controls={controls}
     >
       <div
-        className="rounded-2xl p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
+        className="rounded-none p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
         style={
           bgMode === 'transparent'
             ? {
@@ -682,7 +682,7 @@ export const LogoMakerTool: React.FC<{
       >
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl object-contain"
+          className="max-w-full max-h-[72vh] rounded-none object-contain"
         />
       </div>
     </EditorShell>

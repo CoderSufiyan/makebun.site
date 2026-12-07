@@ -212,7 +212,7 @@ export const ChartStudioTool: React.FC<{
           type="text"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+          className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
         />
       </ControlSection>
       <ControlSection title="Data (Label, Value)">
@@ -220,7 +220,7 @@ export const ChartStudioTool: React.FC<{
           rows={6}
           value={csvText}
           onChange={(e) => setCsvText(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
+          className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
         />
       </ControlSection>
       <ControlSection title="Chart Style">
@@ -231,8 +231,8 @@ export const ChartStudioTool: React.FC<{
                 key={t}
                 type="button"
                 onClick={() => setChartType(t)}
-                className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
-                  chartType === t ? 'bg-[#FFE58F] text-[#171717] border-[#242424]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
+                className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
+                  chartType === t ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]' : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
                 {t}
@@ -245,7 +245,7 @@ export const ChartStudioTool: React.FC<{
               type="checkbox"
               checked={isDonut}
               onChange={(e) => setIsDonut(e.target.checked)}
-              className="accent-[#C9A7F5]"
+              className="accent-[#FF4F00]"
             />
             Donut cutout
           </label>
@@ -253,12 +253,12 @@ export const ChartStudioTool: React.FC<{
         <div className="space-y-1.5">
           {!isPie && (
             <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="accent-[#C9A7F5]" />
+              <input type="checkbox" checked={showGrid} onChange={(e) => setShowGrid(e.target.checked)} className="accent-[#FF4F00]" />
               Show gridlines
             </label>
           )}
           <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-            <input type="checkbox" checked={darkTheme} onChange={(e) => setDarkTheme(e.target.checked)} className="accent-[#C9A7F5]" />
+            <input type="checkbox" checked={darkTheme} onChange={(e) => setDarkTheme(e.target.checked)} className="accent-[#FF4F00]" />
             Dark chart theme
           </label>
         </div>
@@ -277,7 +277,7 @@ export const ChartStudioTool: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );
@@ -365,9 +365,9 @@ export const DigitalWhiteboardTool: React.FC<{
               key={m}
               type="button"
               onClick={() => setMode(m)}
-              className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                 mode === m
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -385,7 +385,7 @@ export const DigitalWhiteboardTool: React.FC<{
               onClick={() => setColor(c)}
               style={{ backgroundColor: c }}
               className={`w-7 h-7 rounded-full border-[1.5px] ${
-                color === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                color === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
               }`}
               aria-label={c}
             />
@@ -398,7 +398,7 @@ export const DigitalWhiteboardTool: React.FC<{
             setStrokes([]);
             setRedoStack([]);
           }}
-          className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
+          className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
         >
           Clear Board
         </button>
@@ -452,7 +452,7 @@ export const DigitalWhiteboardTool: React.FC<{
           }
           setCurrentStroke(null);
         }}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none bg-white object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none bg-white object-contain"
       />
     </EditorShell>
   );
@@ -600,7 +600,7 @@ export const ImageEffectsStudio: React.FC<{
               void navigator.clipboard?.writeText(asciiText);
               setStatusMessage('Copied ASCII art to clipboard!');
             }}
-            className="w-full py-2 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn"
+            className="w-full py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn"
           >
             Copy ASCII Text
           </button>
@@ -628,13 +628,13 @@ export const ImageEffectsStudio: React.FC<{
           onUseSample={() => setSource(createSampleScreenshotCanvas())}
         />
       ) : isAscii ? (
-        <pre className="bun-card rounded-2xl p-4 text-[9px] sm:text-[11px] leading-[1.05] font-mono overflow-auto max-w-full max-h-[72vh] bg-[#17161B] text-[#FFE58F]">
+        <pre className="bun-card rounded-none p-4 text-[9px] sm:text-[11px] leading-[1.05] font-mono overflow-auto max-w-full max-h-[72vh] bg-[#17161B] text-[#FFE58F]">
           {asciiText}
         </pre>
       ) : (
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       )}
     </EditorShell>

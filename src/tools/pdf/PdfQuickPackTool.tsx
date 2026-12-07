@@ -321,7 +321,7 @@ export const PdfQuickPackTool: React.FC<{
                 key={item.id}
                 type="button"
                 onClick={() => setMode(item.id)}
-                className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold border-[1.5px] ${
+                className={`flex items-center justify-center gap-1.5 py-2 rounded-none text-xs font-bold border-[1.5px] ${
                   mode === item.id
                     ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                     : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30 text-[var(--bun-text-secondary)]'
@@ -342,7 +342,7 @@ export const PdfQuickPackTool: React.FC<{
             value={pageRangeInput}
             onChange={(e) => setPageRangeInput(e.target.value)}
             placeholder="e.g. 1-3, 5"
-            className="w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
+            className="w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
           />
           <p className="text-[11px] text-[var(--bun-text-secondary)] mt-1">
             Total pages: {pdfs[0].pageCount}. Or burst every page into a ZIP:
@@ -351,7 +351,7 @@ export const PdfQuickPackTool: React.FC<{
             type="button"
             disabled={isProcessing}
             onClick={() => void handleSplitAllToZip()}
-            className="mt-2 w-full py-2 rounded-xl bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-mint)] transition-colors"
+            className="mt-2 w-full py-2 rounded-none bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-mint)] transition-colors"
           >
             Extract All {pdfs[0].pageCount} Pages (.zip)
           </button>
@@ -401,7 +401,7 @@ export const PdfQuickPackTool: React.FC<{
                   key={pos}
                   type="button"
                   onClick={() => setSignPosition(pos)}
-                  className={`py-1.5 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+                  className={`py-1.5 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                     signPosition === pos
                       ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                       : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -437,8 +437,8 @@ export const PdfQuickPackTool: React.FC<{
       statusMessage={statusMessage}
       controls={controls}
     >
-      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-2xl p-6 bun-shadow-md space-y-5">
-        <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-xl border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
+      <div className="w-full max-w-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] rounded-none p-6 bun-shadow-md space-y-5">
+        <label className="flex flex-col items-center justify-center gap-2 p-6 rounded-none border-2 border-dashed border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] cursor-pointer hover:border-[var(--bun-border)] transition-colors text-center">
           <Upload className="w-7 h-7 text-[var(--bun-text)]" />
           <p className="font-display font-bold text-sm">
             {mode === 'merge' ? 'Drop multiple PDFs to merge' : 'Drop a PDF file here'}
@@ -466,7 +466,7 @@ export const PdfQuickPackTool: React.FC<{
             {pdfs.map((item, idx) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30"
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <FileText className="w-4 h-4 shrink-0 text-[var(--bun-text)]" />
@@ -483,7 +483,7 @@ export const PdfQuickPackTool: React.FC<{
                       <button
                         type="button"
                         onClick={() => movePdf(idx, -1)}
-                        className="p-1.5 rounded-lg hover:bg-[var(--bun-surface)]"
+                        className="p-1.5 rounded-none hover:bg-[var(--bun-surface)]"
                         title="Move up"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
@@ -491,7 +491,7 @@ export const PdfQuickPackTool: React.FC<{
                       <button
                         type="button"
                         onClick={() => movePdf(idx, 1)}
-                        className="p-1.5 rounded-lg hover:bg-[var(--bun-surface)]"
+                        className="p-1.5 rounded-none hover:bg-[var(--bun-surface)]"
                         title="Move down"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
@@ -501,7 +501,7 @@ export const PdfQuickPackTool: React.FC<{
                   <button
                     type="button"
                     onClick={() => setPdfs((prev) => prev.filter((p) => p.id !== item.id))}
-                    className="p-1.5 rounded-lg hover:bg-red-100 text-red-600"
+                    className="p-1.5 rounded-none hover:bg-red-100 text-red-600"
                     title="Remove"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -534,14 +534,14 @@ export const PdfQuickPackTool: React.FC<{
               onPointerMove={handleSigPointerMove}
               onPointerUp={handleSigPointerUp}
               onPointerLeave={handleSigPointerUp}
-              className="w-full h-32 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-white cursor-crosshair touch-none"
+              className="w-full h-32 rounded-none border-[1.5px] border-[var(--bun-border)] bg-white cursor-crosshair touch-none"
             />
             <input
               type="text"
               value={typedSig}
               onChange={(e) => renderTypedSignature(e.target.value)}
               placeholder="Or type your name for an instant cursive signature..."
-              className="w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
+              className="w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
             />
           </div>
         )}

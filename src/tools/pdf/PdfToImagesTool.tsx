@@ -127,7 +127,7 @@ export const PdfToImagesTool: React.FC<{
               key={fmt}
               type="button"
               onClick={() => setFormat(fmt)}
-              className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                 format === fmt
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -145,7 +145,7 @@ export const PdfToImagesTool: React.FC<{
               key={s}
               type="button"
               onClick={() => setScale(s)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 scale === s
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -191,7 +191,7 @@ export const PdfToImagesTool: React.FC<{
               type="button"
               onClick={() => void handleDownloadSingle(p)}
               title={`Click to download Page ${p.pageNum}`}
-              className="group relative rounded-xl overflow-hidden border-[1.5px] border-[var(--bun-border)] bg-white bun-shadow-sm hover:-translate-y-0.5 transition-transform"
+              className="group relative rounded-none overflow-hidden border-[1.5px] border-[var(--bun-border)] bg-white bun-shadow-sm hover:-translate-y-0.5 transition-transform"
             >
               <img src={p.dataUrl} alt={`Page ${p.pageNum}`} className="w-full h-auto block" />
               <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--bun-yellow)] text-[#171717] border border-[var(--bun-border)]">

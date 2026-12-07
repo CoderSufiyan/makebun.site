@@ -135,7 +135,7 @@ export const PdfWatermarkTool: React.FC<{
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="CONFIDENTIAL"
-              className="w-full rounded-lg border border-[#E4E4E2] bg-white px-3 py-2 text-xs font-bold text-[#111111]"
+              className="w-full rounded-none border border-[#E4E4E2] bg-white px-3 py-2 text-xs font-bold text-[#111111]"
             />
             <div className="mt-2 flex flex-wrap gap-1.5">
               {['CONFIDENTIAL', 'DRAFT', 'INTERNAL USE', 'COPY'].map((preset) => (
@@ -143,7 +143,7 @@ export const PdfWatermarkTool: React.FC<{
                   key={preset}
                   type="button"
                   onClick={() => setText(preset)}
-                  className="rounded border border-[#E4E4E2] bg-[#FAFAFA] px-2 py-1 text-[10px] font-bold hover:border-[#111111]"
+                  className="rounded border border-[#E4E4E2] bg-[#FAFAFA] px-2 py-1 text-[10px] font-bold hover:border-[var(--bun-border)]"
                 >
                   {preset}
                 </button>
@@ -191,9 +191,9 @@ export const PdfWatermarkTool: React.FC<{
                   key={c.label}
                   type="button"
                   onClick={() => setColorIdx(i)}
-                  className={`flex-1 rounded-lg border py-1.5 text-[11px] font-bold ${
+                  className={`flex-1 rounded-none border py-1.5 text-[11px] font-bold ${
                     colorIdx === i
-                      ? 'border-[#111111] bg-[#111111] text-white'
+                      ? 'border-[var(--bun-border)] bg-[#111111] text-white'
                       : 'border-[#E4E4E2] bg-white text-[#111111]'
                   }`}
                 >
@@ -217,7 +217,7 @@ export const PdfWatermarkTool: React.FC<{
           <div className="text-xs font-semibold text-[#52525B]">
             Page 1 Preview ({pageCount} total pages)
           </div>
-          <div className="relative max-w-lg overflow-hidden rounded-xl border-2 border-[#111111] bg-white shadow-[4px_4px_0px_0px_#111111]">
+          <div className="relative max-w-lg overflow-hidden rounded-none border-2 border-[var(--bun-border)] bg-white ">
             {previewUrl && <img src={previewUrl} alt="PDF Page 1" className="block w-full" />}
             <div
               className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"

@@ -30,11 +30,11 @@ export const ContactModal: React.FC<{
         role="dialog"
         aria-modal="true"
         aria-label="Contact Makebun"
-        className="relative w-full sm:max-w-lg bun-card rounded-t-3xl sm:rounded-2xl bg-[var(--bun-hero-bg)] text-[var(--bun-hero-text)] p-5 sm:p-6 z-10 space-y-5"
+        className="relative w-full sm:max-w-lg bun-card rounded-none sm:rounded-none bg-[var(--bun-hero-bg)] text-[var(--bun-hero-text)] p-5 sm:p-6 z-10 space-y-5"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FFE58F] text-[#171717] border border-[#242424] text-[11px] font-bold">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF4F00] text-white border border-[var(--bun-border)] text-[11px] font-bold">
               <Sparkles className="w-3 h-3" />
               Say hello
             </div>
@@ -51,7 +51,7 @@ export const ContactModal: React.FC<{
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-[var(--bun-text)] hover:bg-[var(--bun-surface-muted)]"
+              className="p-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-[var(--bun-text)] hover:bg-[var(--bun-surface-muted)]"
               aria-label="Close contact dialog"
             >
               <X className="w-4 h-4" />
@@ -61,14 +61,14 @@ export const ContactModal: React.FC<{
 
         <div className="space-y-2.5">
           {/* X DM Card */}
-          <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[var(--bun-surface)] text-[var(--bun-text)] border-[1.5px] border-[var(--bun-border)]">
+          <div className="flex items-center justify-between gap-2 p-3 rounded-none bg-[var(--bun-surface)] text-[var(--bun-text)] border-[1.5px] border-[var(--bun-border)]">
             <a
               href={X_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 flex items-center gap-3 min-w-0 group"
             >
-              <span className="w-10 h-10 rounded-xl bg-[#FFC5A8] text-[#171717] border border-[#242424] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-none bg-[#FF4F00] text-white border border-[var(--bun-border)] flex items-center justify-center shrink-0">
                 <MessageCircle className="w-5 h-5" />
               </span>
               <div className="min-w-0">
@@ -84,7 +84,7 @@ export const ContactModal: React.FC<{
             <button
               type="button"
               onClick={() => handleCopy(`@${X_HANDLE}`, 'x')}
-              className="p-2 rounded-xl border border-[var(--bun-border)]/40 hover:bg-[var(--bun-surface-muted)] shrink-0"
+              className="p-2 rounded-none border border-[var(--bun-border)]/40 hover:bg-[var(--bun-surface-muted)] shrink-0"
               title="Copy X handle"
               aria-label="Copy X handle"
             >
@@ -97,12 +97,12 @@ export const ContactModal: React.FC<{
           </div>
 
           {/* Email Card */}
-          <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-[var(--bun-surface)] text-[var(--bun-text)] border-[1.5px] border-[var(--bun-border)]">
+          <div className="flex items-center justify-between gap-2 p-3 rounded-none bg-[var(--bun-surface)] text-[var(--bun-text)] border-[1.5px] border-[var(--bun-border)]">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="flex-1 flex items-center gap-3 min-w-0 group"
             >
-              <span className="w-10 h-10 rounded-xl bg-[#FFE58F] text-[#171717] border border-[#242424] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-none bg-[#FF4F00] text-white border border-[var(--bun-border)] flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" />
               </span>
               <div className="min-w-0">
@@ -117,7 +117,7 @@ export const ContactModal: React.FC<{
             <button
               type="button"
               onClick={() => handleCopy(CONTACT_EMAIL, 'email')}
-              className="p-2 rounded-xl border border-[var(--bun-border)]/40 hover:bg-[var(--bun-surface-muted)] shrink-0"
+              className="p-2 rounded-none border border-[var(--bun-border)]/40 hover:bg-[var(--bun-surface-muted)] shrink-0"
               title="Copy email address"
               aria-label="Copy email address"
             >

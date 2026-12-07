@@ -124,24 +124,24 @@ export const CodeScreenshotTool: React.FC<{
               type="text"
               value={filename}
               onChange={(e) => setFilename(e.target.value)}
-              className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
+              className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
             />
             <textarea
               rows={7}
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
+              className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
             />
           </ControlSection>
           <ControlSection title="Backdrop & Theme">
             <BackdropPicker value={backdropId} onChange={setBackdropId} />
             <div className="pt-2 space-y-1.5">
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" checked={darkWindow} onChange={(e) => setDarkWindow(e.target.checked)} className="accent-[#C9A7F5]" />
+                <input type="checkbox" checked={darkWindow} onChange={(e) => setDarkWindow(e.target.checked)} className="accent-[#FF4F00]" />
                 Dark editor window
               </label>
               <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-                <input type="checkbox" checked={showLineNums} onChange={(e) => setShowLineNums(e.target.checked)} className="accent-[#C9A7F5]" />
+                <input type="checkbox" checked={showLineNums} onChange={(e) => setShowLineNums(e.target.checked)} className="accent-[#FF4F00]" />
                 Line numbers
               </label>
               <RangeControl label="Font Size" value={fontSize} min={14} max={32} unit="px" onChange={setFontSize} />
@@ -152,7 +152,7 @@ export const CodeScreenshotTool: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );
@@ -199,13 +199,13 @@ export const InteractiveHtmlDemoTool: React.FC<{
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+              className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
             />
           </ControlSection>
           <ControlSection title={`Steps (${steps.length})`}>
             <div className="space-y-2">
               {steps.map((s, idx) => (
-                <div key={idx} className="p-2 rounded-lg border border-[var(--bun-border)]/40 bg-[var(--bun-bg)] space-y-1">
+                <div key={idx} className="p-2 rounded-none border border-[var(--bun-border)]/40 bg-[var(--bun-bg)] space-y-1">
                   <input
                     type="text"
                     value={s.title}
@@ -229,7 +229,7 @@ export const InteractiveHtmlDemoTool: React.FC<{
                 onClick={() =>
                   setSteps((p) => [...p, { title: `${p.length + 1}. New Step`, desc: 'Describe this step.' }])
                 }
-                className="w-full py-1.5 rounded-lg bg-[#D5EFD8] text-[#171717] border border-[#242424] text-xs font-bold inline-flex items-center justify-center gap-1"
+                className="w-full py-1.5 rounded-none bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border border-[var(--bun-border)] text-xs font-bold inline-flex items-center justify-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Step
               </button>
@@ -238,11 +238,11 @@ export const InteractiveHtmlDemoTool: React.FC<{
         </>
       }
     >
-      <div className="bun-card rounded-2xl p-6 sm:p-8 max-w-lg w-full space-y-4">
+      <div className="bun-card rounded-none p-6 sm:p-8 max-w-lg w-full space-y-4">
         <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--bun-text-secondary)]">
           Interactive Preview · {title}
         </div>
-        <div className="p-5 rounded-xl bg-[#E8DAFA] text-[#171717] border-[1.5px] border-[#242424] space-y-2">
+        <div className="p-5 rounded-none bg-[#FF4F00] text-white border-[1.5px] border-[var(--bun-border)] space-y-2">
           <h3 className="font-display font-extrabold text-xl">{steps[activeStep]?.title}</h3>
           <p className="text-sm">{steps[activeStep]?.desc}</p>
         </div>
@@ -250,7 +250,7 @@ export const InteractiveHtmlDemoTool: React.FC<{
           <button
             type="button"
             onClick={() => setActiveStep((i) => Math.max(0, i - 1))}
-            className="px-4 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold"
+            className="px-4 py-1.5 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold"
           >
             Previous
           </button>
@@ -260,7 +260,7 @@ export const InteractiveHtmlDemoTool: React.FC<{
           <button
             type="button"
             onClick={() => setActiveStep((i) => Math.min(steps.length - 1, i + 1))}
-            className="px-4 py-1.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-bold bun-btn"
+            className="px-4 py-1.5 rounded-none bg-[#FF4F00] text-white text-xs font-bold bun-btn"
           >
             Next
           </button>
@@ -311,7 +311,7 @@ export const TeleprompterTool: React.FC<{
               rows={6}
               value={script}
               onChange={(e) => setScript(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
+              className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs"
             />
           </ControlSection>
           <ControlSection title="Playback">
@@ -319,7 +319,7 @@ export const TeleprompterTool: React.FC<{
               <button
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
-                className="flex-1 py-2 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
               >
                 {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 {playing ? 'Pause' : 'Start Scroll'}
@@ -330,7 +330,7 @@ export const TeleprompterTool: React.FC<{
                   setPlaying(false);
                   setScrollY(0);
                 }}
-                className="p-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
+                className="p-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
                 aria-label="Reset scroll"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -341,7 +341,7 @@ export const TeleprompterTool: React.FC<{
             <button
               type="button"
               onClick={() => setMirror((m) => !m)}
-              className="w-full py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+              className="w-full py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold inline-flex items-center justify-center gap-1.5"
             >
               <FlipHorizontal className="w-3.5 h-3.5" /> {mirror ? 'Unmirror' : 'Mirror Text'}
             </button>
@@ -349,8 +349,8 @@ export const TeleprompterTool: React.FC<{
         </>
       }
     >
-      <div className="w-full max-w-3xl h-[68vh] rounded-2xl bg-[#141318] text-[#F7F4ED] border-[2px] border-[#242424] bun-shadow-md p-8 overflow-hidden relative">
-        <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-[#FFE58F]/35 pointer-events-none" />
+      <div className="w-full max-w-3xl h-[68vh] rounded-none bg-[#141318] text-[#F7F4ED] border-[2px] border-[var(--bun-border)] bun-shadow-md p-8 overflow-hidden relative">
+        <div className="absolute left-0 right-0 top-1/2 h-0.5 bg-[#FF4F00]/35 pointer-events-none" />
         <div
           style={{
             transform: `translateY(${120 - scrollY}px) ${mirror ? 'scaleX(-1)' : ''}`,
@@ -568,7 +568,7 @@ export const DiagramAndNotesStudio: React.FC<{
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+              className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
             />
           </ControlSection>
           <ControlSection title="Items (one per line)">
@@ -576,7 +576,7 @@ export const DiagramAndNotesStudio: React.FC<{
               rows={6}
               value={itemsText}
               onChange={(e) => setItemsText(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
+              className="w-full px-2.5 py-1.5 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-mono"
             />
           </ControlSection>
         </>
@@ -584,7 +584,7 @@ export const DiagramAndNotesStudio: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

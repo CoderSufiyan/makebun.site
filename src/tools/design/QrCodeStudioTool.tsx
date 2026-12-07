@@ -130,7 +130,7 @@ export const QrCodeStudioTool: React.FC<{
           <button
             type="button"
             onClick={() => setTab('generate')}
-            className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold border-[1.5px] ${
+            className={`flex items-center justify-center gap-1.5 py-2 rounded-none text-xs font-bold border-[1.5px] ${
               tab === 'generate'
                 ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                 : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -142,7 +142,7 @@ export const QrCodeStudioTool: React.FC<{
           <button
             type="button"
             onClick={() => setTab('scan')}
-            className={`flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold border-[1.5px] ${
+            className={`flex items-center justify-center gap-1.5 py-2 rounded-none text-xs font-bold border-[1.5px] ${
               tab === 'scan'
                 ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                 : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -162,14 +162,14 @@ export const QrCodeStudioTool: React.FC<{
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder="https://your-site.com"
-              className="w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
+              className="w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
             />
             <input
               type="text"
               value={centerText}
               onChange={(e) => setCenterText(e.target.value)}
               placeholder="Optional center label (e.g. BUN)"
-              className="mt-2 w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
+              className="mt-2 w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] text-xs font-semibold"
             />
           </ControlSection>
           <ControlSection title="Colors & Size">
@@ -180,7 +180,7 @@ export const QrCodeStudioTool: React.FC<{
                   type="color"
                   value={fgColor}
                   onChange={(e) => setFgColor(e.target.value)}
-                  className="w-full h-8 rounded-lg border border-[var(--bun-border)] cursor-pointer"
+                  className="w-full h-8 rounded-none border border-[var(--bun-border)] cursor-pointer"
                 />
               </label>
               <label className="font-semibold">
@@ -189,7 +189,7 @@ export const QrCodeStudioTool: React.FC<{
                   type="color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="w-full h-8 rounded-lg border border-[var(--bun-border)] cursor-pointer"
+                  className="w-full h-8 rounded-none border border-[var(--bun-border)] cursor-pointer"
                 />
               </label>
             </div>
@@ -206,7 +206,7 @@ export const QrCodeStudioTool: React.FC<{
             <button
               type="button"
               onClick={() => void handleExportSvg()}
-              className="mt-2 w-full py-2 rounded-xl bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-mint)] transition-colors"
+              className="mt-2 w-full py-2 rounded-none bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-mint)] transition-colors"
             >
               Download Vector SVG
             </button>
@@ -228,17 +228,17 @@ export const QrCodeStudioTool: React.FC<{
       controls={controls}
     >
       {tab === 'generate' ? (
-        <div className="p-6 rounded-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] bun-shadow-md">
-          <canvas ref={canvasRef} className="max-w-[320px] w-full h-auto rounded-xl" />
+        <div className="p-6 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] bun-shadow-md">
+          <canvas ref={canvasRef} className="max-w-[320px] w-full h-auto rounded-none" />
         </div>
       ) : (
-        <div className="w-full max-w-lg p-6 rounded-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] bun-shadow-md space-y-4 text-center">
+        <div className="w-full max-w-lg p-6 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] bun-shadow-md space-y-4 text-center">
           <p className="font-display font-bold text-base">Scan a QR Code Image</p>
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Use the Upload button above to drop a screenshot or photo containing a QR code.
           </p>
           {scannedText && (
-            <div className="p-3 rounded-xl bg-[var(--bun-mint)] border border-[var(--bun-border)] text-xs font-bold break-all">
+            <div className="p-3 rounded-none bg-[var(--bun-mint)] border border-[var(--bun-border)] text-xs font-bold break-all">
               {scannedText}
             </div>
           )}

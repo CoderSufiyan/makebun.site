@@ -286,7 +286,7 @@ export const LocalOcrTool: React.FC<{
                 setLang(nextLang);
                 if (sourceFile) void runOcr(sourceFile, nextLang);
               }}
-              className="w-full rounded-xl border border-[#242424] bg-white px-3 py-2 text-xs font-bold text-[#171717]"
+              className="w-full rounded-none border border-[var(--bun-border)] bg-white px-3 py-2 text-xs font-bold text-[#171717]"
             >
               {LANGUAGES.map((l) => (
                 <option key={l.code} value={l.code}>
@@ -306,7 +306,7 @@ export const LocalOcrTool: React.FC<{
                   type="button"
                   disabled={activePage === 0}
                   onClick={() => setActivePage((p) => Math.max(0, p - 1))}
-                  className="rounded-lg border border-[#242424] bg-white px-2.5 py-1 disabled:opacity-40"
+                  className="rounded-none border border-[var(--bun-border)] bg-white px-2.5 py-1 disabled:opacity-40"
                 >
                   Prev
                 </button>
@@ -317,7 +317,7 @@ export const LocalOcrTool: React.FC<{
                   type="button"
                   disabled={activePage >= pages.length - 1}
                   onClick={() => setActivePage((p) => Math.min(pages.length - 1, p + 1))}
-                  className="rounded-lg border border-[#242424] bg-white px-2.5 py-1 disabled:opacity-40"
+                  className="rounded-none border border-[var(--bun-border)] bg-white px-2.5 py-1 disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -332,7 +332,7 @@ export const LocalOcrTool: React.FC<{
                   type="button"
                   onClick={() => void handleCopyText()}
                   disabled={!combinedText.trim()}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-[#242424] bg-[#FFE58F] px-3 py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] px-3 py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Copied All Text!' : 'Copy Extracted Text'}
@@ -341,7 +341,7 @@ export const LocalOcrTool: React.FC<{
                   type="button"
                   onClick={handleDownloadTxt}
                   disabled={!combinedText.trim()}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border-[1.5px] border-[#242424] bg-white px-3 py-2 text-xs font-extrabold text-[#171717] hover:bg-[#F4F4F5] disabled:opacity-40"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-white px-3 py-2 text-xs font-extrabold text-[#171717] hover:bg-[#F4F4F5] disabled:opacity-40"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   Download .TXT
@@ -360,8 +360,8 @@ export const LocalOcrTool: React.FC<{
           onFileSelect={(file) => void runOcr(file, lang)}
         />
       ) : isRunning ? (
-        <div className="mx-auto max-w-lg rounded-2xl border-2 border-[#242424] bg-white p-6 text-center shadow-[4px_4px_0px_0px_#242424] space-y-4">
-          <div className="mx-auto w-12 h-12 rounded-2xl bg-[#C9A7F5] border-2 border-[#242424] flex items-center justify-center">
+        <div className="mx-auto max-w-lg rounded-none border-2 border-[var(--bun-border)] bg-white p-6 text-center  space-y-4">
+          <div className="mx-auto w-12 h-12 rounded-none bg-[#FF4F00] border-2 border-[var(--bun-border)] flex items-center justify-center">
             <ScanText className="w-6 h-6 text-[#171717] animate-pulse" />
           </div>
           <div className="space-y-1">
@@ -370,7 +370,7 @@ export const LocalOcrTool: React.FC<{
             </h3>
             <p className="text-xs font-medium text-[#52525B]">{statusMessage}</p>
           </div>
-          <div className="h-3 w-full overflow-hidden rounded-full border border-[#242424] bg-[#F4F4F5]">
+          <div className="h-3 w-full overflow-hidden rounded-full border border-[var(--bun-border)] bg-[#F4F4F5]">
             <div
               className="h-full bg-[#A7F3D0] transition-all duration-200"
               style={{ width: `${Math.max(6, progress)}%` }}
@@ -381,7 +381,7 @@ export const LocalOcrTool: React.FC<{
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
           {currentPage && (
-            <div className="rounded-2xl border-2 border-[#242424] bg-white overflow-hidden shadow-[4px_4px_0px_0px_#242424]">
+            <div className="rounded-none border-2 border-[var(--bun-border)] bg-white overflow-hidden ">
               <div className="px-3 py-2 border-b border-[#E4E4E7] bg-[#FAFAFA] flex items-center justify-between text-xs font-bold text-[#171717]">
                 <span>Source Page {currentPage.pageNum}</span>
                 <span className="text-[#71717A]">{currentPage.words.length} words detected</span>
@@ -394,13 +394,13 @@ export const LocalOcrTool: React.FC<{
             </div>
           )}
 
-          <div className="rounded-2xl border-2 border-[#242424] bg-white overflow-hidden shadow-[4px_4px_0px_0px_#242424] flex flex-col">
+          <div className="rounded-none border-2 border-[var(--bun-border)] bg-white overflow-hidden  flex flex-col">
             <div className="px-3 py-2 border-b border-[#E4E4E7] bg-[#FAFAFA] flex items-center justify-between text-xs font-bold text-[#171717]">
               <span>Extracted Text ({pages.length > 1 ? `Page ${activePage + 1}` : 'Full Document'})</span>
               <button
                 type="button"
                 onClick={() => void handleCopyText()}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#242424] bg-[#FFE58F] px-2 py-0.5 text-[11px] font-extrabold"
+                className="inline-flex items-center gap-1 rounded-none border border-[var(--bun-border)] bg-[#FF4F00] px-2 py-0.5 text-[11px] font-extrabold"
               >
                 {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                 {copied ? 'Copied' : 'Copy All'}

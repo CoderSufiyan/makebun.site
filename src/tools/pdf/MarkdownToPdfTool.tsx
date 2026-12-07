@@ -143,9 +143,9 @@ export const MarkdownToPdfTool: React.FC<{
                   key={sz}
                   type="button"
                   onClick={() => setPageSize(sz)}
-                  className={`flex-1 rounded-lg border py-1.5 text-xs font-bold uppercase ${
+                  className={`flex-1 rounded-none border py-1.5 text-xs font-bold uppercase ${
                     pageSize === sz
-                      ? 'border-[#111111] bg-[#111111] text-white'
+                      ? 'border-[var(--bun-border)] bg-[#111111] text-white'
                       : 'border-[#E4E4E2] bg-white text-[#111111]'
                   }`}
                 >
@@ -173,9 +173,9 @@ export const MarkdownToPdfTool: React.FC<{
           value={markdown}
           onChange={(e) => setMarkdown(e.target.value)}
           placeholder="# Heading..."
-          className="w-full rounded-xl border-2 border-[#111111] bg-white p-4 font-mono text-xs leading-relaxed text-[#111111]"
+          className="w-full rounded-none border-2 border-[var(--bun-border)] bg-white p-4 font-mono text-xs leading-relaxed text-[#111111]"
         />
-        <div className="rounded-xl border-2 border-[#111111] bg-white p-6 shadow-[4px_4px_0px_0px_#111111] space-y-2.5 text-xs text-[#111111]">
+        <div className="rounded-none border-2 border-[var(--bun-border)] bg-white p-6  space-y-2.5 text-xs text-[#111111]">
           {markdown.split('\n').map((line, idx) => {
             if (!line.trim()) return <div key={idx} className="h-2" />;
             if (line.startsWith('# '))
@@ -206,7 +206,7 @@ export const MarkdownToPdfTool: React.FC<{
               return (
                 <blockquote
                   key={idx}
-                  className="border-l-4 border-[#FFDE00] pl-3 italic text-[#52525B]"
+                  className="border-l-4 border-[#FF4F00] pl-3 italic text-[#52525B]"
                 >
                   {line.slice(2)}
                 </blockquote>

@@ -306,20 +306,20 @@ export const SocialAndCommerceStudio: React.FC<{
             value={badge}
             onChange={(e) => setBadge(e.target.value)}
             placeholder="Badge..."
-            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
+            className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
           />
         )}
         <textarea
           rows={2}
           value={headline}
           onChange={(e) => setHeadline(e.target.value)}
-          className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
+          className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
         />
         <textarea
           rows={3}
           value={subtext}
           onChange={(e) => setSubtext(e.target.value)}
-          className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs mb-1.5"
+          className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs mb-1.5"
         />
         {(isPricing || isProduct || tool.id === 'sale-announcement-maker') && (
           <input
@@ -327,13 +327,13 @@ export const SocialAndCommerceStudio: React.FC<{
             value={priceTag}
             onChange={(e) => setPriceTag(e.target.value)}
             placeholder="Price / Tag..."
-            className="w-full px-2.5 py-1 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1 rounded-none border border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
         )}
         <RangeControl label="Font Size" value={fontSize} min={28} max={96} unit="px" onChange={setFontSize} />
         {isYtBanner && (
           <label className="flex items-center gap-2 text-xs font-semibold pt-1 cursor-pointer">
-            <input type="checkbox" checked={showSafeZone} onChange={(e) => setShowSafeZone(e.target.checked)} className="accent-[#C9A7F5]" />
+            <input type="checkbox" checked={showSafeZone} onChange={(e) => setShowSafeZone(e.target.checked)} className="accent-[#FF4F00]" />
             Show YouTube safe zone
           </label>
         )}
@@ -358,7 +358,7 @@ export const SocialAndCommerceStudio: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

@@ -597,7 +597,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
               key={p.label}
               type="button"
               onClick={() => updateState(p.patch)}
-              className="py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FFE58F] hover:text-[#171717] transition-colors"
+              className="py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[#FF4F00] hover:text-white hover:text-[#171717] transition-colors"
             >
               {p.label}
             </button>
@@ -615,7 +615,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             });
             setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
           }}
-          className="mt-2 w-full py-2 px-3 rounded-lg text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+          className="mt-2 w-full py-2 px-3 rounded-none text-[11px] font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
         >
           ✦ Apply Brand Kit
         </button>
@@ -646,9 +646,9 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
               key={pat}
               type="button"
               onClick={() => updateState({ pattern: pat })}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 state.pattern === pat
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -664,7 +664,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             {[0, 1, 2, 3].map((slot) => (
               <label
                 key={slot}
-                className="px-2.5 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-[11px] font-bold text-center cursor-pointer"
+                className="px-2.5 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-[11px] font-bold text-center cursor-pointer"
               >
                 {sourceImages[slot] ? `Replace #${slot + 1}` : `+ Add #${slot + 1}`}
                 <input
@@ -699,9 +699,9 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
                 key={id}
                 type="button"
                 onClick={() => updateState({ frameStyle: id })}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] ${
+                className={`py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] ${
                   state.frameStyle === id
-                    ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -715,7 +715,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
               value={state.browserUrl}
               onChange={(e) => updateState({ browserUrl: e.target.value })}
               placeholder="https://makebun.site"
-              className="mt-2 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+              className="mt-2 w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
             />
           )}
         </ControlSection>
@@ -729,9 +729,9 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
                 key={finish}
                 type="button"
                 onClick={() => updateState({ deviceColor: finish })}
-                className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+                className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                   state.deviceColor === finish
-                    ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]'
+                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -828,7 +828,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
             type="checkbox"
             checked={state.glassBorder}
             onChange={(e) => updateState({ glassBorder: e.target.checked })}
-            className="accent-[#C9A7F5]"
+            className="accent-[#FF4F00]"
           />
           Frosted glass outer ring
         </label>
@@ -837,7 +837,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
           value={state.signatureText}
           onChange={(e) => updateState({ signatureText: e.target.value })}
           placeholder="Optional signature (e.g. @yourhandle)"
-          className="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+          className="mt-1.5 w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
         />
       </ControlSection>
 
@@ -849,9 +849,9 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
                 key={ar}
                 type="button"
                 onClick={() => updateState({ aspectRatio: ar })}
-                className={`py-1.5 rounded-lg text-[11px] font-bold uppercase border-[1.5px] ${
+                className={`py-1.5 rounded-none text-[11px] font-bold uppercase border-[1.5px] ${
                   state.aspectRatio === ar
-                    ? 'bg-[#D5EFD8] text-[#171717] border-[#242424]'
+                    ? 'bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -901,7 +901,7 @@ export const BeautifierAndMockupStudio: React.FC<StudioProps> = ({
       ) : (
         <canvas
           ref={canvasRef}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
         />
       )}
     </EditorShell>

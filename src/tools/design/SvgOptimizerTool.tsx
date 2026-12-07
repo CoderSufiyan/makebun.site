@@ -67,7 +67,7 @@ export const SvgOptimizerTool: React.FC<{
   const controls = (
     <>
       <ControlSection title="Optimization">
-        <div className="p-3 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
+        <div className="p-3 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
           <div className="flex justify-between">
             <span className="text-[var(--bun-text-secondary)]">Original</span>
             <span className="font-bold">{formatFileSize(rawBytes)}</span>
@@ -87,7 +87,7 @@ export const SvgOptimizerTool: React.FC<{
           <button
             type="button"
             onClick={() => void copyText(optimized, 'svg')}
-            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-yellow)]"
+            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-yellow)]"
           >
             {copiedMode === 'svg' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             Copy Minified SVG
@@ -95,7 +95,7 @@ export const SvgOptimizerTool: React.FC<{
           <button
             type="button"
             onClick={() => void copyText(reactJsx, 'jsx')}
-            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-mint)]"
+            className="w-full flex items-center justify-center gap-1.5 py-2 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold hover:bg-[var(--bun-mint)]"
           >
             {copiedMode === 'jsx' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             Copy React TSX Component
@@ -120,7 +120,7 @@ export const SvgOptimizerTool: React.FC<{
       controls={controls}
     >
       <div className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-6 rounded-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] bun-shadow-md flex flex-col items-center justify-center min-h-[260px]">
+        <div className="p-6 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] bun-shadow-md flex flex-col items-center justify-center min-h-[260px]">
           <div
             className="max-w-[200px] max-h-[200px]"
             dangerouslySetInnerHTML={{ __html: optimized }}
@@ -129,7 +129,7 @@ export const SvgOptimizerTool: React.FC<{
         <textarea
           value={rawSvg}
           onChange={(e) => setRawSvg(e.target.value)}
-          className="w-full min-h-[260px] p-4 rounded-2xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] font-mono text-[11px]"
+          className="w-full min-h-[260px] p-4 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] font-mono text-[11px]"
           placeholder="Paste raw SVG code here..."
         />
       </div>

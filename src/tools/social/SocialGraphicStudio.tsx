@@ -422,7 +422,7 @@ export const SocialGraphicStudio: React.FC<{
           setSubtext(`${kit.brandName} · ${kit.handle}`);
           setStatusMessage(`Applied Brand Kit (${kit.brandName})`);
         }}
-        className="w-full py-2 px-3 rounded-xl text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
+        className="w-full py-2 px-3 rounded-none text-xs font-extrabold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-yellow)] text-[#171717] hover:opacity-90 transition-opacity"
       >
         ✦ Apply Brand Kit
       </button>
@@ -437,9 +437,9 @@ export const SocialGraphicStudio: React.FC<{
                 setStyleId(s.id);
                 setBackdropId(s.backdrop);
               }}
-              className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] ${
                 styleId === s.id
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -460,21 +460,21 @@ export const SocialGraphicStudio: React.FC<{
             value={badgeText}
             onChange={(e) => setBadgeText(e.target.value)}
             placeholder="Sticker badge..."
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
           <textarea
             rows={3}
             value={headline}
             onChange={(e) => setHeadline(e.target.value)}
             placeholder="Main headline..."
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
           />
           <input
             type="text"
             value={subtext}
             onChange={(e) => setSubtext(e.target.value)}
             placeholder="Subtext / Author..."
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
           />
           {isThumb && (
             <div className="flex items-center justify-between gap-2">
@@ -484,8 +484,8 @@ export const SocialGraphicStudio: React.FC<{
                     key={em}
                     type="button"
                     onClick={() => setStickerEmoji(em)}
-                    className={`w-7 h-7 rounded-lg border text-sm ${
-                      stickerEmoji === em ? 'bg-[#E8DAFA] border-[#242424]' : 'border-transparent'
+                    className={`w-7 h-7 rounded-none border text-sm ${
+                      stickerEmoji === em ? 'bg-[#FF4F00] border-[var(--bun-border)]' : 'border-transparent'
                     }`}
                   >
                     {em}
@@ -497,7 +497,7 @@ export const SocialGraphicStudio: React.FC<{
                   type="checkbox"
                   checked={showArrow}
                   onChange={(e) => setShowArrow(e.target.checked)}
-                  className="accent-[#C9A7F5]"
+                  className="accent-[#FF4F00]"
                 />
                 Arrow
               </label>
@@ -521,9 +521,9 @@ export const SocialGraphicStudio: React.FC<{
               key={a}
               type="button"
               onClick={() => setAspect(a)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 aspect === a
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -536,7 +536,7 @@ export const SocialGraphicStudio: React.FC<{
             type="checkbox"
             checked={showSafeZone}
             onChange={(e) => setShowSafeZone(e.target.checked)}
-            className="accent-[#C9A7F5]"
+            className="accent-[#FF4F00]"
           />
           Show safe-zone guides
         </label>
@@ -562,7 +562,7 @@ export const SocialGraphicStudio: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

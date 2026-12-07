@@ -92,9 +92,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         type="button"
         onClick={() => handleSelect(item.id)}
         title={collapsed && !isMobile ? item.label : undefined}
-        className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] font-semibold transition-all ${
+        className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-none text-[13px] font-semibold transition-all ${
           isActive
-            ? 'bg-[#E8DAFA] text-[#171717] border-[1.5px] border-[#242424] bun-shadow-sm'
+            ? 'bg-[#FF4F00] text-white border-[1.5px] border-[var(--bun-border)] bun-shadow-sm'
             : 'hover:bg-[var(--bun-surface-muted)] border-[1.5px] border-transparent'
         }`}
       >
@@ -126,7 +126,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="p-1.5 rounded-lg hover:bg-[var(--bun-surface-muted)]"
+            className="p-1.5 rounded-none hover:bg-[var(--bun-surface-muted)]"
             aria-label="Close navigation drawer"
           >
             <X className="w-4 h-4" />
@@ -135,7 +135,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="p-1.5 rounded-lg hover:bg-[var(--bun-surface-muted)] ml-auto"
+            className="p-1.5 rounded-none hover:bg-[var(--bun-surface-muted)] ml-auto"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -157,7 +157,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               onCloseMobile();
               onOpenCommandPalette();
             }}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-semibold text-[var(--bun-text-secondary)] transition-colors"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:bg-[var(--bun-surface-muted)] text-xs font-semibold text-[var(--bun-text-secondary)] transition-colors"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="flex-1 text-left truncate">Search tools...</span>
@@ -234,14 +234,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   type="button"
                   onClick={() => handleSelect(cat.id)}
                   title={collapsed && !isMobile ? cat.name : undefined}
-                  className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                  className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-none text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-[#FFE58F] text-[#171717] border-[1.5px] border-[#242424] bun-shadow-sm'
+                      ? 'bg-[#FF4F00] text-white border-[1.5px] border-[var(--bun-border)] bun-shadow-sm'
                       : 'hover:bg-[var(--bun-surface-muted)] border-[1.5px] border-transparent'
                   }`}
                 >
                   <span
-                    className={`w-6 h-6 rounded-lg border border-[#242424] flex items-center justify-center shrink-0 text-[#171717] ${ACCENT_BG[cat.color]}`}
+                    className={`w-6 h-6 rounded-none border border-[var(--bun-border)] flex items-center justify-center shrink-0 text-[#171717] ${ACCENT_BG[cat.color]}`}
                   >
                     <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
                   </span>
@@ -268,7 +268,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={() => handleSelect('contact')}
-            className="w-full py-2 px-3 rounded-xl bg-[var(--bun-surface-muted)] hover:border-violet-500/35 text-[var(--bun-text)] text-xs font-bold border border-[var(--bun-border)] inline-flex items-center justify-center gap-1.5 transition-colors"
+            className="w-full py-2 px-3 rounded-none bg-[var(--bun-surface-muted)] hover:border-violet-500/35 text-[var(--bun-text)] text-xs font-bold border border-[var(--bun-border)] inline-flex items-center justify-center gap-1.5 transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             Contact / DM on X
@@ -277,7 +277,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             href="https://github.com/CoderSufiyan/makebun.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full px-2.5 py-2 rounded-xl bg-violet-500/12 border border-violet-500/25 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 transition-colors flex items-center justify-between gap-1.5"
+            className="w-full px-2.5 py-2 rounded-none bg-violet-500/12 border border-violet-500/25 text-violet-700 dark:text-violet-300 hover:bg-violet-500/20 transition-colors flex items-center justify-between gap-1.5"
           >
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold">
               <Github className="w-3.5 h-3.5 shrink-0" />
@@ -285,7 +285,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </span>
             <span className="text-[10px] font-bold opacity-80">GitHub ↗</span>
           </a>
-          <div className="px-2.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+          <div className="px-2.5 py-2 rounded-none bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
             <span className="text-[11px] font-bold">100% Browser-Local</span>
           </div>

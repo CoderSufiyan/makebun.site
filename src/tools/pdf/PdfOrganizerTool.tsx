@@ -141,14 +141,14 @@ export const PdfOrganizerTool: React.FC<{
               onClick={() =>
                 setPages((prev) => prev.map((p) => ({ ...p, rotation: (p.rotation + 90) % 360 })))
               }
-              className="w-full rounded-lg border border-[#E4E4E2] bg-white px-3 py-2 text-xs font-bold text-[#111111] hover:border-[#111111]"
+              className="w-full rounded-none border border-[#E4E4E2] bg-white px-3 py-2 text-xs font-bold text-[#111111] hover:border-[var(--bun-border)]"
             >
               Rotate All Pages +90°
             </button>
             <button
               type="button"
               onClick={() => setPages((prev) => [...prev].reverse())}
-              className="mt-2 w-full rounded-lg border border-[#E4E4E2] bg-white px-3 py-2 text-xs font-bold text-[#111111] hover:border-[#111111]"
+              className="mt-2 w-full rounded-none border border-[#E4E4E2] bg-white px-3 py-2 text-xs font-bold text-[#111111] hover:border-[var(--bun-border)]"
             >
               Reverse Page Order
             </button>
@@ -172,7 +172,7 @@ export const PdfOrganizerTool: React.FC<{
           {pages.map((p, idx) => (
             <div
               key={p.id}
-              className="flex flex-col justify-between rounded-xl border-2 border-[#111111] bg-white p-2.5 shadow-[3px_3px_0px_0px_#111111]"
+              className="flex flex-col justify-between rounded-none border-2 border-[var(--bun-border)] bg-white p-2.5 shadow-[3px_3px_0px_0px_#111111]"
             >
               <div className="mb-2 flex items-center justify-between text-[11px] font-bold text-[#111111]">
                 <span>Page {idx + 1}</span>
@@ -180,7 +180,7 @@ export const PdfOrganizerTool: React.FC<{
                   orig #{p.originalIndex + 1}
                 </span>
               </div>
-              <div className="flex flex-1 items-center justify-center overflow-hidden rounded-lg bg-[#FAFAFA] p-2">
+              <div className="flex flex-1 items-center justify-center overflow-hidden rounded-none bg-[#FAFAFA] p-2">
                 <img
                   src={p.thumbUrl}
                   alt={`Page ${idx + 1}`}

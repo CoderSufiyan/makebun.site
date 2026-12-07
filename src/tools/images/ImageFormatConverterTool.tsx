@@ -126,9 +126,9 @@ export const ImageFormatConverterTool: React.FC<{
                   key={fmt.id}
                   type="button"
                   onClick={() => setTargetFormat(fmt.id)}
-                  className={`rounded-lg border py-2 text-xs font-bold ${
+                  className={`rounded-none border py-2 text-xs font-bold ${
                     targetFormat === fmt.id
-                      ? 'border-[#111111] bg-[#111111] text-white'
+                      ? 'border-[var(--bun-border)] bg-[#111111] text-white'
                       : 'border-[#E4E4E2] bg-white text-[#111111]'
                   }`}
                 >
@@ -165,7 +165,7 @@ export const ImageFormatConverterTool: React.FC<{
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[#111111]">{items.length} image(s) queued</span>
-            <label className="cursor-pointer rounded-lg border border-[#111111] bg-white px-3 py-1.5 text-xs font-bold text-[#111111]">
+            <label className="cursor-pointer rounded-none border border-[var(--bun-border)] bg-white px-3 py-1.5 text-xs font-bold text-[#111111]">
               + Add More Images
               <input
                 type="file"
@@ -180,12 +180,12 @@ export const ImageFormatConverterTool: React.FC<{
             {items.map((it) => (
               <div
                 key={it.id}
-                className="flex items-center gap-3 rounded-xl border-2 border-[#111111] bg-white p-2.5 shadow-[2px_2px_0px_0px_#111111]"
+                className="flex items-center gap-3 rounded-none border-2 border-[var(--bun-border)] bg-white p-2.5 shadow-[2px_2px_0px_0px_#111111]"
               >
                 <img
                   src={it.previewUrl}
                   alt={it.file.name}
-                  className="h-12 w-12 rounded-lg object-cover border border-[#E4E4E2]"
+                  className="h-12 w-12 rounded-none object-cover border border-[#E4E4E2]"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-xs font-bold text-[#111111]">{it.file.name}</div>

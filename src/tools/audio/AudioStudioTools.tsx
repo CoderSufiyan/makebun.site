@@ -237,7 +237,7 @@ export const AudioStudioTools: React.FC<{
             <button
               type="button"
               onClick={() => void startMicRecord()}
-              className="w-full py-2.5 rounded-xl bg-[#FFC5A8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
             >
               <Mic className="w-4 h-4" /> Start Recording
             </button>
@@ -245,7 +245,7 @@ export const AudioStudioTools: React.FC<{
             <button
               type="button"
               onClick={stopMicRecord}
-              className="w-full py-2.5 rounded-xl bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-none bg-[#EF4444] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
             >
               <Square className="w-3.5 h-3.5 fill-white" /> Stop ({elapsedSec}s)
             </button>
@@ -285,7 +285,7 @@ export const AudioStudioTools: React.FC<{
               type="checkbox"
               checked={normalize}
               onChange={(e) => setNormalize(e.target.checked)}
-              className="accent-[#C9A7F5]"
+              className="accent-[#FF4F00]"
             />
             Normalize peak volume
           </label>
@@ -302,7 +302,7 @@ export const AudioStudioTools: React.FC<{
               onClick={() => setBarColor(c)}
               style={{ backgroundColor: c }}
               className={`w-6 h-6 rounded-full border-[1.5px] ${
-                barColor === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                barColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
               }`}
               aria-label={c}
             />
@@ -337,12 +337,12 @@ export const AudioStudioTools: React.FC<{
       <div className="w-full max-w-3xl space-y-4">
         <canvas
           ref={waveCanvasRef}
-          className="w-full rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
+          className="w-full rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
         />
         {audioUrl ? (
           <audio src={audioUrl} controls className="w-full" />
         ) : (
-          <label className="bun-card rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:bg-[var(--bun-surface-muted)]">
+          <label className="bun-card rounded-none p-4 flex items-center justify-between cursor-pointer hover:bg-[var(--bun-surface-muted)]">
             <span className="text-xs font-bold inline-flex items-center gap-2">
               <Upload className="w-4 h-4" />
               {tool.id === 'audio-recorder'

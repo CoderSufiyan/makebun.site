@@ -399,21 +399,21 @@ export const MotionExpansionTools: React.FC<{
               type="text"
               value={badge}
               onChange={(e) => setBadge(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
+              className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
             />
           )}
           <textarea
             rows={2}
             value={headline}
             onChange={(e) => setHeadline(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
           {(isIntro || isAnnouncement) && (
             <input
               type="text"
               value={subtext}
               onChange={(e) => setSubtext(e.target.value)}
-              className="mt-1.5 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+              className="mt-1.5 w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
             />
           )}
         </ControlSection>
@@ -427,9 +427,9 @@ export const MotionExpansionTools: React.FC<{
               key={f}
               type="button"
               onClick={() => setBgFx(f)}
-              className={`py-1 rounded-lg text-[10px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[10px] font-bold capitalize border-[1.5px] ${
                 bgFx === f
-                  ? 'bg-[#D5EFD8] text-[#171717] border-[#242424]'
+                  ? 'bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -446,9 +446,9 @@ export const MotionExpansionTools: React.FC<{
               key={a}
               type="button"
               onClick={() => setAspect(a)}
-              className={`py-1 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1 rounded-none text-[11px] font-bold border-[1.5px] ${
                 aspect === a
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -466,7 +466,7 @@ export const MotionExpansionTools: React.FC<{
                 onClick={() => setAccentColor(c)}
                 style={{ backgroundColor: c }}
                 className={`w-6 h-6 rounded-full border-[1.5px] ${
-                  accentColor === c ? 'border-[#242424] ring-2 ring-[#C9A7F5]' : 'border-[var(--bun-border)]'
+                  accentColor === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[var(--bun-border)]'
                 }`}
                 aria-label={c}
               />
@@ -489,9 +489,9 @@ export const MotionExpansionTools: React.FC<{
                   key={m}
                   type="button"
                   onClick={() => setMotionPreset(m)}
-                  className={`py-1.5 rounded-lg text-xs font-bold capitalize border-[1.5px] ${
+                  className={`py-1.5 rounded-none text-xs font-bold capitalize border-[1.5px] ${
                     motionPreset === m
-                      ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                      ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                       : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                   }`}
                 >
@@ -507,7 +507,7 @@ export const MotionExpansionTools: React.FC<{
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] inline-flex items-center justify-center gap-1.5"
+            className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] inline-flex items-center justify-center gap-1.5"
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             {isPlaying ? 'Pause' : 'Play'}
@@ -523,9 +523,9 @@ export const MotionExpansionTools: React.FC<{
                 key={fmt}
                 type="button"
                 onClick={() => setExportFmt(fmt)}
-                className={`py-1.5 rounded-lg text-xs font-bold uppercase border-[1.5px] ${
+                className={`py-1.5 rounded-none text-xs font-bold uppercase border-[1.5px] ${
                   exportFmt === fmt
-                    ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                    ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -552,7 +552,7 @@ export const MotionExpansionTools: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

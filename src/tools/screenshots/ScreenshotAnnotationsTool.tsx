@@ -226,9 +226,9 @@ export const ScreenshotAnnotationsTool: React.FC<{
               key={id}
               type="button"
               onClick={() => setKind(id)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 kind === id
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -242,7 +242,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
             value={textLabel}
             onChange={(e) => setTextLabel(e.target.value)}
             placeholder="Label text..."
-            className="mt-2 w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
+            className="mt-2 w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-medium"
           />
         )}
       </ControlSection>
@@ -256,7 +256,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
               onClick={() => setColor(c)}
               style={{ backgroundColor: c }}
               className={`w-7 h-7 rounded-full border-[1.5px] ${
-                color === c ? 'border-[#242424] ring-2 ring-[#C9A7F5] scale-110' : 'border-[var(--bun-border)]'
+                color === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00] scale-110' : 'border-[var(--bun-border)]'
               }`}
               aria-label={`Color ${c}`}
             />
@@ -279,7 +279,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
             setItems([]);
             setRedoStack([]);
           }}
-          className="w-full py-1.5 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
+          className="w-full py-1.5 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)]"
         >
           Clear All
         </button>
@@ -330,7 +330,7 @@ export const ScreenshotAnnotationsTool: React.FC<{
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
+          className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md cursor-crosshair touch-none object-contain"
         />
       )}
     </EditorShell>

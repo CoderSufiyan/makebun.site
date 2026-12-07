@@ -218,7 +218,7 @@ export const VideoStudioTools: React.FC<{
             {clips.map((c, idx) => (
               <div
                 key={c.id}
-                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border border-[var(--bun-border)]/40 bg-[var(--bun-bg)] text-xs"
+                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-none border border-[var(--bun-border)]/40 bg-[var(--bun-bg)] text-xs"
               >
                 <button
                   type="button"
@@ -230,14 +230,14 @@ export const VideoStudioTools: React.FC<{
                 <button
                   type="button"
                   onClick={() => setClips((p) => p.filter((_, i) => i !== idx))}
-                  className="p-1 rounded hover:bg-[#F8D5E1]"
+                  className="p-1 rounded hover:bg-[var(--bun-surface-muted)]"
                   aria-label="Remove clip"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             ))}
-            <label className="w-full py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[#D5EFD8] text-[#171717] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+            <label className="w-full py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
               <Plus className="w-3.5 h-3.5" /> Add Another Clip
               <input
                 type="file"
@@ -284,9 +284,9 @@ export const VideoStudioTools: React.FC<{
               key={ar}
               type="button"
               onClick={() => setCropAspect(ar)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 cropAspect === ar
-                  ? 'bg-[#FFE58F] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -303,9 +303,9 @@ export const VideoStudioTools: React.FC<{
               key={s}
               type="button"
               onClick={() => setSpeed(s)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 speed === s
-                  ? 'bg-[#E8DAFA] text-[#171717] border-[#242424]'
+                  ? 'bg-[#FF4F00] text-white border-[var(--bun-border)]'
                   : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
               }`}
             >
@@ -327,9 +327,9 @@ export const VideoStudioTools: React.FC<{
                 key={label}
                 type="button"
                 onClick={() => setTargetWidth(Number(w))}
-                className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+                className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                   targetWidth === Number(w)
-                    ? 'bg-[#D5EFD8] text-[#171717] border-[#242424]'
+                    ? 'bg-[var(--bun-surface-muted)] text-[var(--bun-text)] border-[var(--bun-border)]'
                     : 'bg-[var(--bun-bg)] border-[var(--bun-border)]'
                 }`}
               >
@@ -360,18 +360,18 @@ export const VideoStudioTools: React.FC<{
           ref={videoRef}
           src={activeClip.url}
           controls
-          className="max-w-full max-h-[70vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
+          className="max-w-full max-h-[70vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-black"
         />
       ) : (
-        <label className="bun-card rounded-2xl p-8 text-center max-w-md space-y-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[#DCEBFA] border-[1.5px] border-[#242424] flex items-center justify-center">
+        <label className="bun-card rounded-none p-8 text-center max-w-md space-y-4 cursor-pointer hover:bg-[var(--bun-surface-muted)]">
+          <div className="w-14 h-14 mx-auto rounded-none bg-[var(--bun-surface-muted)] border-[1.5px] border-[var(--bun-border)] flex items-center justify-center">
             <Upload className="w-7 h-7 text-[#171717]" />
           </div>
           <h2 className="font-display font-extrabold text-xl">{tool.name}</h2>
           <p className="text-xs text-[var(--bun-text-secondary)]">
             Upload an MP4 or WebM clip. All trimming, cropping, speed, and merging runs locally in your browser.
           </p>
-          <span className="inline-block px-5 py-2.5 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn">
+          <span className="inline-block px-5 py-2.5 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn">
             Choose Video File
           </span>
           <input

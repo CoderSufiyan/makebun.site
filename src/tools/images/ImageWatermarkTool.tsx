@@ -137,7 +137,7 @@ export const ImageWatermarkTool: React.FC<{
               type="text"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              className="w-full rounded-lg border border-[#E4E4E2] px-3 py-2 text-xs font-bold"
+              className="w-full rounded-none border border-[#E4E4E2] px-3 py-2 text-xs font-bold"
             />
             <div className="mt-2 flex gap-2">
               {['#FFFFFF', '#111111', '#FFDE00'].map((c) => (
@@ -145,8 +145,8 @@ export const ImageWatermarkTool: React.FC<{
                   key={c}
                   type="button"
                   onClick={() => setColor(c)}
-                  className={`h-7 flex-1 rounded-lg border-2 ${
-                    color === c ? 'border-[#111111] ring-2 ring-[#FFDE00]' : 'border-[#E4E4E2]'
+                  className={`h-7 flex-1 rounded-none border-2 ${
+                    color === c ? 'border-[var(--bun-border)] ring-2 ring-[#FF4F00]' : 'border-[#E4E4E2]'
                   }`}
                   style={{ backgroundColor: c }}
                 />
@@ -162,9 +162,9 @@ export const ImageWatermarkTool: React.FC<{
                   key={pos}
                   type="button"
                   onClick={() => setPosition(pos)}
-                  className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold capitalize ${
+                  className={`rounded-none border px-2 py-1.5 text-[11px] font-bold capitalize ${
                     position === pos
-                      ? 'border-[#111111] bg-[#111111] text-white'
+                      ? 'border-[var(--bun-border)] bg-[#111111] text-white'
                       : 'border-[#E4E4E2] bg-white text-[#111111]'
                   }`}
                 >
@@ -197,7 +197,7 @@ export const ImageWatermarkTool: React.FC<{
           <div className="text-xs font-bold text-[#52525B]">
             Previewing 1 of {files.length} photo(s)
           </div>
-          <div className="relative max-w-xl overflow-hidden rounded-2xl border-2 border-[#111111] bg-white shadow-[4px_4px_0px_0px_#111111]">
+          <div className="relative max-w-xl overflow-hidden rounded-none border-2 border-[var(--bun-border)] bg-white ">
             {previewUrl && <img src={previewUrl} alt="Preview" className="block max-h-[420px] w-full object-contain" />}
             <div
               className="pointer-events-none absolute inset-0 flex p-5 select-none"

@@ -189,7 +189,7 @@ export const BrandAndAssetTools: React.FC<{
               type="text"
               value={brandName}
               onChange={(e) => setBrandName(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
+              className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold mb-1.5"
             />
           )}
           <input
@@ -198,7 +198,7 @@ export const BrandAndAssetTools: React.FC<{
             value={symbolChar}
             onChange={(e) => setSymbolChar(e.target.value.toUpperCase())}
             placeholder="Monogram (2 chars)"
-            className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           />
         </ControlSection>
       )}
@@ -208,7 +208,7 @@ export const BrandAndAssetTools: React.FC<{
           <button
             type="button"
             onClick={randomizePalette}
-            className="w-full py-2 rounded-xl bg-[#FFE58F] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 mb-2"
+            className="w-full py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 mb-2"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Randomize Palette
           </button>
@@ -219,7 +219,7 @@ export const BrandAndAssetTools: React.FC<{
               downloadBlob(new Blob([css], { type: 'text/css' }), 'makebun-palette.css');
               setStatusMessage('Exported makebun-palette.css');
             }}
-            className="w-full py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+            className="w-full py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
           >
             Download CSS Variables
           </button>
@@ -231,7 +231,7 @@ export const BrandAndAssetTools: React.FC<{
           <button
             type="button"
             onClick={() => setMeshSeed((s) => s + 1)}
-            className="w-full py-2 rounded-xl bg-[#E8DAFA] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
+            className="w-full py-2 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5"
           >
             <RefreshCw className="w-3.5 h-3.5" /> Shuffle Mesh
           </button>
@@ -263,7 +263,7 @@ export const BrandAndAssetTools: React.FC<{
           <button
             type="button"
             onClick={handleExportSvg}
-            className="w-full py-2 rounded-lg text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[#D5EFD8] text-[#171717]"
+            className="w-full py-2 rounded-none text-xs font-bold border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)]"
           >
             Download SVG
           </button>
@@ -283,7 +283,7 @@ export const BrandAndAssetTools: React.FC<{
     >
       <canvas
         ref={canvasRef}
-        className="max-w-full max-h-[72vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
+        className="max-w-full max-h-[72vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md object-contain"
       />
     </EditorShell>
   );

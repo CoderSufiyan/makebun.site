@@ -38,12 +38,12 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl bg-[var(--bun-surface)] border-2 border-[var(--bun-border)] p-6 bun-shadow-lg space-y-4"
+        className="w-full max-w-md rounded-none bg-[var(--bun-surface)] border-2 border-[var(--bun-border)] p-6 bun-shadow-lg space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-xl bg-[var(--bun-yellow)] border border-[var(--bun-border)] flex items-center justify-center">
+            <span className="w-8 h-8 rounded-none bg-[var(--bun-yellow)] border border-[var(--bun-border)] flex items-center justify-center">
               <Palette className="w-4 h-4 text-[#171717]" />
             </span>
             <div>
@@ -56,7 +56,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-[var(--bun-surface-muted)]"
+            className="p-1.5 rounded-none hover:bg-[var(--bun-surface-muted)]"
             aria-label="Close Brand Kit"
           >
             <X className="w-4 h-4" />
@@ -70,7 +70,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
               type="text"
               value={kit.brandName}
               onChange={(e) => setKit({ ...kit, brandName: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] font-semibold"
+              className="w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] font-semibold"
             />
           </div>
           <div>
@@ -79,7 +79,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
               type="text"
               value={kit.handle}
               onChange={(e) => setKit({ ...kit, handle: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] font-semibold"
+              className="w-full px-3 py-2 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] font-semibold"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -89,7 +89,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
                 type="color"
                 value={kit.primaryColor}
                 onChange={(e) => setKit({ ...kit, primaryColor: e.target.value })}
-                className="w-full h-9 rounded-xl border-[1.5px] border-[var(--bun-border)] cursor-pointer"
+                className="w-full h-9 rounded-none border-[1.5px] border-[var(--bun-border)] cursor-pointer"
               />
             </div>
             <div>
@@ -98,18 +98,18 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
                 type="color"
                 value={kit.accentColor}
                 onChange={(e) => setKit({ ...kit, accentColor: e.target.value })}
-                className="w-full h-9 rounded-xl border-[1.5px] border-[var(--bun-border)] cursor-pointer"
+                className="w-full h-9 rounded-none border-[1.5px] border-[var(--bun-border)] cursor-pointer"
               />
             </div>
           </div>
           <div>
             <label className="font-bold block mb-1">Logo Mark</label>
-            <label className="flex items-center gap-3 p-3 rounded-xl border border-dashed border-[var(--bun-border)]/50 bg-[var(--bun-surface-muted)] cursor-pointer">
+            <label className="flex items-center gap-3 p-3 rounded-none border border-dashed border-[var(--bun-border)]/50 bg-[var(--bun-surface-muted)] cursor-pointer">
               {kit.logoDataUrl ? (
                 <img
                   src={kit.logoDataUrl}
                   alt="Brand logo"
-                  className="w-10 h-10 rounded-lg object-contain bg-white border border-[var(--bun-border)]/30"
+                  className="w-10 h-10 rounded-none object-contain bg-white border border-[var(--bun-border)]/30"
                 />
               ) : (
                 <Upload className="w-5 h-5" />
@@ -133,7 +133,7 @@ export const BrandKitModal: React.FC<BrandKitModalProps> = ({ open, onClose }) =
         <button
           type="button"
           onClick={handleSave}
-          className="w-full py-2.5 rounded-xl bg-[var(--bun-yellow)] border-[1.5px] border-[var(--bun-border)] font-display font-extrabold text-sm bun-shadow-sm flex items-center justify-center gap-1.5"
+          className="w-full py-2.5 rounded-none bg-[var(--bun-yellow)] border-[1.5px] border-[var(--bun-border)] font-display font-extrabold text-sm bun-shadow-sm flex items-center justify-center gap-1.5"
         >
           {saved ? <Check className="w-4 h-4" /> : null}
           {saved ? 'Saved Brand Kit!' : 'Save Brand Kit'}

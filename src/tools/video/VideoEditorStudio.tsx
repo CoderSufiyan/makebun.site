@@ -439,7 +439,7 @@ export const VideoEditorStudio: React.FC<{
               key={a}
               type="button"
               onClick={() => setAspect(a)}
-              className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
                 aspect === a
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -455,7 +455,7 @@ export const VideoEditorStudio: React.FC<{
               key={m}
               type="button"
               onClick={() => setFitMode(m)}
-              className={`py-1 rounded-lg text-[11px] font-bold capitalize border-[1.5px] ${
+              className={`py-1 rounded-none text-[11px] font-bold capitalize border-[1.5px] ${
                 fitMode === m
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -540,7 +540,7 @@ export const VideoEditorStudio: React.FC<{
                 )
               }
               placeholder="Title or caption..."
-              className="w-full px-2.5 py-1.5 rounded-lg border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
+              className="w-full px-2.5 py-1.5 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-xs font-bold"
             />
             <RangeControl
               label="Start"
@@ -604,14 +604,14 @@ export const VideoEditorStudio: React.FC<{
             setOverlays((prev) => [...prev, ov]);
             setSelectedOverlayId(ov.id);
           }}
-          className="mt-2 w-full py-1.5 rounded-lg bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-xs font-bold inline-flex items-center justify-center gap-1"
+          className="mt-2 w-full py-1.5 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-xs font-bold inline-flex items-center justify-center gap-1"
         >
           <Type className="w-3.5 h-3.5" /> Add Text Overlay
         </button>
       </ControlSection>
 
       <ControlSection title="Background Music">
-        <label className="w-full py-2 px-3 rounded-xl border border-dashed border-[var(--bun-border)]/50 bg-[var(--bun-surface-muted)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+        <label className="w-full py-2 px-3 rounded-none border border-dashed border-[var(--bun-border)]/50 bg-[var(--bun-surface-muted)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
           <Music className="w-3.5 h-3.5" />
           <span className="truncate">{bgAudioName ?? 'Add Audio Track (MP3/WAV)'}</span>
           <input
@@ -660,18 +660,18 @@ export const VideoEditorStudio: React.FC<{
           <div className="flex justify-center">
             <canvas
               ref={canvasRef}
-              className="max-w-full max-h-[48vh] rounded-2xl border-[1.5px] border-[var(--bun-border)] bg-black bun-shadow-md object-contain"
+              className="max-w-full max-h-[48vh] rounded-none border-[1.5px] border-[var(--bun-border)] bg-black bun-shadow-md object-contain"
             />
           </div>
 
           {/* Transport + Timeline Toolbar */}
-          <div className="bun-card rounded-2xl p-3 sm:p-4 space-y-3">
+          <div className="bun-card rounded-none p-3 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setIsPlaying((p) => !p)}
-                  className="px-3 py-1.5 rounded-xl bg-[var(--bun-yellow)] text-[#171717] border-[1.5px] border-[var(--bun-border)] text-xs font-extrabold inline-flex items-center gap-1.5"
+                  className="px-3 py-1.5 rounded-none bg-[var(--bun-yellow)] text-[#171717] border-[1.5px] border-[var(--bun-border)] text-xs font-extrabold inline-flex items-center gap-1.5"
                 >
                   {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                   {isPlaying ? 'Pause' : 'Play'}
@@ -685,11 +685,11 @@ export const VideoEditorStudio: React.FC<{
                 <button
                   type="button"
                   onClick={handleSplitAtPlayhead}
-                  className="px-2.5 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold inline-flex items-center gap-1 hover:bg-[var(--bun-mint)]"
+                  className="px-2.5 py-1.5 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold inline-flex items-center gap-1 hover:bg-[var(--bun-mint)]"
                 >
                   <Scissors className="w-3.5 h-3.5" /> Split
                 </button>
-                <label className="px-2.5 py-1.5 rounded-xl bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-[var(--bun-lavender)]">
+                <label className="px-2.5 py-1.5 rounded-none bg-[var(--bun-surface)] border-[1.5px] border-[var(--bun-border)] text-xs font-bold inline-flex items-center gap-1 cursor-pointer hover:bg-[var(--bun-lavender)]">
                   <Plus className="w-3.5 h-3.5" /> Add Clip
                   <input
                     type="file"
@@ -729,7 +729,7 @@ export const VideoEditorStudio: React.FC<{
                     key={clip.id}
                     onClick={() => setSelectedClipId(clip.id)}
                     style={{ minWidth: `${Math.max(120, Math.round(dur * 38))}px` }}
-                    className={`p-2 rounded-xl border-[1.5px] cursor-pointer flex flex-col justify-between gap-1.5 transition-all ${
+                    className={`p-2 rounded-none border-[1.5px] cursor-pointer flex flex-col justify-between gap-1.5 transition-all ${
                       isSel
                         ? 'bg-[#EDE9FE] border-[#7C3AED] text-[#171717]'
                         : 'bg-[var(--bun-surface-muted)] border-[var(--bun-border)]/40'

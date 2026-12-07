@@ -254,7 +254,7 @@ export const LocalAiStudioTools: React.FC<{
   const controls = (
     <>
       <ControlSection title="On-Device Runtime">
-        <div className="p-2.5 rounded-xl bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
+        <div className="p-2.5 rounded-none bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-xs space-y-1">
           <div className="font-bold flex items-center gap-1.5">
             <Cpu className="w-3.5 h-3.5" />
             {hasWebGpu ? 'WebGPU + WASM Ready' : 'WASM CPU Mode'}
@@ -268,7 +268,7 @@ export const LocalAiStudioTools: React.FC<{
           type="button"
           onClick={() => void runLocalAi()}
           disabled={isRunning}
-          className="mt-2 w-full py-2.5 px-4 rounded-xl bg-[#C9A7F5] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+          className="mt-2 w-full py-2.5 px-4 rounded-none bg-[#FF4F00] text-white text-xs font-extrabold bun-btn inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
         >
           <Sparkles className="w-4 h-4" />
           {isRunning ? `Running (${progressPct}%)` : isWhisper ? 'Run Whisper Locally' : 'Run Local AI'}
@@ -278,7 +278,7 @@ export const LocalAiStudioTools: React.FC<{
           <div className="mt-2 space-y-1">
             <div className="h-2 rounded-full bg-[var(--bun-surface-muted)] overflow-hidden border border-[var(--bun-border)]">
               <div
-                className="h-full bg-[#FFE58F] transition-all"
+                className="h-full bg-[#FF4F00] transition-all"
                 style={{ width: `${Math.max(5, progressPct)}%` }}
               />
             </div>
@@ -296,7 +296,7 @@ export const LocalAiStudioTools: React.FC<{
               type="checkbox"
               checked={blurDetected}
               onChange={(e) => setBlurDetected(e.target.checked)}
-              className="accent-[#C9A7F5]"
+              className="accent-[#FF4F00]"
             />
             Blur detected objects/people
           </label>
@@ -304,7 +304,7 @@ export const LocalAiStudioTools: React.FC<{
             {detections.map((d, i) => (
               <span
                 key={i}
-                className="px-2 py-0.5 rounded-full bg-[#FFE58F] text-[#171717] border border-[#242424] text-[10px] font-bold"
+                className="px-2 py-0.5 rounded-full bg-[#FF4F00] text-white border border-[var(--bun-border)] text-[10px] font-bold"
               >
                 {d.label} ({Math.round(d.score * 100)}%)
               </span>
@@ -324,7 +324,7 @@ export const LocalAiStudioTools: React.FC<{
                 </div>
                 <div className="h-1.5 rounded-full bg-[var(--bun-surface-muted)] overflow-hidden mt-0.5">
                   <div
-                    className="h-full bg-[#C9A7F5]"
+                    className="h-full bg-[#FF4F00]"
                     style={{ width: `${Math.round(c.score * 100)}%` }}
                   />
                 </div>
@@ -353,8 +353,8 @@ export const LocalAiStudioTools: React.FC<{
       controls={controls}
     >
       {isWhisper ? (
-        <div className="bun-card rounded-2xl p-6 max-w-2xl w-full space-y-4">
-          <label className="flex items-center justify-between p-4 rounded-xl border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] cursor-pointer">
+        <div className="bun-card rounded-none p-6 max-w-2xl w-full space-y-4">
+          <label className="flex items-center justify-between p-4 rounded-none border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] cursor-pointer">
             <span className="text-xs font-bold inline-flex items-center gap-2">
               <Upload className="w-4 h-4" />
               {audioFile ? audioFile.name : 'Choose MP3, WAV, or MP4 file'}
@@ -374,13 +374,13 @@ export const LocalAiStudioTools: React.FC<{
             value={transcript}
             onChange={(e) => setTranscript(e.target.value)}
             placeholder="Your local Whisper transcript will appear here..."
-            className="w-full p-3 rounded-xl border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-sm font-medium"
+            className="w-full p-3 rounded-none border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] text-sm font-medium"
           />
           {transcript && (
             <button
               type="button"
               onClick={() => void handleExport()}
-              className="px-4 py-2 rounded-xl bg-[#D5EFD8] text-[#171717] text-xs font-extrabold bun-btn inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-none bg-[var(--bun-surface-muted)] text-[var(--bun-text)] text-xs font-extrabold bun-btn inline-flex items-center gap-1.5"
             >
               <Download className="w-4 h-4" /> Download Transcript (.TXT)
             </button>
@@ -396,7 +396,7 @@ export const LocalAiStudioTools: React.FC<{
         />
       ) : (
         <div
-          className="rounded-xl p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
+          className="rounded-none p-1 border-[1.5px] border-[var(--bun-border)] bun-shadow-md"
           style={{
             background:
               'repeating-conic-gradient(#e5e5e5 0% 25%, #ffffff 0% 50%) 50% / 16px 16px',
@@ -404,7 +404,7 @@ export const LocalAiStudioTools: React.FC<{
         >
           <canvas
             ref={canvasRef}
-            className="max-w-full max-h-[70vh] rounded-lg object-contain"
+            className="max-w-full max-h-[70vh] rounded-none object-contain"
           />
         </div>
       )}

@@ -159,22 +159,22 @@ export const ExifMetadataTool: React.FC<{
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl border-2 border-[#111111] bg-white p-3 shadow-[4px_4px_0px_0px_#111111]">
+          <div className="overflow-hidden rounded-none border-2 border-[var(--bun-border)] bg-white p-3 ">
             {previewUrl && (
               <img
                 src={previewUrl}
                 alt={file.name}
-                className="max-h-96 w-full rounded-xl object-contain bg-[#FAFAFA]"
+                className="max-h-96 w-full rounded-none object-contain bg-[#FAFAFA]"
               />
             )}
           </div>
-          <div className="rounded-2xl border-2 border-[#111111] bg-white p-5 shadow-[4px_4px_0px_0px_#111111] space-y-3">
+          <div className="rounded-none border-2 border-[var(--bun-border)] bg-white p-5  space-y-3">
             <div className="flex items-center gap-2 font-display text-base font-extrabold text-[#111111]">
               <ShieldCheck className="h-5 w-5" />
               <span>Detected Metadata Tags</span>
             </div>
             {entries.length === 0 ? (
-              <div className="rounded-xl border border-[#E4E4E2] bg-[#FAFAFA] p-4 text-xs text-[#52525B]">
+              <div className="rounded-none border border-[#E4E4E2] bg-[#FAFAFA] p-4 text-xs text-[#52525B]">
                 No EXIF APP1 headers detected in this file. Clicking &ldquo;Strip EXIF &amp; Download&rdquo; will still re-encode pure pixel data to guarantee zero hidden chunks.
               </div>
             ) : (
@@ -182,7 +182,7 @@ export const ExifMetadataTool: React.FC<{
                 {entries.map((e, idx) => (
                   <div
                     key={`${e.tag}-${idx}`}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-[#E4E4E2] bg-[#FAFAFA] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-none border border-[#E4E4E2] bg-[#FAFAFA] px-3 py-2 text-xs"
                   >
                     <span className="font-mono font-bold text-[#111111]">{e.tag}</span>
                     <span className="truncate font-mono text-[11px] text-[#52525B]">{e.value}</span>

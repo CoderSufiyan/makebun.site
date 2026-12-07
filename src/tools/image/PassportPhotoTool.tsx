@@ -129,7 +129,7 @@ export const PassportPhotoTool: React.FC<{
               key={p.id}
               type="button"
               onClick={() => setPresetId(p.id)}
-              className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 px-2 rounded-none text-[11px] font-bold border-[1.5px] ${
                 presetId === p.id
                   ? 'bg-[var(--bun-yellow)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -151,7 +151,7 @@ export const PassportPhotoTool: React.FC<{
               key={b.label}
               type="button"
               onClick={() => setBgColor(b.val)}
-              className={`py-1.5 rounded-lg text-[11px] font-bold border-[1.5px] ${
+              className={`py-1.5 rounded-none text-[11px] font-bold border-[1.5px] ${
                 bgColor === b.val
                   ? 'bg-[var(--bun-mint)] border-[var(--bun-border)]'
                   : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -176,7 +176,7 @@ export const PassportPhotoTool: React.FC<{
           <button
             type="button"
             onClick={() => setSheetMode('single')}
-            className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+            className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
               sheetMode === 'single'
                 ? 'bg-[var(--bun-lavender)] border-[var(--bun-border)]'
                 : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -187,7 +187,7 @@ export const PassportPhotoTool: React.FC<{
           <button
             type="button"
             onClick={() => setSheetMode('sheet')}
-            className={`py-1.5 rounded-lg text-xs font-bold border-[1.5px] ${
+            className={`py-1.5 rounded-none text-xs font-bold border-[1.5px] ${
               sheetMode === 'sheet'
                 ? 'bg-[var(--bun-lavender)] border-[var(--bun-border)]'
                 : 'bg-[var(--bun-surface)] border-[var(--bun-border)]/30'
@@ -222,7 +222,7 @@ export const PassportPhotoTool: React.FC<{
       ) : (
         <canvas
           ref={previewRef}
-          className="max-w-full max-h-[68vh] rounded-xl border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-white"
+          className="max-w-full max-h-[68vh] rounded-none border-[1.5px] border-[var(--bun-border)] bun-shadow-md bg-white"
         />
       )}
     </EditorShell>

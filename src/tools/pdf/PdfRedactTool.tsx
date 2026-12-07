@@ -325,7 +325,7 @@ export const PdfRedactTool: React.FC<{
         <div className="space-y-4">
           <ControlSection title="Search & Blackout (All Pages)">
             <div className="space-y-2">
-              <div className="flex items-center gap-1.5 rounded-xl border border-[#242424] bg-white px-2.5 py-1.5">
+              <div className="flex items-center gap-1.5 rounded-none border border-[var(--bun-border)] bg-white px-2.5 py-1.5">
                 <Search className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
                 <input
                   type="text"
@@ -362,7 +362,7 @@ export const PdfRedactTool: React.FC<{
                 type="button"
                 disabled={!pdfFile || !query.trim()}
                 onClick={() => runSearchAndBlackout(query, useRegex, caseSensitive)}
-                className="w-full rounded-xl border-[1.5px] border-[#242424] bg-[#FFE58F] py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
+                className="w-full rounded-none border-[1.5px] border-[var(--bun-border)] bg-[#FF4F00] py-2 text-xs font-extrabold text-[#171717] disabled:opacity-40"
               >
                 Blackout All Matches
               </button>
@@ -383,7 +383,7 @@ export const PdfRedactTool: React.FC<{
                         setQuery(preset.pattern);
                         runSearchAndBlackout(preset.pattern, true, false);
                       }}
-                      className="rounded-lg border border-[#242424] bg-white px-2 py-1 text-[11px] font-bold text-[#171717] hover:bg-[#C9A7F5] transition-colors disabled:opacity-40"
+                      className="rounded-none border border-[var(--bun-border)] bg-white px-2 py-1 text-[11px] font-bold text-[#171717] hover:bg-[#FF4F00] hover:text-white transition-colors disabled:opacity-40"
                     >
                       {preset.label}
                     </button>
@@ -395,7 +395,7 @@ export const PdfRedactTool: React.FC<{
                 <button
                   type="button"
                   onClick={() => setBoxes((prev) => prev.filter((b) => b.source !== 'search'))}
-                  className="w-full inline-flex items-center justify-center gap-1 rounded-lg border border-[#E4E4E2] bg-white py-1.5 text-[11px] font-bold text-red-600"
+                  className="w-full inline-flex items-center justify-center gap-1 rounded-none border border-[#E4E4E2] bg-white py-1.5 text-[11px] font-bold text-red-600"
                 >
                   <Trash2 className="w-3 h-3" />
                   Clear Search Matches ({searchBoxCount})
@@ -434,7 +434,7 @@ export const PdfRedactTool: React.FC<{
                   const last = pageBoxes[pageBoxes.length - 1];
                   if (last) setBoxes((prev) => prev.filter((b) => b.id !== last.id));
                 }}
-                className="flex-1 rounded-lg border border-[#E4E4E2] bg-white py-1.5 text-xs font-bold disabled:opacity-40"
+                className="flex-1 rounded-none border border-[#E4E4E2] bg-white py-1.5 text-xs font-bold disabled:opacity-40"
               >
                 Undo Box
               </button>
@@ -442,7 +442,7 @@ export const PdfRedactTool: React.FC<{
                 type="button"
                 disabled={pageBoxes.length === 0}
                 onClick={() => setBoxes((prev) => prev.filter((b) => b.pageIdx !== activePage))}
-                className="flex-1 rounded-lg border border-[#E4E4E2] bg-white py-1.5 text-xs font-bold text-red-600 disabled:opacity-40"
+                className="flex-1 rounded-none border border-[#E4E4E2] bg-white py-1.5 text-xs font-bold text-red-600 disabled:opacity-40"
               >
                 Clear Page
               </button>
@@ -489,7 +489,7 @@ export const PdfRedactTool: React.FC<{
                 }
                 setDraft(null);
               }}
-              className="relative max-w-2xl cursor-crosshair select-none overflow-hidden rounded-xl border-2 border-[#111111] bg-white shadow-[4px_4px_0px_0px_#111111]"
+              className="relative max-w-2xl cursor-crosshair select-none overflow-hidden rounded-none border-2 border-[var(--bun-border)] bg-white "
             >
               <img
                 src={currentPg.dataUrl}
@@ -507,7 +507,7 @@ export const PdfRedactTool: React.FC<{
                     setBoxes((prev) => prev.filter((item) => item.id !== b.id));
                   }}
                   style={{ left: `${b.x}%`, top: `${b.y}%`, width: `${b.w}%`, height: `${b.h}%` }}
-                  className="absolute bg-black hover:ring-2 hover:ring-[#FFDE00] cursor-pointer"
+                  className="absolute bg-black hover:ring-2 hover:ring-[#FF4F00] cursor-pointer"
                 />
               ))}
               {draft && (
@@ -518,7 +518,7 @@ export const PdfRedactTool: React.FC<{
                     width: `${Math.abs(draft.x1 - draft.x0)}%`,
                     height: `${Math.abs(draft.y1 - draft.y0)}%`,
                   }}
-                  className="absolute border-2 border-[#FFDE00] bg-black/80"
+                  className="absolute border-2 border-[#FF4F00] bg-black/80"
                 />
               )}
             </div>
