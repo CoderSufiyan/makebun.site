@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://makebun.site">
-    <img src="./.github/assets/banner.svg" alt="Makebun — 143+ Free Browser-Local Creative & Document Tools" width="100%" />
+    <img src="./.github/assets/banner.svg" alt="Makebun — 144+ Free Browser-Local Creative & Document Tools" width="100%" />
   </a>
 
   <br /><br />
@@ -8,20 +8,20 @@
   [![CI](https://github.com/CoderSufiyan/makebun.site/actions/workflows/ci.yml/badge.svg)](https://github.com/CoderSufiyan/makebun.site/actions/workflows/ci.yml)
   [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-  [![Live App](https://img.shields.io/badge/Live-makebun.site-orange)](https://makebun.site)
+  [![Live App](https://img.shields.io/badge/Live-makebun.site-FF4F00)](https://makebun.site)
 
-  **[Try it Live](https://makebun.site)** · **[Report a Bug](https://github.com/CoderSufiyan/makebun.site/issues/new?template=bug_report.yml)** · **[Request a Tool](https://github.com/CoderSufiyan/makebun.site/issues/new?template=feature_request.yml)** · **[llms.txt](https://makebun.site/llms.txt)**
+  **[Try it Live](https://makebun.site)** · **[Changelog](https://makebun.site/changelog)** · **[Report a Bug](https://github.com/CoderSufiyan/makebun.site/issues/new?template=bug_report.yml)** · **[Request a Tool](https://github.com/CoderSufiyan/makebun.site/issues/new?template=feature_request.yml)** · **[llms.txt](https://makebun.site/llms.txt)**
 </div>
 
 ---
 
 ## Wait, what is Makebun?
 
-Ever needed to merge a PDF, strip EXIF location data from a photo, or trim a quick video — and ended up on a sketchy website with a 10 MB limit, 4 popups, and a *"Sign up to download"* paywall?
+Ever needed to merge a PDF, run OCR on a scan, strip EXIF location data from a photo, or redact sensitive text, and ended up on a sketchy website with a 10 MB limit, 4 popups, and a *"Sign up to download"* paywall?
 
 Yeah, same. So we built **Makebun**.
 
-It's a fast, open-source creative studio with **143+ browser-local tools** for PDFs, images, video, audio, 3D mockups, and even on-device AI. Everything runs right inside your browser tab. **No accounts, no watermarks, no file-upload waits — and your files literally never leave your device.**
+It's a fast, open-source creative studio with **144+ browser-local tools** for PDFs, OCR, image privacy, video, audio, 3D mockups, and on-device AI. Everything runs right inside your browser tab. **No accounts, no watermarks, no file-upload waits, and your files never leave your device.**
 
 ---
 
@@ -32,20 +32,20 @@ It's a fast, open-source creative studio with **143+ browser-local tools** for P
 </div>
 
 - **100% Private by Design**: Turn off your Wi-Fi after the page loads and the tools still work.
-- **Zero Friction**: Drop a file on the homepage, jump straight into any tool via `⌘K`, or hit **Start Over** anytime for a clean reset.
+- **Instant File Inspector**: Drop or press `⌘V` anywhere on the site to inspect dimensions, PDF page count, binary JPEG EXIF/GPS warnings, PDF metadata, and scanned pages in milliseconds.
 - **Direct Tool URLs**: Every single tool has its own clean link (`/tools/<slug>/`), static metadata, `sitemap.xml`, and `llms.txt`.
 
 ---
 
-## What's inside? (143+ Tools)
+## What's inside? (144+ Tools)
 
 | Category | Highlights |
 | :--- | :--- |
-| **PDF & Docs** | Merge PDF, Split PDF, Compress/Clean, Sign PDF, Watermark Stamper, Page Organizer & Rotator, Redact & Blackout, Invoice Generator, Markdown → PDF, PDF ↔ Images |
+| **PDF & OCR** | **Local OCR & Searchable PDF** (`Tesseract.js`), **Search & Blackout PDF Redactor** (Regex + 1-click PII presets), Merge PDF, Split PDF, Sign PDF, Watermark Stamper, Page Organizer, Invoice Generator, Markdown to PDF |
 | **Image & Privacy** | Batch Format Converter (PNG/JPEG/WebP + ZIP), EXIF Viewer & Stripper, Batch Photo Watermarker, Color Blindness Simulator, 2×/4× Upscaler, Smart Background Remover, Cropper |
-| **Video, Screen & Audio** | Timeline Video Editor Studio, Video Compressor, Trimmer/Cropper/Merger/Speed, Video → GIF/Audio, Screen & Webcam Recorder, Audio Trimmer, Voice Enhancer, Audiogram Maker |
+| **Video, Screen & Audio** | Timeline Video Editor Studio, Video Compressor, Trimmer/Cropper/Merger/Speed, Video to GIF/Audio, Screen & Webcam Recorder, Audio Trimmer, Voice Enhancer, Audiogram Maker |
 | **Mockups & Design** | 3D Device Showcase (`Three.js`), Phone/Laptop/Browser Mockups, Screenshot Beautifier, Blur & Annotations, Carousel Splitter, QR Studio, Favicon Pack, SVG Optimizer, Logo Maker |
-| **On-Device AI** | Neural Background Removal (`MODNet`), Whisper Speech-to-Text, Object Detection & Auto-Blur (`DETR`), Image Classifier (`ViT`) — powered by `Transformers.js` |
+| **On-Device AI** | Neural Background Removal (`MODNet`), Whisper Speech-to-Text, Object Detection & Auto-Blur (`DETR`), Image Classifier (`ViT`) via `Transformers.js` |
 
 ---
 
@@ -78,10 +78,10 @@ Since Makebun is 100% static client-side code, run `npm run build` and drop the 
 
 ```text
 src/
-├── components/     # Shared UI & EditorShell (Dropzone, Export Bar, Reset, ⌘K Switch)
-├── data/           # Tool registry, categories, quickUtilityTools.ts
-├── engines/        # Client-side IndexedDB storage, export engine, brand kit
-├── tools/          # 143+ lazy-loaded tool workspaces & ToolWorkspaceRouter.tsx
+├── components/     # Header, CommandPalette, EditorShell, Dropzones, Changelog
+├── data/           # Tool registry, categories, quickUtilityTools.ts, changelog.ts
+├── engines/        # Client-side IndexedDB storage, fileInspector, export engine
+├── tools/          # 144+ lazy-loaded tool workspaces & ToolWorkspaceRouter.tsx
 scripts/            # Build-time sitemap, llms.txt, and per-tool HTML generators
 ```
 
@@ -89,5 +89,5 @@ scripts/            # Build-time sitemap, llms.txt, and per-tool HTML generators
 
 ## Wanna contribute?
 
-Contributions are super welcome — especially new **100% browser-local** utilities, bug fixes, or UX polish!
+Contributions are super welcome, especially new **100% browser-local** utilities, bug fixes, or UX polish!
 Check out [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the quick 4-step guide to adding a brand-new tool.
