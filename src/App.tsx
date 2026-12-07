@@ -378,55 +378,55 @@ export function App() {
           <section className="border-b-[1.5px] border-[var(--bun-border)]">
             <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
               {/* Left Column */}
-              <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-[var(--bun-border)] flex flex-col justify-between gap-6">
-                <div className="space-y-4">
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--bun-text-secondary)]">
-                    REV 2.0 · 100% CLIENT-SIDE · ZERO SERVER UPLOADS
+              <div className="lg:col-span-7 p-5 sm:p-10 lg:p-12 border-b-[1.5px] lg:border-b-0 lg:border-r-[1.5px] border-[var(--bun-border)] flex flex-col justify-between gap-4 sm:gap-6">
+                <div className="space-y-2.5 sm:space-y-4">
+                  <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--bun-text-secondary)]">
+                    100% CLIENT-SIDE · ZERO SERVER UPLOADS
                   </div>
-                  <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.0] tracking-[-0.04em]">
+                  <h1 className="font-display font-extrabold text-[2rem] sm:text-5xl lg:text-[3.5rem] leading-[1.02] tracking-[-0.04em]">
                     One studio.
                     <br />
                     <span className="text-[#FF4F00]">{TOOL_REGISTRY.length} tools.</span>
                     <br />
                     Zero servers.
                   </h1>
-                  <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] max-w-xl leading-relaxed font-medium">
-                    Merge &amp; redact PDFs, run local OCR, strip EXIF GPS, edit video, and build 3D mockups. Open-source software that never touches a cloud server.
+                  <p className="text-xs sm:text-base text-[var(--bun-text-secondary)] max-w-xl leading-relaxed font-medium">
+                    Merge &amp; redact PDFs, run local OCR, strip EXIF GPS, edit video, and build 3D mockups — all locally in your browser.
                   </p>
                 </div>
 
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-3">
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
                     <button
                       type="button"
                       onClick={() => {
                         setActiveView('all');
                         handleNavigateSection('tools-grid');
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-3 bg-[#FF4F00] text-white text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 sm:py-3 bg-[#FF4F00] text-white text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer"
                     >
                       Explore {TOOL_REGISTRY.length} Tools
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                     </button>
                     <a
                       href="https://github.com/CoderSufiyan/makebun.site"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-3 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#FF4F00] text-xs sm:text-sm font-bold transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 sm:py-3 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#FF4F00] text-xs sm:text-sm font-bold transition-colors"
                     >
-                      <Github className="w-4 h-4" />
-                      <span>View on GitHub (MIT)</span>
+                      <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                      <span>GitHub (MIT)</span>
                       {stars !== null && (
                         <span className="inline-flex items-center gap-0.5 text-[#FF4F00] font-extrabold">
-                          <Star className="w-3.5 h-3.5 fill-[#FF4F00]" />
+                          <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-[#FF4F00]" />
                           {stars.toLocaleString()}
                         </span>
                       )}
                     </a>
                   </div>
 
-                  {/* Quick 1-Click Links */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {/* Quick 1-Click Links (Desktop/Tablet only to keep mobile clutter-free) */}
+                  <div className="hidden sm:flex flex-wrap items-center gap-2 pt-1">
                     <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)] mr-1">
                       Quick:
                     </span>
@@ -456,7 +456,7 @@ export function App() {
               </div>
 
               {/* Right Column: Instant File Inspector */}
-              <div className="lg:col-span-5 bg-[var(--bun-surface-muted)] p-6 sm:p-8 lg:p-10">
+              <div className="lg:col-span-5 bg-[var(--bun-surface-muted)] p-5 sm:p-8 lg:p-10">
                 <UniversalDropCard
                   onSelectTool={handleSelectTool}
                   fileInputRef={dropFileInputRef}

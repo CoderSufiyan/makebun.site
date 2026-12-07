@@ -134,38 +134,51 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
       {/* Swiss Inspector Header */}
       <div className="flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[var(--bun-border)] pb-2.5">
         <span>INSTANT FILE INSPECTOR</span>
-        <span className="text-[#FF4F00]">⌘V TO PASTE</span>
+        <span className="hidden sm:inline text-[#FF4F00]">⌘V TO PASTE</span>
+        <span className="sm:hidden text-[#FF4F00]">TAP TO ATTACH</span>
       </div>
 
       {!inspection ? (
         <div
-          className={`border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] p-6 sm:p-8 text-center space-y-4 transition-colors ${
-            isDragging ? 'border-[#FF4F00] bg-[#FF4F00]/5' : ''
+          onClick={() => inputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              inputRef.current?.click();
+            }
+          }}
+          className={`border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] px-5 py-9 sm:p-8 text-center space-y-4 transition-colors cursor-pointer ${
+            isDragging ? 'border-[#FF4F00] bg-[#FF4F00]/5' : 'hover:border-[#FF4F00]'
           }`}
         >
           <div className="space-y-1.5">
-            <h3 className="font-display font-extrabold text-lg">
-              {isInspecting ? 'Inspecting Locally...' : 'Drop any file here'}
+            <h3 className="font-display font-extrabold text-xl sm:text-lg">
+              {isInspecting ? 'Inspecting Locally...' : 'Drop or attach any file'}
             </h3>
             <p className="text-xs text-[var(--bun-text-secondary)] max-w-sm mx-auto leading-relaxed">
-              Auto-detects EXIF GPS leaks, PDF metadata, scanned pages &amp; resolution — 0 KB uploaded.
+              Instant EXIF/GPS check, PDF metadata, OCR scan &amp; 1-click tools — 0 KB uploaded.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div
+            className="flex flex-wrap items-center justify-center gap-2.5"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FF4F00] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2 bg-[#FF4F00] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
             >
-              <FileUp className="w-3.5 h-3.5" />
-              Choose File
+              <FileUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              Attach / Choose File
             </button>
 
             <button
               type="button"
               onClick={handlePasteClick}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-bold hover:border-[#FF4F00] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-bold hover:border-[#FF4F00] transition-colors cursor-pointer"
             >
               <Clipboard className="w-3.5 h-3.5" />
               Paste ⌘V
