@@ -73,8 +73,53 @@ export function App() {
   });
   const [toolResetCount, setToolResetCount] = useState(0);
   const [handoffFile, setHandoffFile] = useState<File | null>(null);
+  const [droppedGlobalFile, setDroppedGlobalFile] = useState<File | null>(null);
+  const [globalDragActive, setGlobalDragActive] = useState(false);
   const [savedProjects, setSavedProjects] = useState<MakebunProject[]>([]);
   const dropFileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Global drag-and-drop listener when browsing tools (not inside an editor)
+  useEffect(() => {
+    if (activeEditorTool) {
+      setGlobalDragActive(false);
+      return;
+    }
+    let dragCounter = 0;
+    const onDragEnter = (e: DragEvent) => {
+      if (!e.dataTransfer?.types?.includes('Files')) return;
+      dragCounter += 1;
+      setGlobalDragActive(true);
+    };
+    const onDragOver = (e: DragEvent) => {
+      if (!e.dataTransfer?.types?.includes('Files')) return;
+      e.preventDefault();
+    };
+    const onDragLeave = () => {
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) setGlobalDragActive(false);
+    };
+    const onDrop = (e: DragEvent) => {
+      if (!e.dataTransfer?.files?.length) return;
+      e.preventDefault();
+      dragCounter = 0;
+      setGlobalDragActive(false);
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        setDroppedGlobalFile(file);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+    window.addEventListener('dragenter', onDragEnter);
+    window.addEventListener('dragover', onDragOver);
+    window.addEventListener('dragleave', onDragLeave);
+    window.addEventListener('drop', onDrop);
+    return () => {
+      window.removeEventListener('dragenter', onDragEnter);
+      window.removeEventListener('dragover', onDragOver);
+      window.removeEventListener('dragleave', onDragLeave);
+      window.removeEventListener('drop', onDrop);
+    };
+  }, [activeEditorTool]);
 
   // Sync dynamic per-tool SEO title, canonical, OpenGraph & meta description
   useEffect(() => {
@@ -469,9 +514,9 @@ export function App() {
                     </span>
                     {[
                       { id: 'merge-pdf', label: 'Merge PDF' },
-                      { id: 'sign-pdf', label: 'Sign PDF' },
-                      { id: 'pdf-watermark', label: 'Watermark PDF' },
+                      { id: 'local-ocr', label: 'Local OCR' },
                       { id: 'pdf-redact', label: 'Redact PDF' },
+                      { id: 'sign-pdf', label: 'Sign PDF' },
                       { id: 'image-format-converter', label: 'Convert Image' },
                       { id: 'exif-metadata-remover', label: 'Strip EXIF' },
                       { id: 'background-remover', label: 'Remove BG' },
@@ -525,6 +570,7 @@ export function App() {
               <UniversalDropCard
                 onSelectTool={handleSelectTool}
                 fileInputRef={dropFileInputRef}
+                externalFile={droppedGlobalFile}
               />
             </div>
 
@@ -1051,6 +1097,23 @@ export function App() {
         </main>
         )}
       </div>
+
+      {/* Global Drag-and-Drop Overlay */}
+      {globalDragActive && (
+        <div className="fixed inset-0 z-50 bg-[#17161B]/75 backdrop-blur-sm flex items-center justify-center p-6 pointer-events-none">
+          <div className="bun-card rounded-3xl bg-[#FFE58F] text-[#171717] p-8 sm:p-10 max-w-md text-center space-y-2 border-4 border-[#242424]">
+            <div className="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C9A7F5] border border-[#242424] inline-block">
+              100% Browser-Local
+            </div>
+            <h3 className="font-display font-extrabold text-2xl sm:text-3xl">
+              Drop anywhere to inspect
+            </h3>
+            <p className="text-xs sm:text-sm font-semibold text-[#171717]/80">
+              Instant specs, EXIF/GPS privacy check, OCR detection &amp; 1-click tools.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Cmd/Ctrl + K Palette */}
       <CommandPalette

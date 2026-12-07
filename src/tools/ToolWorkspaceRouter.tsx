@@ -64,6 +64,11 @@ const MarkdownToPdfTool = lazy(() =>
     default: m.MarkdownToPdfTool,
   }))
 );
+const LocalOcrTool = lazy(() =>
+  import('@/tools/pdf/LocalOcrTool').then((m) => ({
+    default: m.LocalOcrTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -709,6 +714,14 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'pdf-redact':
         return (
           <PdfRedactTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'local-ocr':
+        return (
+          <LocalOcrTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}
