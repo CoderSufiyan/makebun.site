@@ -69,7 +69,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         className="relative w-full max-w-xl bun-card overflow-hidden bg-[var(--bun-surface-solid)] z-10"
       >
         {/* Search Input */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b-[1.5px] border-[var(--bun-border)]">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--bun-border)]">
           <Search className="w-4 h-4 text-[#059669] shrink-0" />
           <input
             ref={inputRef}
@@ -103,7 +103,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   onSelectCategory(cat.id);
                   onClose();
                 }}
-                className="px-2.5 py-1 font-mono text-[10px] font-bold uppercase border border-[var(--bun-border)]/40 bg-[var(--bun-surface-muted)] text-[var(--bun-text)] hover:border-[#059669] hover:text-[#059669] shrink-0 transition-colors"
+                className="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)] hover:border-[#059669] hover:text-[#059669] shrink-0 transition-colors cursor-pointer"
               >
                 {cat.shortName}
               </button>

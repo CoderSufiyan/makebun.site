@@ -4,47 +4,47 @@
 
 @layer base {
   :root {
-    --bun-bg: #F5F7F4;
-    --bun-surface: #F5F7F4;
+    --bun-bg: #F8FAFC;
+    --bun-surface: #FFFFFF;
     --bun-surface-solid: #FFFFFF;
-    --bun-surface-muted: #E9EEE7;
-    --bun-lavender: #E5E7EB;
-    --bun-lavender-light: #F3F4F6;
+    --bun-surface-muted: #F1F5F9;
+    --bun-lavender: #EDE9FE;
+    --bun-lavender-light: #F5F3FF;
     --bun-peach: #FFEDD5;
     --bun-yellow: #FEF3C7;
-    --bun-mint: #DCFCE7;
+    --bun-mint: #ECFDF5;
     --bun-pink: #FCE7F3;
     --bun-sky: #E0F2FE;
     --bun-text: #0F172A;
     --bun-text-secondary: #475569;
-    --bun-border: #CBD5E1;
-    --bun-shadow: rgba(15, 23, 42, 0.06);
+    --bun-border: #E2E8F0;
+    --bun-shadow: rgba(15, 23, 42, 0.05);
     --bun-accent: #059669;
-    --bun-hero-bg: #F5F7F4;
+    --bun-hero-bg: #F8FAFC;
     --bun-hero-text: #0F172A;
     --bun-hero-muted: #475569;
   }
 
   [data-theme="dark"] {
-    --bun-bg: #0B110E;
-    --bun-surface: #111A15;
-    --bun-surface-solid: #15201A;
-    --bun-surface-muted: #1A2820;
+    --bun-bg: #09090B;
+    --bun-surface: #111114;
+    --bun-surface-solid: #141418;
+    --bun-surface-muted: #1C1C22;
     --bun-lavender: #27272A;
     --bun-lavender-light: #1F1F23;
     --bun-peach: #3B281E;
     --bun-yellow: #3B3218;
-    --bun-mint: #12362B;
+    --bun-mint: #064E3B;
     --bun-pink: #3D1F30;
     --bun-sky: #162E42;
-    --bun-text: #F8FAFC;
-    --bun-text-secondary: #94A3B8;
-    --bun-border: #24332C;
-    --bun-shadow: rgba(0, 0, 0, 0.35);
-    --bun-accent: #059669;
-    --bun-hero-bg: #111A15;
-    --bun-hero-text: #F8FAFC;
-    --bun-hero-muted: #94A3B8;
+    --bun-text: #FAFAFA;
+    --bun-text-secondary: #A1A1AA;
+    --bun-border: #27272A;
+    --bun-shadow: rgba(0, 0, 0, 0.45);
+    --bun-accent: #10B981;
+    --bun-hero-bg: #09090B;
+    --bun-hero-text: #FAFAFA;
+    --bun-hero-muted: #A1A1AA;
   }
 
   html {
@@ -103,6 +103,15 @@
   .bun-shadow-md {
     box-shadow: 0 6px 16px -4px var(--bun-shadow);
   }
+}
+
+/* Soften internal tool controls across all 170 workspaces */
+.bun-workspace button:not([class*="rounded-"]),
+.bun-workspace label:not([class*="rounded-"]):has(input[type="file"]),
+.bun-workspace input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([class*="rounded-"]),
+.bun-workspace select:not([class*="rounded-"]),
+.bun-workspace textarea:not([class*="rounded-"]) {
+  border-radius: 0.5rem;
 }
 
 .bun-dot-grid {

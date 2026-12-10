@@ -41,7 +41,7 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
   };
 
   return (
-    <div className="w-full max-w-xl bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] p-6 sm:p-8">
+    <div className="w-full max-w-xl rounded-2xl bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] p-5 sm:p-7 shadow-sm">
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -49,30 +49,32 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         }}
         onDragLeave={() => setIsDragging(false)}
         onDrop={handleDrop}
-        className={`flex flex-col items-center justify-center gap-4 p-8 sm:p-10 border-[1.5px] border-dashed transition-colors cursor-pointer text-center ${
+        className={`flex flex-col items-center justify-center gap-4 p-8 sm:p-10 rounded-xl border-2 border-dashed transition-colors cursor-pointer text-center ${
           isDragging
             ? 'border-[#059669] bg-[#059669]/5'
-            : 'border-[var(--bun-border)]/45 bg-[var(--bun-surface-muted)] hover:border-[#059669]'
+            : 'border-[var(--bun-border)] bg-[var(--bun-surface-muted)]/60 hover:border-[#059669]'
         }`}
       >
-        {/* Crisp Editorial Swiss Drop SVG */}
+        {/* Soft Modern Drop Illustration */}
         <svg
-          width="96"
-          height="78"
+          width="88"
+          height="72"
           viewBox="0 0 96 78"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true"
         >
-          <rect x="14" y="10" width="56" height="52" fill="#E9EEE7" stroke="#0F172A" strokeWidth="2" />
-          <rect x="24" y="16" width="56" height="52" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2" />
-          <path d="M24 16H46V26H24V16Z" fill="#0F172A" />
-          <rect x="60" y="42" width="22" height="22" fill="#059669" stroke="#0F172A" strokeWidth="2" />
+          <rect x="14" y="10" width="56" height="52" rx="8" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="1.5" />
+          <rect x="24" y="16" width="56" height="52" rx="8" fill="#FFFFFF" stroke="#64748B" strokeWidth="1.5" />
+          <rect x="32" y="26" width="24" height="4" rx="2" fill="#CBD5E1" />
+          <rect x="32" y="34" width="36" height="4" rx="2" fill="#E2E8F0" />
+          <rect x="58" y="40" width="26" height="26" rx="8" fill="#059669" />
           <path
             d="M71 58V48M71 48L67 52M71 48L75 52"
             stroke="#FFFFFF"
-            strokeWidth="2"
-            strokeLinecap="square"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
 

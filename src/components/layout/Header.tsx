@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             <span>Changelog</span>
-            <span className="px-1.5 py-0.5 bg-[#059669] text-white font-mono text-[9px] font-extrabold uppercase tracking-wider">
+            <span className="px-2 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-bold">
               What&apos;s New
             </span>
           </button>
@@ -89,13 +89,13 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-1.5 sm:w-56 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-medium text-[var(--bun-text-secondary)] transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3 py-1.5 sm:w-56 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-medium text-[var(--bun-text-secondary)] transition-colors cursor-pointer"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline truncate flex-1 text-left">
               Global search...
             </span>
-            <kbd className="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-[var(--bun-surface-muted)] border border-[var(--bun-border)]/30 text-[var(--bun-text)]">
+            <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-[var(--bun-text)]">
               ⌘K
             </kbd>
           </button>
@@ -104,12 +104,12 @@ export const Header: React.FC<HeaderProps> = ({
             href="https://github.com/CoderSufiyan/makebun.site"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-[11px] font-bold uppercase tracking-wide transition-colors"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-semibold transition-colors"
             title="Makebun is MIT Open Source on GitHub"
           >
             <Github className="w-3.5 h-3.5" />
-            <span>MIT Open Source</span>
-            <span className="inline-flex items-center gap-0.5 text-[#059669] font-extrabold">
+            <span>Open Source</span>
+            <span className="inline-flex items-center gap-0.5 text-[#059669] font-bold">
               <Star className="w-3 h-3 fill-[#059669]" />
               {stars !== null ? stars.toLocaleString() : 'GitHub'}
             </span>
@@ -118,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] transition-colors cursor-pointer"
+            className="p-2 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] transition-colors cursor-pointer"
             aria-label="Toggle theme"
             title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >

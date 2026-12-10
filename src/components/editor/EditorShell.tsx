@@ -78,32 +78,32 @@ export const EditorShell: React.FC<EditorShellProps> = ({
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
+    <div className="bun-workspace min-h-[calc(100vh-4rem)] flex flex-col bg-[var(--bun-bg)] text-[var(--bun-text)]">
       {/* Top Studio Bar */}
-      <header className="sticky top-[58px] z-20 h-14 px-3 sm:px-6 bg-[var(--bun-surface-solid)] border-b-[1.5px] border-[var(--bun-border)] flex items-center justify-between gap-2">
+      <header className="sticky top-[58px] z-20 h-14 px-3 sm:px-6 bg-[var(--bun-surface-solid)] border-b border-[var(--bun-border)] flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] hover:border-[#059669] hover:text-[#059669] shrink-0 transition-colors cursor-pointer"
+            className="p-2 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] hover:border-[#059669] hover:text-[#059669] shrink-0 transition-colors cursor-pointer"
             aria-label="Back to Makebun home"
             title="Back to all tools"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <div className="w-8 h-8 border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] flex items-center justify-center shrink-0 text-[#059669]">
+          <div className="w-8 h-8 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-muted)] flex items-center justify-center shrink-0 text-[#059669]">
             <ToolIcon name={tool.icon} className="w-4 h-4" />
           </div>
 
           <div className="min-w-0">
-            <h1 className="font-display font-extrabold text-sm sm:text-base truncate">
+            <h1 className="font-display font-bold text-sm sm:text-base truncate">
               {tool.name}
             </h1>
-            <div className="hidden sm:flex items-center gap-2 font-mono text-[10px] font-bold uppercase text-[var(--bun-text-secondary)]">
-              <span>100% BROWSER-LOCAL</span>
+            <div className="hidden sm:flex items-center gap-2 text-[11px] font-medium text-[var(--bun-text-secondary)]">
+              <span>100% Browser-Local</span>
               {savedIndicator && (
-                <span className="inline-flex items-center gap-0.5 text-emerald-600 font-bold">
+                <span className="inline-flex items-center gap-0.5 text-emerald-600 font-semibold">
                   <Check className="w-3 h-3" /> {savedIndicator}
                 </span>
               )}
@@ -119,7 +119,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
                 type="button"
                 onClick={onUndo}
                 disabled={!canUndo}
-                className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#059669]"
+                className="p-2 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#059669] cursor-pointer"
                 aria-label="Undo"
                 title="Undo"
               >
@@ -129,7 +129,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
                 type="button"
                 onClick={onRedo}
                 disabled={!canRedo}
-                className="p-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#059669]"
+                className="p-2 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-bg)] disabled:opacity-35 hover:border-[#059669] cursor-pointer"
                 aria-label="Redo"
                 title="Redo"
               >
@@ -139,7 +139,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           )}
 
           {onUploadFile && (
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] text-xs font-bold cursor-pointer transition-colors">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bun-bg)] border border-[var(--bun-border)] hover:border-[#059669] text-xs font-semibold cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{uploadLabel}</span>
               <input
@@ -220,20 +220,20 @@ export const EditorShell: React.FC<EditorShellProps> = ({
         {/* Center Canvas Area */}
         <div className="flex-1 min-w-0 p-3 sm:p-6 flex flex-col items-center justify-center bun-dot-grid relative overflow-auto">
           {justExported && (
-            <div className="mb-3 flex flex-wrap items-center gap-2.5 px-4 py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[#16A34A] text-xs font-bold">
+            <div className="mb-3 flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-xl bg-[var(--bun-surface-solid)] border border-[#16A34A] text-xs font-semibold shadow-sm">
               <Check className="w-4 h-4 text-[#16A34A]" />
               <span>Done! File downloaded.</span>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 bg-[#141414] text-white px-2.5 py-1 text-[11px] font-bold hover:opacity-90"
+                className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] text-white px-2.5 py-1 text-[11px] font-semibold hover:opacity-90 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" /> Start New / Reset
               </button>
             </div>
           )}
           {statusMessage && (
-            <div className="mb-3 px-3.5 py-1.5 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] font-mono text-[11px] font-bold">
+            <div className="mb-4 px-4 py-1.5 rounded-full bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] text-xs font-medium text-[var(--bun-text-secondary)] shadow-sm">
               {statusMessage}
             </div>
           )}
@@ -241,7 +241,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
         </div>
 
         {/* Desktop Right Inspector */}
-        <aside className="hidden lg:block w-80 xl:w-88 shrink-0 border-l-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] p-4 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
+        <aside className="hidden lg:block w-80 xl:w-88 shrink-0 border-l border-[var(--bun-border)] bg-[var(--bun-surface-solid)] p-5 overflow-y-auto max-h-[calc(100vh-3.5rem)]">
           <div className="space-y-4">{controls}</div>
         </aside>
       </div>
@@ -253,7 +253,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
             className="fixed inset-0 bg-black/45"
             onClick={() => setMobileSheetOpen(false)}
           />
-          <div className="relative z-10 bg-[var(--bun-surface-solid)] border-t-[1.5px] border-[var(--bun-border)] p-5 max-h-[78vh] overflow-y-auto">
+          <div className="relative z-10 rounded-t-2xl bg-[var(--bun-surface-solid)] border-t border-[var(--bun-border)] p-5 max-h-[78vh] overflow-y-auto shadow-xl">
             <div className="flex items-center justify-between mb-4">
               <span className="font-display font-extrabold text-base">
                 Editor Settings

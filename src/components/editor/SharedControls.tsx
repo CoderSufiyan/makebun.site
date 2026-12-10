@@ -59,7 +59,7 @@ export const BackdropPicker: React.FC<{
         title={preset.label}
         aria-label={preset.label}
         style={{ background: preset.previewCss }}
-        className={`h-8 border-[1.5px] transition-transform ${
+        className={`h-8 rounded-lg border transition-transform cursor-pointer ${
           value === preset.id
             ? 'border-[#059669] ring-2 ring-[#059669]/40 scale-105'
             : 'border-[var(--bun-border)] hover:scale-105'
@@ -82,7 +82,7 @@ export const FormatScaleControls: React.FC<{
           key={fmt}
           type="button"
           onClick={() => onFormatChange(fmt)}
-          className={`py-1.5 text-xs font-bold uppercase border-[1.5px] transition-colors ${
+          className={`py-1.5 rounded-lg text-xs font-semibold uppercase border transition-colors cursor-pointer ${
             format === fmt
               ? 'bg-[#059669] text-white border-[#059669]'
               : 'bg-[var(--bun-bg)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'
@@ -100,7 +100,7 @@ export const FormatScaleControls: React.FC<{
             key={s}
             type="button"
             onClick={() => onScaleChange(s)}
-            className={`py-1.5 text-xs font-bold border-[1.5px] transition-colors ${
+            className={`py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
               scale === s
                 ? 'bg-[#059669] text-white border-[#059669]'
                 : 'bg-[var(--bun-bg)] border-[var(--bun-border)] hover:bg-[var(--bun-surface-muted)]'

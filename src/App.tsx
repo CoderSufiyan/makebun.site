@@ -337,7 +337,7 @@ export function App() {
             </ToolWorkspaceProvider>
             <section
               aria-label={`About ${activeEditorTool.name}`}
-              className="border-t-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface)] px-4 sm:px-8 py-8 space-y-6"
+              className="border-t border-[var(--bun-border)] bg-[var(--bun-surface)] px-4 sm:px-8 py-8 space-y-6"
             >
               <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -503,7 +503,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleOpenChangelog}
-                className="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 Full Changelog
                 <ArrowRight className="w-3.5 h-3.5" />
