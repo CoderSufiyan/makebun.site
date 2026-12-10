@@ -2,6 +2,7 @@ import React from 'react';
 import { Github, Moon, Search, Star, Sun } from 'lucide-react';
 import { useGitHubStars } from '@/hooks/useGitHubStars';
 import { MakebunLogo } from '@/components/ui/MakebunLogo';
+import { TOOL_REGISTRY } from '@/data/toolRegistry';
 
 interface HeaderProps {
   theme: 'light' | 'dark';
@@ -14,7 +15,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'all', label: '144 Tools' },
+  { id: 'all', label: `${TOOL_REGISTRY.length} Tools` },
   { id: 'pdf', label: 'PDF & OCR' },
   { id: 'images', label: 'Images' },
   { id: 'video', label: 'Video' },

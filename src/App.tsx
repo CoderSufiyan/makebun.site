@@ -489,6 +489,43 @@ export function App() {
 
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 space-y-10">
 
+          {/* NEW & RECENTLY ADDED TOOLS */}
+          <section className="space-y-4">
+            <div className="flex items-end justify-between gap-3 flex-wrap border-b border-[var(--bun-border)]/25 pb-3">
+              <div>
+                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#059669]">
+                  00 / NEW &amp; RECENTLY ADDED
+                </div>
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl mt-0.5">
+                  Just Shipped
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={handleOpenChangelog}
+                className="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                Full Changelog
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {['secret-sanitizer', 'pdf-unlock', 'local-ocr', 'pdf-redact']
+                .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
+                .filter((t): t is ToolDefinition => Boolean(t))
+                .map((tool) => (
+                  <ToolCard
+                    key={tool.id}
+                    tool={tool}
+                    isFavorite={favorites.includes(tool.id)}
+                    onToggleFavorite={handleToggleFavorite}
+                    onSelect={handleSelectTool}
+                  />
+                ))}
+            </div>
+          </section>
+
           {/* INSTANT SEARCH & CATEGORY FILTER BAR */}
           <section className="space-y-3">
             <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
@@ -498,7 +535,7 @@ export function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder='Filter all 144 tools by task (e.g. "ocr", "redact pdf", "strip exif", "video")...'
+                  placeholder={`Filter all ${TOOL_REGISTRY.length} tools by task (e.g. "unlock pdf", "blur secrets", "ocr", "video")...`}
                   className="w-full pl-10 pr-9 py-2.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-sm font-medium focus:outline-none focus:border-[#059669]"
                 />
                 {searchQuery && (
