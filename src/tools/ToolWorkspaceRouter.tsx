@@ -154,6 +154,56 @@ const PasswordGeneratorTool = lazy(() =>
     default: m.PasswordGeneratorTool,
   }))
 );
+const HeicConverterTool = lazy(() =>
+  import('@/tools/images/HeicConverterTool').then((m) => ({
+    default: m.HeicConverterTool,
+  }))
+);
+const VideoSubtitleBurnerTool = lazy(() =>
+  import('@/tools/video/VideoSubtitleBurnerTool').then((m) => ({
+    default: m.VideoSubtitleBurnerTool,
+  }))
+);
+const PdfFormFillerTool = lazy(() =>
+  import('@/tools/pdf/PdfFormFillerTool').then((m) => ({
+    default: m.PdfFormFillerTool,
+  }))
+);
+const AudioSilenceRemoverTool = lazy(() =>
+  import('@/tools/audio/AudioSilenceRemoverTool').then((m) => ({
+    default: m.AudioSilenceRemoverTool,
+  }))
+);
+const VideoFrameExtractorTool = lazy(() =>
+  import('@/tools/video/VideoFrameExtractorTool').then((m) => ({
+    default: m.VideoFrameExtractorTool,
+  }))
+);
+const SubtitleConverterTool = lazy(() =>
+  import('@/tools/captions/SubtitleConverterTool').then((m) => ({
+    default: m.SubtitleConverterTool,
+  }))
+);
+const ExifInspectorTool = lazy(() =>
+  import('@/tools/images/ExifInspectorTool').then((m) => ({
+    default: m.ExifInspectorTool,
+  }))
+);
+const JwtInspectorTool = lazy(() =>
+  import('@/tools/images/JwtInspectorTool').then((m) => ({
+    default: m.JwtInspectorTool,
+  }))
+);
+const TextDiffTool = lazy(() =>
+  import('@/tools/images/TextDiffTool').then((m) => ({
+    default: m.TextDiffTool,
+  }))
+);
+const OgPreviewGeneratorTool = lazy(() =>
+  import('@/tools/branding/OgPreviewGeneratorTool').then((m) => ({
+    default: m.OgPreviewGeneratorTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -731,7 +781,6 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
         return <DiagramAndNotesStudio tool={tool} onBack={onBack} />;
       case 'animated-counter-maker':
         return <AnimatedCounterTool tool={tool} onBack={onBack} />;
-      case 'video-frame-extractor':
       case 'gif-speed-and-reverse':
         return (
           <VideoFrameAndLoopTool
@@ -943,6 +992,83 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'password-generator':
         return (
           <PasswordGeneratorTool
+            tool={tool}
+            onBack={onBack}
+          />
+        );
+      case 'heic-converter':
+        return (
+          <HeicConverterTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'video-subtitle-burner':
+        return (
+          <VideoSubtitleBurnerTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-form-filler':
+        return (
+          <PdfFormFillerTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'audio-silence-remover':
+        return (
+          <AudioSilenceRemoverTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'video-frame-extractor':
+        return (
+          <VideoFrameExtractorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'subtitle-converter':
+        return (
+          <SubtitleConverterTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'exif-inspector':
+        return (
+          <ExifInspectorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'jwt-inspector':
+        return (
+          <JwtInspectorTool
+            tool={tool}
+            onBack={onBack}
+          />
+        );
+      case 'text-diff':
+        return (
+          <TextDiffTool
+            tool={tool}
+            onBack={onBack}
+          />
+        );
+      case 'og-preview-generator':
+        return (
+          <OgPreviewGeneratorTool
             tool={tool}
             onBack={onBack}
           />

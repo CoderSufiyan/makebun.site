@@ -12,6 +12,27 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-10-top-10-category-expansion',
+    date: '2026-12-10',
+    version: 'v2.7',
+    title: 'HEIC Converter, Subtitle Burner, PDF Form Filler & 6 More Category-Gap Tools (170 Tools)',
+    category: 'Feature',
+    summary:
+      'Shipped 9 new browser-local tools and upgraded Video Frame Extractor across Images, Video, PDF, Audio, Captions, Branding & Dev Utilities — bringing Makebun to 170 local tools.',
+    details: [
+      'HEIC & AVIF Converter (/tools/heic-converter): Batch convert iPhone .heic/.heif & .avif photos to JPG/PNG/WebP locally.',
+      'Video Subtitle Burner (/tools/video-subtitle-burner): Hardcode .srt/.vtt captions onto video locally.',
+      'Interactive PDF Form Filler (/tools/pdf-form-filler): Auto-detects AcroForm text inputs, checkboxes, dropdowns & radio groups.',
+      'Audio Silence Remover (/tools/audio-silence-remover): Automatically trims dead air & pauses from podcasts/voiceovers.',
+      'Video Frame Extractor (/tools/video-frame-extractor): Capture or copy full-resolution PNG stills from any video timestamp.',
+      'SRT / VTT Subtitle Converter (/tools/subtitle-converter): Convert .srt/.vtt/.txt and shift timestamps (+/- seconds).',
+      'EXIF & GPS Leak Inspector (/tools/exif-inspector): View hidden camera, software & GPS tags before stripping in 1 click.',
+      'Local JWT & Token Debugger (/tools/jwt-inspector): Decode headers/payloads and verify HS256/HS512 signatures offline.',
+      'Text, Code & JSON Diff (/tools/text-diff): Side-by-side local diffing with .diff patch export.',
+      'Open Graph Card & Meta Studio (/tools/og-preview-generator): Preview social cards, copy OG tags & export 1200×630 PNGs.',
+    ],
+  },
+  {
     id: '2026-12-10-hash-qr-stego-passgen',
     date: '2026-12-10',
     version: 'v2.6',
