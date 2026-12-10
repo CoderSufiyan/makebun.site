@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Moon, Search, Star, Sun } from 'lucide-react';
+import { Github, Moon, Star, Sun } from 'lucide-react';
 import { useGitHubStars } from '@/hooks/useGitHubStars';
 import { MakebunLogo } from '@/components/ui/MakebunLogo';
 import { TOOL_REGISTRY } from '@/data/toolRegistry';
@@ -7,7 +7,6 @@ import { TOOL_REGISTRY } from '@/data/toolRegistry';
 interface HeaderProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onOpenCommandPalette: () => void;
   onSelectCategory: (categoryId: string) => void;
   onNavigateSection: (sectionId: string) => void;
   onOpenChangelog: () => void;
@@ -24,7 +23,6 @@ const NAV_ITEMS = [
 export const Header: React.FC<HeaderProps> = ({
   theme,
   onToggleTheme,
-  onOpenCommandPalette,
   onSelectCategory,
   onNavigateSection,
   onOpenChangelog,
@@ -80,22 +78,8 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Right: Global Search (⌘K) + MIT Open Source + Theme */}
+        {/* Right: Open Source + Theme */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-1.5 sm:w-56 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-medium text-[var(--bun-text-secondary)] transition-colors cursor-pointer"
-          >
-            <Search className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline truncate flex-1 text-left">
-              Global search...
-            </span>
-            <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-[var(--bun-text)]">
-              ⌘K
-            </kbd>
-          </button>
-
           <a
             href="https://github.com/CoderSufiyan/makebun.site"
             target="_blank"

@@ -313,7 +313,6 @@ export function App() {
       <Header
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-        onOpenCommandPalette={() => setCommandPaletteOpen(true)}
         onSelectCategory={(catId) => {
           if (activeEditorTool || showChangelog) handleExitTool();
           setActiveView(catId);
@@ -414,9 +413,44 @@ export function App() {
                 <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] leading-relaxed">
                   {TOOL_REGISTRY.length} free tools for PDFs, photos, video, and audio. Your files never leave your device.
                 </p>
+
+                {/* Hero Search Bar */}
+                <div className="pt-2 max-w-xl mx-auto">
+                  <div className="relative flex items-center rounded-2xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] shadow-sm focus-within:border-[#059669] focus-within:ring-2 focus-within:ring-[#059669]/15 transition-all">
+                    <Search className="w-4.5 h-4.5 absolute left-4 text-[var(--bun-text-secondary)] pointer-events-none" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={`Search ${TOOL_REGISTRY.length} tools (e.g. "merge pdf", "heic", "blur")...`}
+                      className="w-full pl-11 pr-20 py-3.5 bg-transparent text-sm font-medium text-[var(--bun-text)] placeholder:text-[var(--bun-text-secondary)] focus:outline-none"
+                    />
+                    <div className="absolute right-3 flex items-center gap-1.5">
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="p-1 rounded-lg hover:bg-[var(--bun-surface-muted)] text-[var(--bun-text-secondary)] cursor-pointer"
+                          aria-label="Clear search"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setCommandPaletteOpen(true)}
+                        className="hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[var(--bun-surface-muted)] border border-[var(--bun-border)] text-[var(--bun-text-secondary)] hover:text-[#059669] hover:border-[#059669] cursor-pointer transition-colors"
+                        title="Open quick launcher (⌘K)"
+                      >
+                        ⌘K
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              {/* Most Used & Searched Tools */}
+              {/* Most Used & Searched Tools (hidden while typing in hero search so results sit right below) */}
+              {!searchQuery.trim() && (
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display font-bold text-sm sm:text-base text-[var(--bun-text)]">
@@ -457,33 +491,56 @@ export function App() {
                     ))}
                 </div>
               </div>
+              )}
             </div>
           </section>
 
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 space-y-10">
 
-          {/* INSTANT SEARCH & CATEGORY FILTER BAR */}
+          {/* CATEGORY FILTER BAR & SORT */}
           <section className="space-y-3">
-            <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--bun-text-secondary)]" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={`Search ${TOOL_REGISTRY.length} tools (e.g. "unlock pdf", "blur secrets", "heic", "video")...`}
-                  className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-sm font-medium focus:outline-none focus:border-[#059669] shadow-sm"
-                />
-                {searchQuery && (
+            <div className="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
+              <button
+                type="button"
+                onClick={() => setActiveView('explore')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
+                  activeView === 'explore'
+                    ? 'bg-[#059669] text-white border-[#059669]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
+                }`}
+              >
+                Featured
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveView('all')}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
+                  activeView === 'all'
+                    ? 'bg-[#059669] text-white border-[#059669]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
+                }`}
+              >
+                All ({TOOL_REGISTRY.length})
+              </button>
+              {CATEGORIES.map((cat) => {
+                const isActive = activeView === cat.id;
+                return (
                   <button
+                    key={cat.id}
                     type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-0.5 hover:bg-[var(--bun-surface-muted)]"
-                    aria-label="Clear search"
+                    onClick={() => setActiveView(cat.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#059669] text-white border-[#059669]'
+                        : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
+                    }`}
                   >
-                    <X className="w-4 h-4" />
+                    <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
+                    {cat.shortName}
                   </button>
-                )}
+                );
+              })}
               </div>
 
               <div className="relative flex items-center gap-2 shrink-0">
@@ -492,7 +549,7 @@ export function App() {
                   onClick={() => setSortMenuOpen((o) => !o)}
                   aria-label="Sort tools"
                   aria-expanded={sortMenuOpen}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-semibold focus:outline-none cursor-pointer transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-semibold focus:outline-none cursor-pointer transition-colors"
                 >
                   <span>
                     Sort: {sortBy === 'popular' ? 'Popular' : sortBy === 'new' ? 'Newest' : 'A–Z'}
@@ -534,50 +591,6 @@ export function App() {
                 )}
               </div>
             </div>
-
-            {/* Horizontally scrollable category pills */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              <button
-                type="button"
-                onClick={() => setActiveView('explore')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
-                  activeView === 'explore'
-                    ? 'bg-[#059669] text-white border-[#059669]'
-                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
-                }`}
-              >
-                Featured
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveView('all')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
-                  activeView === 'all'
-                    ? 'bg-[#059669] text-white border-[#059669]'
-                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
-                }`}
-              >
-                All ({TOOL_REGISTRY.length})
-              </button>
-              {CATEGORIES.map((cat) => {
-                const isActive = activeView === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setActiveView(cat.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[#059669] text-white border-[#059669]'
-                        : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
-                    }`}
-                  >
-                    <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
-                    {cat.shortName}
-                  </button>
-                );
-              })}
-            </div>
           </section>
 
           {/* TOOLS GRID */}
@@ -608,7 +621,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setActiveView('all')}
-                  className="font-mono text-xs font-bold uppercase px-3 py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="text-xs font-semibold px-3.5 py-2 rounded-lg bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   View all {TOOL_REGISTRY.length} tools
                   <ArrowRight className="w-3.5 h-3.5" />
