@@ -452,12 +452,12 @@ export function App() {
                       Quick:
                     </span>
                     {[
+                      { id: 'secret-sanitizer', label: 'Secret Sanitizer' },
+                      { id: 'pdf-unlock', label: 'Unlock PDF' },
                       { id: 'local-ocr', label: 'Local OCR' },
                       { id: 'pdf-redact', label: 'Search & Blackout' },
                       { id: 'exif-metadata-remover', label: 'Strip EXIF GPS' },
                       { id: 'merge-pdf', label: 'Merge PDF' },
-                      { id: 'background-remover', label: 'Remove BG' },
-                      { id: 'video-editor', label: 'Video Studio' },
                     ].map((quick) => {
                       const t = TOOL_REGISTRY.find((x) => x.id === quick.id);
                       if (!t) return null;

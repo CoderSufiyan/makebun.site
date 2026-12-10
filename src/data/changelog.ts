@@ -12,6 +12,22 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-10-privacy-pdf-expansion',
+    date: '2026-12-10',
+    version: 'v2.3',
+    title: 'PDF Password Remover, Secret Sanitizer & 3 New PDF Utilities (149 Tools)',
+    category: 'Privacy',
+    summary:
+      'Added 5 new high-demand browser-local privacy & PDF tools — unlock PDFs, sanitize API keys/secrets in text or screenshots, add Bates page numbers, strip PDF metadata, and extract text.',
+    details: [
+      'Secret & PII Sanitizer (/tools/secret-sanitizer): Auto-detects & masks API keys, JWTs, DB URLs, emails, & IPs in pasted text/logs, or scans screenshots via local OCR to auto-blur/blackout secrets.',
+      'Remove PDF Password & Unlock (/tools/pdf-unlock): Decrypts user-locked or restriction-locked PDFs 100% locally and exports an unlocked copy.',
+      'PDF Metadata Editor & Stripper (/tools/pdf-metadata): Inspects hidden Author, Creator, Producer, & Keywords fields and strips them in 1 click without rasterizing.',
+      'PDF Page Numbers & Bates Stamp (/tools/pdf-page-numbers): Adds vector page numbers or DOC-0001 Bates stamps to any corner.',
+      'PDF Text Extractor (/tools/pdf-to-text): Instant multi-page text extraction with .TXT and .MD download.',
+    ],
+  },
+  {
     id: '2026-12-07-swiss-redesign',
     date: '2026-12-07',
     version: 'v2.2',

@@ -69,6 +69,31 @@ const LocalOcrTool = lazy(() =>
     default: m.LocalOcrTool,
   }))
 );
+const PdfUnlockTool = lazy(() =>
+  import('@/tools/pdf/PdfUnlockTool').then((m) => ({
+    default: m.PdfUnlockTool,
+  }))
+);
+const PdfPageNumbersTool = lazy(() =>
+  import('@/tools/pdf/PdfPageNumbersTool').then((m) => ({
+    default: m.PdfPageNumbersTool,
+  }))
+);
+const PdfMetadataTool = lazy(() =>
+  import('@/tools/pdf/PdfMetadataTool').then((m) => ({
+    default: m.PdfMetadataTool,
+  }))
+);
+const PdfToTextTool = lazy(() =>
+  import('@/tools/pdf/PdfToTextTool').then((m) => ({
+    default: m.PdfToTextTool,
+  }))
+);
+const SecretSanitizerTool = lazy(() =>
+  import('@/tools/images/SecretSanitizerTool').then((m) => ({
+    default: m.SecretSanitizerTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -722,6 +747,46 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'local-ocr':
         return (
           <LocalOcrTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-unlock':
+        return (
+          <PdfUnlockTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-page-numbers':
+        return (
+          <PdfPageNumbersTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-metadata':
+        return (
+          <PdfMetadataTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-to-text':
+        return (
+          <PdfToTextTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'secret-sanitizer':
+        return (
+          <SecretSanitizerTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

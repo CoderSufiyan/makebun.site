@@ -109,6 +109,7 @@ export async function inspectFileLocally(file: File): Promise<FileInspection> {
       );
       if (metaFields.length > 0) {
         warnings.push(`PDF metadata found (${metaFields.join(', ')})`);
+        suggestedToolIds = ['pdf-metadata', 'pdf-redact', 'pdf-unlock', 'pdf-page-numbers', 'pdf-to-text'];
       }
 
       if (doc.numPages > 0) {
@@ -120,14 +121,20 @@ export async function inspectFileLocally(file: File): Promise<FileInspection> {
         );
         if (chars < 15) {
           specs.push('Scanned / Image PDF');
-          suggestedToolIds = ['local-ocr', 'pdf-redact', 'pdf-to-images', 'merge-pdf'];
+          suggestedToolIds = ['local-ocr', 'pdf-redact', 'pdf-metadata', 'pdf-unlock', 'pdf-to-images'];
         } else {
           specs.push('Searchable text');
         }
       }
       if (warnings.length === 0) cleanBadge = 'No author metadata';
-    } catch {
-      specs.push('PDF');
+    } catch (err: unknown) {
+      const e = err as { name?: string; code?: number };
+      if (e?.name === 'PasswordException' || e?.code === 1 || e?.code === 2) {
+        warnings.push('Password protected PDF');
+        suggestedToolIds = ['pdf-unlock', 'merge-pdf', 'pdf-to-images'];
+      } else {
+        specs.push('PDF');
+      }
     }
   } else if (type === 'image/svg+xml' || ext === 'svg') {
     kindLabel = 'SVG Vector';
@@ -168,8 +175,8 @@ export async function inspectFileLocally(file: File): Promise<FileInspection> {
     }
 
     suggestedToolIds = warnings.length > 0
-      ? ['exif-metadata-remover', 'local-ocr', 'image-compressor', 'background-remover', 'image-format-converter']
-      : ['local-ocr', 'background-remover', 'image-compressor', 'screenshot-beautifier', 'exif-metadata-remover'];
+      ? ['exif-metadata-remover', 'secret-sanitizer', 'local-ocr', 'image-compressor', 'background-remover']
+      : ['secret-sanitizer', 'local-ocr', 'background-remover', 'image-compressor', 'exif-metadata-remover'];
   } else if (type.startsWith('video/') || ['mp4', 'webm', 'mov'].includes(ext)) {
     kindLabel = ext ? `${ext.toUpperCase()} Video` : 'Video';
     suggestedToolIds = ['video-editor', 'video-compressor', 'video-trimmer', 'video-to-gif', 'automatic-transcription'];
