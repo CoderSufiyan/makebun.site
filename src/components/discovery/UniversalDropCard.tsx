@@ -132,8 +132,8 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
       />
 
       {/* Inspector Header */}
-      <div className="flex items-center justify-between text-xs font-semibold border-b border-[var(--bun-border)] pb-2.5">
-        <span>Instant File Inspector</span>
+      <div className="flex items-center justify-between text-xs font-semibold pb-1">
+        <span className="text-[var(--bun-text-secondary)]">Instant File Inspector</span>
         <span className="hidden sm:inline font-mono text-[11px] text-[#059669]">⌘V to paste</span>
         <span className="sm:hidden text-[11px] text-[#059669]">Tap to attach</span>
       </div>
@@ -190,7 +190,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
           )}
         </div>
       ) : (
-        <div className="border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-bg)] p-4 space-y-3">
+        <div className="rounded-xl border border-[var(--bun-border)] bg-[var(--bun-bg)] p-4 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-2.5 min-w-0">
               {inspection.previewUrl && (
@@ -253,7 +253,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
                   key={tool.id}
                   type="button"
                   onClick={() => onSelectTool(tool, inspection.file)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:bg-[#059669] hover:text-white hover:border-[#059669] text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:bg-[#059669] hover:text-white hover:border-[#059669] text-xs font-semibold transition-colors cursor-pointer"
                 >
                   <ToolIcon name={tool.icon} className="w-3.5 h-3.5" />
                   {tool.name}
@@ -263,22 +263,6 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
           </div>
         </div>
       )}
-
-      {/* Bottom 3-Column Monospace Metrics */}
-      <div className="grid grid-cols-3 border-t border-[var(--bun-border)] pt-3 font-mono">
-        <div>
-          <div className="text-lg sm:text-xl font-extrabold">{TOOL_REGISTRY.length}</div>
-          <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Tools Ready</div>
-        </div>
-        <div>
-          <div className="text-lg sm:text-xl font-extrabold">0 KB</div>
-          <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Uploaded</div>
-        </div>
-        <div>
-          <div className="text-lg sm:text-xl font-extrabold text-[#059669]">MIT</div>
-          <div className="text-[10px] uppercase text-[var(--bun-text-secondary)]">Open Source</div>
-        </div>
-      </div>
     </div>
   );
 };

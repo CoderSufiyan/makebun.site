@@ -35,9 +35,9 @@ export const Header: React.FC<HeaderProps> = ({
   const stars = useGitHubStars();
 
   return (
-    <header className="sticky top-0 z-40 h-[58px] bg-[var(--bun-bg)] border-b-[1.5px] border-[var(--bun-border)]">
+    <header className="sticky top-0 z-40 h-[58px] bg-[var(--bun-surface-solid)]/90 backdrop-blur-md border-b border-[var(--bun-border)]">
       <div className="h-full max-w-[1440px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
-        {/* Left: Swiss Geometric M Logo + MAKEBUN */}
+        {/* Left: Lowercase cursive m logo + makebun */}
         <a
           href="#top"
           onClick={(e) => {
@@ -45,16 +45,16 @@ export const Header: React.FC<HeaderProps> = ({
             onSelectCategory('explore');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-2.5 shrink-0 group"
+          className="flex items-center gap-2 shrink-0 group"
         >
-          <MakebunLogo className="w-7 h-7 border border-[var(--bun-border)] shrink-0" />
-          <span className="font-display font-extrabold text-base sm:text-lg tracking-tight uppercase group-hover:text-[#059669] transition-colors">
-            MAKEBUN
+          <MakebunLogo className="w-7 h-7 shrink-0" />
+          <span className="font-brand text-2xl sm:text-[26px] leading-none lowercase tracking-normal group-hover:text-[#059669] transition-colors">
+            makebun
           </span>
         </a>
 
-        {/* Center: Clean Swiss Uppercase Links */}
-        <nav className="hidden lg:flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.08em]">
+        {/* Center: Clean Nav Links */}
+        <nav className="hidden lg:flex items-center gap-6 text-xs font-semibold">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}

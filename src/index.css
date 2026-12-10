@@ -58,6 +58,10 @@
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: -0.03em;
   }
+
+  .font-brand {
+    font-family: 'Brush Script MT', 'Segoe Script', 'Apple Chancery', cursive;
+  }
 }
 
 /* Soft Modern Emerald Surfaces & Controls */
