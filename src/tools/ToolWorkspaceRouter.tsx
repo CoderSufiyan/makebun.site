@@ -134,6 +134,26 @@ const VoiceAnonymizerTool = lazy(() =>
     default: m.VoiceAnonymizerTool,
   }))
 );
+const HashVerifierTool = lazy(() =>
+  import('@/tools/images/HashVerifierTool').then((m) => ({
+    default: m.HashVerifierTool,
+  }))
+);
+const QrScannerTool = lazy(() =>
+  import('@/tools/images/QrScannerTool').then((m) => ({
+    default: m.QrScannerTool,
+  }))
+);
+const ImageSteganographyTool = lazy(() =>
+  import('@/tools/images/ImageSteganographyTool').then((m) => ({
+    default: m.ImageSteganographyTool,
+  }))
+);
+const PasswordGeneratorTool = lazy(() =>
+  import('@/tools/images/PasswordGeneratorTool').then((m) => ({
+    default: m.PasswordGeneratorTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -893,6 +913,37 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
           <VoiceAnonymizerTool
             tool={tool}
             initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'hash-verifier':
+        return (
+          <HashVerifierTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'qr-scanner':
+        return (
+          <QrScannerTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'image-steganography':
+        return (
+          <ImageSteganographyTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'password-generator':
+        return (
+          <PasswordGeneratorTool
+            tool={tool}
             onBack={onBack}
           />
         );

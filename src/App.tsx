@@ -511,7 +511,7 @@ export function App() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {['data-pii-scrubber', 'pdf-flatten', 'pdf-diff', 'voice-anonymizer']
+              {['hash-verifier', 'qr-scanner', 'image-steganography', 'password-generator']
                 .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
                 .filter((t): t is ToolDefinition => Boolean(t))
                 .map((tool) => (

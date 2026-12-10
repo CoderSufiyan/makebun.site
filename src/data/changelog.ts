@@ -12,6 +12,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-10-hash-qr-stego-passgen',
+    date: '2026-12-10',
+    version: 'v2.6',
+    title: 'Hash Verifier, QR Safety Scanner, Image Steganography & Passphrase Generator (161 Tools)',
+    category: 'Privacy',
+    summary:
+      'Added 4 cryptographic & inspection utilities plus 1-click Copy Image to clipboard across redacted image tools, bringing Makebun to 161 browser-local tools.',
+    details: [
+      'File Hash & Checksum Verifier (/tools/hash-verifier): Computes SHA-256, SHA-384, SHA-512, and SHA-1 digests locally and verifies expected publisher checksums.',
+      'QR Code Safety Scanner (/tools/qr-scanner): Decodes QR screenshots locally and flags shortened URLs, HTTP links, or IP hosts before opening.',
+      'Image Steganography (/tools/image-steganography): Hides and extracts passphrase-protected secret notes inside lossless PNGs via LSB pixel encoding.',
+      'Passphrase & Secret Generator (/tools/password-generator): Generates Diceware passphrases, random passwords, API tokens, and UUIDs with an offline entropy meter.',
+    ],
+  },
+  {
     id: '2026-12-10-privacy-diff-flatten-scrubber',
     date: '2026-12-10',
     version: 'v2.5',
