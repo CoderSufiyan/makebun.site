@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   AppWindow,
+  Archive,
   Box,
   Camera,
   Captions,
@@ -24,6 +25,7 @@ import {
   Laptop,
   Layers,
   LayoutGrid,
+  Lock,
   Maximize2,
   Megaphone,
   MessageSquareQuote,
@@ -42,6 +44,7 @@ import {
   Scaling,
   Scissors,
   Share2,
+  Shield,
   Smartphone,
   Sparkles,
   Stamp,
@@ -59,6 +62,7 @@ import type { AccentColorToken } from '@/types/tool';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   AppWindow,
+  Archive,
   Box,
   Camera,
   Captions,
@@ -82,6 +86,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Laptop,
   Layers,
   LayoutGrid,
+  Lock,
   Maximize2,
   Megaphone,
   MessageSquareQuote,
@@ -100,6 +105,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Scaling,
   Scissors,
   Share2,
+  Shield,
   Smartphone,
   Sparkles,
   Stamp,

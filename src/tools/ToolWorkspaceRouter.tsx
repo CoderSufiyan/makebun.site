@@ -94,6 +94,26 @@ const SecretSanitizerTool = lazy(() =>
     default: m.SecretSanitizerTool,
   }))
 );
+const PdfProtectTool = lazy(() =>
+  import('@/tools/pdf/PdfProtectTool').then((m) => ({
+    default: m.PdfProtectTool,
+  }))
+);
+const FaceAndPlateBlurTool = lazy(() =>
+  import('@/tools/images/FaceAndPlateBlurTool').then((m) => ({
+    default: m.FaceAndPlateBlurTool,
+  }))
+);
+const BatchPrivacyZipTool = lazy(() =>
+  import('@/tools/images/BatchPrivacyZipTool').then((m) => ({
+    default: m.BatchPrivacyZipTool,
+  }))
+);
+const FileVaultTool = lazy(() =>
+  import('@/tools/images/FileVaultTool').then((m) => ({
+    default: m.FileVaultTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -787,6 +807,38 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'secret-sanitizer':
         return (
           <SecretSanitizerTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-protect':
+        return (
+          <PdfProtectTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'face-blur':
+        return (
+          <FaceAndPlateBlurTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'batch-privacy-zip':
+        return (
+          <BatchPrivacyZipTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'file-vault':
+        return (
+          <FileVaultTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

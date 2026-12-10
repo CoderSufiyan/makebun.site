@@ -12,6 +12,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-10-privacy-vault-suite',
+    date: '2026-12-10',
+    version: 'v2.4',
+    title: 'PDF Password Lock, Auto Face Blur, Batch Sanitize & ZIP, & AES-256 Vault (153 Tools)',
+    category: 'Privacy',
+    summary:
+      'Shipped 4 new zero-upload privacy power tools plus a "Just Shipped" spotlight strip below the hero — bringing Makebun to 153 local browser tools.',
+    details: [
+      'PDF Password Protect & Lock (/tools/pdf-protect): Encrypt any PDF locally with a user/owner password and disable printing, copying, or editing.',
+      'Auto Face & Plate Blur (/tools/face-blur): On-device Transformers.js object detection automatically blurs people and vehicles, with manual drag-to-blur/pixelate boxes.',
+      'Batch Sanitize & ZIP (/tools/batch-privacy-zip): Drop 10–50 mixed photos and PDFs to strip EXIF GPS, strip PDF metadata, compress images, and export one clean .zip with a privacy report.',
+      'AES-256 File Encryptor (/tools/file-vault): Encrypt or decrypt any file (.pdf, .zip, .env, photo) with Web Crypto AES-256-GCM + PBKDF2 inside your browser.',
+    ],
+  },
+  {
     id: '2026-12-10-privacy-pdf-expansion',
     date: '2026-12-10',
     version: 'v2.3',

@@ -109,7 +109,7 @@ export async function inspectFileLocally(file: File): Promise<FileInspection> {
       );
       if (metaFields.length > 0) {
         warnings.push(`PDF metadata found (${metaFields.join(', ')})`);
-        suggestedToolIds = ['pdf-metadata', 'pdf-redact', 'pdf-unlock', 'pdf-page-numbers', 'pdf-to-text'];
+        suggestedToolIds = ['pdf-metadata', 'pdf-protect', 'pdf-redact', 'pdf-unlock', 'batch-privacy-zip'];
       }
 
       if (doc.numPages > 0) {
@@ -175,8 +175,8 @@ export async function inspectFileLocally(file: File): Promise<FileInspection> {
     }
 
     suggestedToolIds = warnings.length > 0
-      ? ['exif-metadata-remover', 'secret-sanitizer', 'local-ocr', 'image-compressor', 'background-remover']
-      : ['secret-sanitizer', 'local-ocr', 'background-remover', 'image-compressor', 'exif-metadata-remover'];
+      ? ['exif-metadata-remover', 'batch-privacy-zip', 'face-blur', 'secret-sanitizer', 'image-compressor']
+      : ['face-blur', 'secret-sanitizer', 'local-ocr', 'background-remover', 'exif-metadata-remover'];
   } else if (type.startsWith('video/') || ['mp4', 'webm', 'mov'].includes(ext)) {
     kindLabel = ext ? `${ext.toUpperCase()} Video` : 'Video';
     suggestedToolIds = ['video-editor', 'video-compressor', 'video-trimmer', 'video-to-gif', 'automatic-transcription'];

@@ -511,7 +511,7 @@ export function App() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {['secret-sanitizer', 'pdf-unlock', 'local-ocr', 'pdf-redact']
+              {['pdf-protect', 'face-blur', 'batch-privacy-zip', 'file-vault']
                 .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
                 .filter((t): t is ToolDefinition => Boolean(t))
                 .map((tool) => (
