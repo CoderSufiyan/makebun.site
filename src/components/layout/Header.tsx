@@ -15,12 +15,10 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'all', label: `${TOOL_REGISTRY.length} Tools` },
-  { id: 'pdf', label: 'PDF & OCR' },
+  { id: 'all', label: `All ${TOOL_REGISTRY.length} Tools` },
+  { id: 'pdf', label: 'PDF' },
   { id: 'images', label: 'Images' },
   { id: 'video', label: 'Video' },
-  { id: 'screen-recording', label: 'Screen Rec' },
-  { id: 'ai-tools', label: 'Local AI' },
 ];
 
 export const Header: React.FC<HeaderProps> = ({
@@ -78,9 +76,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             <span>Changelog</span>
-            <span className="px-2 py-0.5 rounded-full bg-[#059669] text-white text-[10px] font-bold">
-              What&apos;s New
-            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
           </button>
         </nav>
 

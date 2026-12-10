@@ -400,53 +400,24 @@ export function App() {
         ) : (
         /* Main Content Area */
         <main className="flex-1 min-w-0 w-full">
-          {/* SIMPLIFIED CENTERED HERO + MOST USED TOOLS */}
+          {/* CLEAN CENTERED HERO + MOST USED TOOLS */}
           <section className="border-b border-[var(--bun-border)] bg-gradient-to-b from-[var(--bun-surface-solid)] to-[var(--bun-bg)]">
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
-              <div className="max-w-3xl mx-auto text-center space-y-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#059669]/10 text-[#059669] text-xs font-semibold">
-                  Open source · Free forever · No signups
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-10">
+              <div className="max-w-2xl mx-auto text-center space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#059669]/10 text-[#059669] text-xs font-semibold">
+                  Open source · Free · No signups
                 </div>
-                <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] tracking-[-0.03em]">
+                <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-[-0.03em]">
                   Everything runs in your browser.{' '}
-                  <span className="text-[#059669]">Private, safe &amp; open source.</span>
+                  <span className="text-[#059669]">Private &amp; safe.</span>
                 </h1>
-                <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] max-w-2xl mx-auto leading-relaxed">
-                  {TOOL_REGISTRY.length} free tools for PDFs, photos, video, and audio. Your files stay on your device — zero uploads, zero watermarks, zero tracking.
+                <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] leading-relaxed">
+                  {TOOL_REGISTRY.length} free tools for PDFs, photos, video, and audio. Your files never leave your device.
                 </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveView('all');
-                      handleNavigateSection('tools-grid');
-                    }}
-                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#059669] text-white text-xs sm:text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
-                  >
-                    Explore {TOOL_REGISTRY.length} Tools
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </button>
-                  <a
-                    href="https://github.com/CoderSufiyan/makebun.site"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs sm:text-sm font-semibold transition-colors shadow-sm"
-                  >
-                    <Github className="w-4 h-4 shrink-0" />
-                    <span>GitHub (MIT)</span>
-                    {stars !== null && (
-                      <span className="inline-flex items-center gap-0.5 text-[#059669] font-bold">
-                        <Star className="w-3.5 h-3.5 fill-[#059669]" />
-                        {stars.toLocaleString()}
-                      </span>
-                    )}
-                  </a>
-                </div>
               </div>
 
               {/* Most Used & Searched Tools */}
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
                   <h2 className="font-display font-bold text-sm sm:text-base text-[var(--bun-text)]">
                     Most Used Tools
@@ -459,7 +430,7 @@ export function App() {
                     }}
                     className="text-xs font-semibold text-[#059669] hover:underline cursor-pointer"
                   >
-                    View all {TOOL_REGISTRY.length} →
+                    Browse all {TOOL_REGISTRY.length} →
                   </button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -490,43 +461,6 @@ export function App() {
           </section>
 
           <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 space-y-10">
-
-          {/* NEW & RECENTLY ADDED TOOLS */}
-          <section className="space-y-4">
-            <div className="flex items-end justify-between gap-3 flex-wrap border-b border-[var(--bun-border)]/25 pb-3">
-              <div>
-                <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#059669]">
-                  00 / NEW &amp; RECENTLY ADDED
-                </div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl mt-0.5">
-                  Just Shipped
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={handleOpenChangelog}
-                className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-              >
-                Full Changelog
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {['heic-converter', 'video-subtitle-burner', 'pdf-form-filler', 'jwt-inspector']
-                .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
-                .filter((t): t is ToolDefinition => Boolean(t))
-                .map((tool) => (
-                  <ToolCard
-                    key={tool.id}
-                    tool={tool}
-                    isFavorite={favorites.includes(tool.id)}
-                    onToggleFavorite={handleToggleFavorite}
-                    onSelect={handleSelectTool}
-                  />
-                ))}
-            </div>
-          </section>
 
           {/* INSTANT SEARCH & CATEGORY FILTER BAR */}
           <section className="space-y-3">
