@@ -5,7 +5,7 @@ import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
 import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import { ControlSection, RangeControl } from '@/components/editor/SharedControls';
-import { downloadBlob } from '@/engines/export-engine/imageExport';
+import { copyCanvasToClipboard, downloadBlob } from '@/engines/export-engine/imageExport';
 
 interface BlurBox {
   id: string;
@@ -37,6 +37,7 @@ export const FaceAndPlateBlurTool: React.FC<{
   const [blurStyle, setBlurStyle] = useState<'blur' | 'pixelate' | 'blackout'>('blur');
   const [blurRadius, setBlurRadius] = useState(22);
   const [isDetecting, setIsDetecting] = useState(false);
+  const [copiedImage, setCopiedImage] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(
     'Drop a photo — on-device AI auto-detects faces/people & vehicles/plates to blur locally.'
   );
@@ -164,8 +165,8 @@ export const FaceAndPlateBlurTool: React.FC<{
     };
   };
 
-  const handleExport = async () => {
-    if (!imgSrc || !dims.w) return;
+  const renderBlurredCanvas = async (): Promise<HTMLCanvasElement | null> => {
+    if (!imgSrc || !dims.w) return null;
     const img = new Image();
     await new Promise<void>((res) => {
       img.onload = () => res();
@@ -175,7 +176,7 @@ export const FaceAndPlateBlurTool: React.FC<{
     canvas.width = dims.w;
     canvas.height = dims.h;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return null;
     ctx.drawImage(img, 0, 0);
 
     for (const b of boxes) {
@@ -211,13 +212,31 @@ export const FaceAndPlateBlurTool: React.FC<{
         ctx.restore();
       }
     }
+    return canvas;
+  };
 
+  const handleExport = async () => {
+    const canvas = await renderBlurredCanvas();
+    if (!canvas) return;
     canvas.toBlob((blob) => {
       if (blob) {
         downloadBlob(blob, 'face-plate-blurred.png');
         setStatusMessage('Exported clean PNG with EXIF stripped & blurred regions.');
       }
     }, 'image/png');
+  };
+
+  const handleCopyImage = async () => {
+    const canvas = await renderBlurredCanvas();
+    if (!canvas) return;
+    try {
+      await copyCanvasToClipboard(canvas);
+      setCopiedImage(true);
+      setStatusMessage('Copied clean redacted PNG to clipboard!');
+      setTimeout(() => setCopiedImage(false), 1800);
+    } catch (err) {
+      setStatusMessage(err instanceof Error ? err.message : 'Failed to copy image.');
+    }
   };
 
   return (
@@ -230,6 +249,8 @@ export const FaceAndPlateBlurTool: React.FC<{
       onUploadFile={(f) => void loadFile(f)}
       exportLabel="Download Clean PNG"
       onExport={imgSrc && !isDetecting ? () => void handleExport() : undefined}
+      onCopyImage={imgSrc && !isDetecting ? () => void handleCopyImage() : undefined}
+      copiedImage={copiedImage}
       onReset={imgSrc ? handleReset : undefined}
       controls={
         <div className="space-y-4">

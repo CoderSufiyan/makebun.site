@@ -86,3 +86,14 @@ export function loadImageFromDataUrl(dataUrl: string): Promise<HTMLImageElement>
     img.src = dataUrl;
   });
 }
+
+export async function copyCanvasToClipboard(canvas: HTMLCanvasElement): Promise<void> {
+  if (typeof ClipboardItem === 'undefined' || !navigator.clipboard?.write) {
+    throw new Error('Clipboard image copy is not supported in this browser.');
+  }
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, 'image/png')
+  );
+  if (!blob) throw new Error('Failed to render PNG for clipboard.');
+  await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+}

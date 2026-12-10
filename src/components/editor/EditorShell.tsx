@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  Copy,
   Download,
   Redo2,
   RotateCcw,
@@ -28,6 +29,9 @@ interface EditorShellProps {
   exportLabel?: string;
   isExporting?: boolean;
   onExport?: () => void;
+  onCopyImage?: () => void;
+  copyImageLabel?: string;
+  copiedImage?: boolean;
   statusMessage?: string | null;
   savedIndicator?: string | null;
   onReset?: () => void;
@@ -48,6 +52,9 @@ export const EditorShell: React.FC<EditorShellProps> = ({
   exportLabel = 'Export',
   isExporting = false,
   onExport,
+  onCopyImage,
+  copyImageLabel = 'Copy Image',
+  copiedImage = false,
   statusMessage,
   savedIndicator,
   onReset,
@@ -177,6 +184,22 @@ export const EditorShell: React.FC<EditorShellProps> = ({
             <RotateCcw className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Start Over</span>
           </button>
+
+          {onCopyImage && (
+            <button
+              type="button"
+              onClick={onCopyImage}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] text-xs font-bold transition-colors cursor-pointer"
+              title="Copy redacted image to clipboard"
+            >
+              {copiedImage ? (
+                <Check className="w-3.5 h-3.5 text-[#059669]" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+              <span>{copiedImage ? 'Copied!' : copyImageLabel}</span>
+            </button>
+          )}
 
           {onExport && (
             <button

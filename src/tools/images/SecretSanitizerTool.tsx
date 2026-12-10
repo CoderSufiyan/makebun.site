@@ -5,7 +5,7 @@ import type { ToolDefinition } from '@/types/tool';
 import { EditorShell } from '@/components/editor/EditorShell';
 import { ToolDropzoneCard } from '@/components/editor/ToolDropzoneCard';
 import { ControlSection, RangeControl } from '@/components/editor/SharedControls';
-import { downloadBlob } from '@/engines/export-engine/imageExport';
+import { copyCanvasToClipboard, downloadBlob } from '@/engines/export-engine/imageExport';
 
 interface SecretRule {
   id: string;
@@ -264,8 +264,10 @@ export const SecretSanitizerTool: React.FC<{
     };
   };
 
-  const handleExportImage = async () => {
-    if (!imgSrc || !imgDims.w) return;
+  const [copiedImage, setCopiedImage] = useState(false);
+
+  const renderSanitizedCanvas = async (): Promise<HTMLCanvasElement | null> => {
+    if (!imgSrc || !imgDims.w) return null;
     const img = new Image();
     await new Promise<void>((res) => {
       img.onload = () => res();
@@ -275,7 +277,7 @@ export const SecretSanitizerTool: React.FC<{
     canvas.width = imgDims.w;
     canvas.height = imgDims.h;
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return null;
     ctx.drawImage(img, 0, 0);
 
     for (const b of boxes) {
@@ -296,13 +298,31 @@ export const SecretSanitizerTool: React.FC<{
         ctx.restore();
       }
     }
+    return canvas;
+  };
 
+  const handleExportImage = async () => {
+    const canvas = await renderSanitizedCanvas();
+    if (!canvas) return;
     canvas.toBlob((blob) => {
       if (blob) {
         downloadBlob(blob, 'sanitized-screenshot.png');
         setStatusMessage('Exported sanitized PNG screenshot.');
       }
     }, 'image/png');
+  };
+
+  const handleCopyImage = async () => {
+    const canvas = await renderSanitizedCanvas();
+    if (!canvas) return;
+    try {
+      await copyCanvasToClipboard(canvas);
+      setCopiedImage(true);
+      setStatusMessage('Copied redacted screenshot to clipboard!');
+      setTimeout(() => setCopiedImage(false), 1800);
+    } catch (err) {
+      setStatusMessage(err instanceof Error ? err.message : 'Failed to copy image.');
+    }
   };
 
   const handleCopyText = async () => {
@@ -321,6 +341,8 @@ export const SecretSanitizerTool: React.FC<{
       uploadLabel="Upload Screenshot"
       onUploadFile={(f) => void scanScreenshot(f)}
       exportLabel={mode === 'image' ? 'Download Clean PNG' : 'Download Clean .TXT'}
+      onCopyImage={mode === 'image' && imgSrc ? () => void handleCopyImage() : undefined}
+      copiedImage={copiedImage}
       onExport={
         mode === 'image'
           ? imgSrc

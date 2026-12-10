@@ -9,6 +9,7 @@ import {
 } from '@/components/editor/SharedControls';
 import { createSampleScreenshotCanvas } from '@/engines/canvas-engine/canvasHelpers';
 import {
+  copyCanvasToClipboard,
   exportCanvasImage,
   formatFileSize,
   loadImageFromFile,
@@ -40,6 +41,7 @@ export const ScreenshotBlurTool: React.FC<{
 
   const [format, setFormat] = useState<ImageExportFormat>('png');
   const [isExporting, setIsExporting] = useState(false);
+  const [copiedImage, setCopiedImage] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(
     'Drag anywhere on the image to redact sensitive info.'
   );
@@ -167,6 +169,20 @@ export const ScreenshotBlurTool: React.FC<{
     }
   };
 
+  const handleCopyImage = async () => {
+    if (!source) return;
+    const out = document.createElement('canvas');
+    renderCanvas(out, false);
+    try {
+      await copyCanvasToClipboard(out);
+      setCopiedImage(true);
+      setStatusMessage('Copied redacted screenshot to clipboard!');
+      setTimeout(() => setCopiedImage(false), 1800);
+    } catch (err) {
+      setStatusMessage(err instanceof Error ? err.message : 'Failed to copy image.');
+    }
+  };
+
   const controls = (
     <>
       <ControlSection title="Redaction Mode">
@@ -241,6 +257,8 @@ export const ScreenshotBlurTool: React.FC<{
       }}
       exportLabel={`Export ${format.toUpperCase()}`}
       isExporting={isExporting}
+      onCopyImage={source ? () => void handleCopyImage() : undefined}
+      copiedImage={copiedImage}
       onExport={() => void handleExport()}
       statusMessage={statusMessage}
       controls={controls}
