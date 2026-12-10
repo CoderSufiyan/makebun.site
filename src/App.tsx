@@ -405,13 +405,14 @@ export function App() {
             <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
               <div className="max-w-3xl mx-auto text-center space-y-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#059669]/10 text-[#059669] text-xs font-semibold">
-                  100% browser-local · Zero server uploads
+                  Open source · Free forever · No signups
                 </div>
                 <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] tracking-[-0.03em]">
-                  One studio. <span className="text-[#059669]">{TOOL_REGISTRY.length} tools.</span> Zero servers.
+                  Everything runs in your browser.{' '}
+                  <span className="text-[#059669]">Private, safe &amp; open source.</span>
                 </h1>
                 <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] max-w-2xl mx-auto leading-relaxed">
-                  Edit PDFs, strip EXIF GPS, blur secrets, convert HEIC, and create media — right inside your browser.
+                  {TOOL_REGISTRY.length} free tools for PDFs, photos, video, and audio. Your files stay on your device — zero uploads, zero watermarks, zero tracking.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
