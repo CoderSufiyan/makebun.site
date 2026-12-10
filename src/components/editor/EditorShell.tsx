@@ -159,7 +159,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={() => setMobileSheetOpen(true)}
-            className="lg:hidden p-2 border-[1.5px] border-[var(--bun-border)] bg-[#059669] text-white"
+            className="lg:hidden p-2 rounded-lg border border-[var(--bun-border)] bg-[#059669] text-white"
             aria-label="Open editor settings"
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -168,7 +168,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={openSearch}
-            className="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] text-xs font-bold transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--bun-bg)] border border-[var(--bun-border)] hover:border-[#059669] text-xs font-semibold transition-colors cursor-pointer"
             title="Switch tool (⌘K)"
           >
             <Search className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 bg-[var(--bun-bg)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] text-xs font-bold transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[var(--bun-bg)] border border-[var(--bun-border)] hover:border-[#059669] text-xs font-semibold transition-colors cursor-pointer"
             title="Start over / clear current file"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -189,7 +189,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
             <button
               type="button"
               onClick={onCopyImage}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] text-xs font-bold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] hover:border-[#059669] hover:text-[#059669] text-xs font-semibold transition-colors cursor-pointer"
               title="Copy redacted image to clipboard"
             >
               {copiedImage ? (
@@ -206,7 +206,7 @@ export const EditorShell: React.FC<EditorShellProps> = ({
               type="button"
               onClick={() => void handleExportClick()}
               disabled={isExporting}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 bg-[#059669] text-white text-xs font-bold hover:opacity-90 disabled:opacity-60 transition-opacity cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-[#059669] text-white text-xs font-bold hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer shadow-sm"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isExporting ? 'Exporting...' : exportLabel}</span>

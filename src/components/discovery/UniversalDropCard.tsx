@@ -131,11 +131,11 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
         onChange={(e) => void handleFile(e.target.files?.[0])}
       />
 
-      {/* Swiss Inspector Header */}
-      <div className="flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-wider border-b border-[var(--bun-border)] pb-2.5">
-        <span>INSTANT FILE INSPECTOR</span>
-        <span className="hidden sm:inline text-[#059669]">⌘V TO PASTE</span>
-        <span className="sm:hidden text-[#059669]">TAP TO ATTACH</span>
+      {/* Inspector Header */}
+      <div className="flex items-center justify-between text-xs font-semibold border-b border-[var(--bun-border)] pb-2.5">
+        <span>Instant File Inspector</span>
+        <span className="hidden sm:inline font-mono text-[11px] text-[#059669]">⌘V to paste</span>
+        <span className="sm:hidden text-[11px] text-[#059669]">Tap to attach</span>
       </div>
 
       {!inspection ? (
@@ -149,7 +149,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
               inputRef.current?.click();
             }
           }}
-          className={`flex-1 flex flex-col items-center justify-center border-[1.5px] border-dashed border-[var(--bun-border)] bg-[var(--bun-bg)] px-6 py-10 sm:p-10 text-center space-y-4 transition-colors cursor-pointer ${
+          className={`flex-1 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-[var(--bun-border)] bg-[var(--bun-surface-solid)] px-6 py-10 sm:p-10 text-center space-y-4 transition-colors cursor-pointer ${
             isDragging ? 'border-[#059669] bg-[#059669]/5' : 'hover:border-[#059669]'
           }`}
         >
@@ -169,7 +169,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2 bg-[#059669] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-lg bg-[#059669] text-white text-xs font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
             >
               <FileUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               Attach / Choose File
@@ -178,7 +178,7 @@ export const UniversalDropCard: React.FC<UniversalDropCardProps> = ({
             <button
               type="button"
               onClick={handlePasteClick}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-bold hover:border-[#059669] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-xs font-semibold hover:border-[#059669] transition-colors cursor-pointer"
             >
               <Clipboard className="w-3.5 h-3.5" />
               Paste ⌘V

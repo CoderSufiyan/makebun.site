@@ -17,8 +17,8 @@
     --bun-sky: #E0F2FE;
     --bun-text: #0F172A;
     --bun-text-secondary: #475569;
-    --bun-border: #0F172A;
-    --bun-shadow: rgba(15, 23, 42, 0.08);
+    --bun-border: #CBD5E1;
+    --bun-shadow: rgba(15, 23, 42, 0.06);
     --bun-accent: #059669;
     --bun-hero-bg: #F5F7F4;
     --bun-hero-text: #0F172A;
@@ -39,8 +39,8 @@
     --bun-sky: #162E42;
     --bun-text: #F8FAFC;
     --bun-text-secondary: #94A3B8;
-    --bun-border: #2C3E35;
-    --bun-shadow: rgba(0, 0, 0, 0.4);
+    --bun-border: #24332C;
+    --bun-shadow: rgba(0, 0, 0, 0.35);
     --bun-accent: #059669;
     --bun-hero-bg: #111A15;
     --bun-hero-text: #F8FAFC;
@@ -60,27 +60,31 @@
   }
 }
 
-/* Editorial Swiss Craft Surfaces & Controls */
+/* Soft Modern Emerald Surfaces & Controls */
 @layer components {
   .bun-card {
-    background-color: var(--bun-surface);
-    border: 1.5px solid var(--bun-border);
-    box-shadow: none;
-    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    background-color: var(--bun-surface-solid);
+    border: 1px solid var(--bun-border);
+    border-radius: 0.875rem;
+    box-shadow: 0 1px 2px var(--bun-shadow);
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
 
   .bun-card-interactive:hover {
     background-color: var(--bun-surface-solid);
     border-color: #059669;
+    box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.16);
+    transform: translateY(-2px);
   }
 
   .bun-card-interactive:active {
-    transform: translateY(1px);
+    transform: translateY(0px);
   }
 
   .bun-btn {
-    border: 1.5px solid var(--bun-border);
-    box-shadow: none;
+    border: 1px solid var(--bun-border);
+    border-radius: 0.625rem;
+    box-shadow: 0 1px 2px var(--bun-shadow);
     transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 120ms ease;
   }
 
@@ -93,11 +97,11 @@
   }
 
   .bun-shadow-sm {
-    box-shadow: none;
+    box-shadow: 0 1px 3px var(--bun-shadow);
   }
 
   .bun-shadow-md {
-    box-shadow: none;
+    box-shadow: 0 6px 16px -4px var(--bun-shadow);
   }
 }
 

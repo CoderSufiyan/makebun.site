@@ -86,18 +86,18 @@ export const ToolDropzoneCard: React.FC<ToolDropzoneCardProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#059669] text-white text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#059669] text-white text-xs font-bold shadow-sm">
             <Upload className="w-3.5 h-3.5" />
             Choose File
           </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-2 bg-[var(--bun-surface-solid)] border-[1.5px] border-[var(--bun-border)] text-[11px] font-bold text-[var(--bun-text)]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[var(--bun-surface-solid)] border border-[var(--bun-border)] text-[11px] font-semibold text-[var(--bun-text)]">
             <Clipboard className="w-3.5 h-3.5" />
             Paste ⌘V
           </span>
         </div>
 
-        <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)]">
-          100% BROWSER-LOCAL · 0 KB UPLOADED
+        <p className="text-[11px] font-medium text-[var(--bun-text-secondary)]">
+          100% browser-local · Your files never leave your device
         </p>
 
         <input

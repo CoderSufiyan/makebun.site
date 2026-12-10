@@ -424,7 +424,7 @@ export function App() {
                         setActiveView('all');
                         handleNavigateSection('tools-grid');
                       }}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 sm:py-3 bg-[#059669] text-white text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-[#059669] text-white text-xs sm:text-sm font-bold hover:opacity-95 transition-opacity cursor-pointer shadow-sm"
                     >
                       Explore {TOOL_REGISTRY.length} Tools
                       <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
@@ -433,7 +433,7 @@ export function App() {
                       href="https://github.com/CoderSufiyan/makebun.site"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 sm:py-3 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs sm:text-sm font-bold transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-lg border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs sm:text-sm font-semibold transition-colors shadow-sm"
                     >
                       <Github className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                       <span>GitHub (MIT)</span>
@@ -446,10 +446,10 @@ export function App() {
                     </a>
                   </div>
 
-                  {/* Quick 1-Click Links (Desktop/Tablet only to keep mobile clutter-free) */}
+                  {/* Quick 1-Click Links */}
                   <div className="hidden sm:flex flex-wrap items-center gap-2 pt-1">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--bun-text-secondary)] mr-1">
-                      Quick:
+                    <span className="text-xs font-semibold text-[var(--bun-text-secondary)] mr-1">
+                      Popular:
                     </span>
                     {[
                       { id: 'secret-sanitizer', label: 'Secret Sanitizer' },
@@ -466,7 +466,7 @@ export function App() {
                           key={quick.id}
                           type="button"
                           onClick={() => handleSelectTool(t)}
-                          className="px-2.5 py-1 border border-[var(--bun-border)]/35 bg-[var(--bun-surface-solid)] hover:border-[#059669] hover:text-[#059669] font-mono text-[11px] font-bold transition-colors cursor-pointer"
+                          className="px-3 py-1 rounded-full border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] hover:text-[#059669] text-xs font-medium transition-colors cursor-pointer"
                         >
                           {quick.label}
                         </button>
@@ -535,8 +535,8 @@ export function App() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={`Filter all ${TOOL_REGISTRY.length} tools by task (e.g. "unlock pdf", "blur secrets", "ocr", "video")...`}
-                  className="w-full pl-10 pr-9 py-2.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-sm font-medium focus:outline-none focus:border-[#059669]"
+                  placeholder={`Search ${TOOL_REGISTRY.length} tools (e.g. "unlock pdf", "blur secrets", "heic", "video")...`}
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] text-sm font-medium focus:outline-none focus:border-[#059669] shadow-sm"
                 />
                 {searchQuery && (
                   <button
@@ -556,10 +556,10 @@ export function App() {
                   onClick={() => setSortMenuOpen((o) => !o)}
                   aria-label="Sort tools"
                   aria-expanded={sortMenuOpen}
-                  className="inline-flex items-center gap-2 px-3.5 py-2.5 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] font-mono text-xs font-bold uppercase focus:outline-none cursor-pointer transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] text-xs font-semibold focus:outline-none cursor-pointer transition-colors shadow-sm"
                 >
                   <span>
-                    SORT: {sortBy === 'popular' ? 'POPULAR' : sortBy === 'new' ? 'NEWEST' : 'A–Z'}
+                    Sort: {sortBy === 'popular' ? 'Popular' : sortBy === 'new' ? 'Newest' : 'A–Z'}
                   </span>
                   <ChevronDown className={`w-3.5 h-3.5 transition-transform ${sortMenuOpen ? 'rotate-180 text-[#059669]' : ''}`} />
                 </button>
@@ -569,11 +569,11 @@ export function App() {
                       className="fixed inset-0 z-20"
                       onClick={() => setSortMenuOpen(false)}
                     />
-                    <div className="absolute right-0 top-full mt-1.5 w-44 z-30 border-[1.5px] border-[var(--bun-border)] bg-[var(--bun-surface-solid)] p-1 space-y-0.5">
+                    <div className="absolute right-0 top-full mt-1.5 w-44 z-30 rounded-xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] p-1.5 space-y-0.5 shadow-lg">
                       {(
                         [
-                          { id: 'popular', label: 'POPULAR' },
-                          { id: 'new', label: 'NEWEST' },
+                          { id: 'popular', label: 'Popular' },
+                          { id: 'new', label: 'Newest' },
                           { id: 'az', label: 'A–Z' },
                         ] as const
                       ).map((opt) => (
@@ -584,7 +584,7 @@ export function App() {
                             setSortBy(opt.id);
                             setSortMenuOpen(false);
                           }}
-                          className={`w-full text-left px-3 py-2 font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                             sortBy === opt.id
                               ? 'bg-[#059669] text-white'
                               : 'text-[var(--bun-text)] hover:bg-[var(--bun-surface-muted)]'
@@ -599,15 +599,15 @@ export function App() {
               </div>
             </div>
 
-            {/* Horizontally scrollable Swiss category tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            {/* Horizontally scrollable category pills */}
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               <button
                 type="button"
                 onClick={() => setActiveView('explore')}
-                className={`px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] shrink-0 transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
                   activeView === 'explore'
                     ? 'bg-[#059669] text-white border-[#059669]'
-                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#059669]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
                 }`}
               >
                 Featured
@@ -615,10 +615,10 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setActiveView('all')}
-                className={`px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] shrink-0 transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
                   activeView === 'all'
                     ? 'bg-[#059669] text-white border-[#059669]'
-                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#059669]'
+                    : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
                 }`}
               >
                 All ({TOOL_REGISTRY.length})
@@ -630,10 +630,10 @@ export function App() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveView(cat.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase border-[1.5px] shrink-0 transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border shrink-0 transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[#059669] text-white border-[#059669]'
-                        : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)]/40 hover:border-[#059669]'
+                        : 'bg-[var(--bun-surface-solid)] border-[var(--bun-border)] hover:border-[#059669]'
                     }`}
                   >
                     <ToolIcon name={cat.icon} className="w-3.5 h-3.5" />
