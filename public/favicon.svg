@@ -1,16 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#059669" />
+  <rect width="64" height="64" rx="16" fill="#0F172A" />
   <path
-    d="M32 44V27C32 22 36 19 40 19C44 19 48 21 48 26V44"
-    stroke="#A7F3D0"
-    stroke-width="6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M16 44V26C16 21 20 19 24 19C28 19 32 22 32 27V44"
-    stroke="#FFFFFF"
-    stroke-width="6"
+    d="M16 44V26C16 21 20 19 24 19C28 19 32 22 32 27V44M32 27C32 22 36 19 40 19C44 19 48 21 48 26V44"
+    stroke="#10B981"
+    stroke-width="6.5"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
