@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -24,7 +24,6 @@ import { MakebunLogo } from '@/components/ui/MakebunLogo';
 import { ToolCard } from '@/components/discovery/ToolCard';
 import { CommandPalette } from '@/components/discovery/CommandPalette';
 import { ToolPreviewModal } from '@/components/discovery/ToolPreviewModal';
-import { UniversalDropCard } from '@/components/discovery/UniversalDropCard';
 import { ToolWorkspaceProvider } from '@/components/editor/ToolWorkspaceContext';
 import { ToolWorkspaceRouter, WORKING_TOOL_IDS } from '@/tools/ToolWorkspaceRouter';
 import { deleteProject, exportProjectFile, listProjects } from '@/engines/storage/db';
@@ -73,10 +72,8 @@ export function App() {
   );
   const [toolResetCount, setToolResetCount] = useState(0);
   const [handoffFile, setHandoffFile] = useState<File | null>(null);
-  const [droppedGlobalFile, setDroppedGlobalFile] = useState<File | null>(null);
   const [globalDragActive, setGlobalDragActive] = useState(false);
   const [savedProjects, setSavedProjects] = useState<MakebunProject[]>([]);
-  const dropFileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Global drag-and-drop listener when browsing tools (not inside an editor)
   useEffect(() => {
@@ -105,8 +102,19 @@ export function App() {
       setGlobalDragActive(false);
       const file = e.dataTransfer.files[0];
       if (file) {
-        setDroppedGlobalFile(file);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+        const targetId =
+          ext === 'pdf'
+            ? 'merge-pdf'
+            : ext === 'heic' || ext === 'heif' || ext === 'avif'
+            ? 'heic-converter'
+            : file.type.startsWith('video/')
+            ? 'video-compressor'
+            : file.type.startsWith('audio/')
+            ? 'audio-silence-remover'
+            : 'secret-sanitizer';
+        const targetTool = TOOL_REGISTRY.find((t) => t.id === targetId);
+        if (targetTool) handleSelectTool(targetTool, file);
       }
     };
     window.addEventListener('dragenter', onDragEnter);
@@ -200,15 +208,12 @@ export function App() {
     }
   }, [activeEditorTool]);
 
-  // Global Cmd/Ctrl + K and Cmd/Ctrl + O shortcuts
+  // Global Cmd/Ctrl + K shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCommandPaletteOpen((prev) => !prev);
-      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'o') {
-        e.preventDefault();
-        dropFileInputRef.current?.click();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -395,10 +400,10 @@ export function App() {
         ) : (
         /* Main Content Area */
         <main className="flex-1 min-w-0 w-full">
-          {/* SIMPLIFIED CENTERED HERO */}
+          {/* SIMPLIFIED CENTERED HERO + MOST USED TOOLS */}
           <section className="border-b border-[var(--bun-border)] bg-gradient-to-b from-[var(--bun-surface-solid)] to-[var(--bun-bg)]">
-            <div className="max-w-4xl mx-auto px-4 sm:px-8 py-10 sm:py-14 text-center space-y-6">
-              <div className="space-y-3">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+              <div className="max-w-3xl mx-auto text-center space-y-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#059669]/10 text-[#059669] text-xs font-semibold">
                   100% browser-local · Zero server uploads
                 </div>
@@ -408,20 +413,8 @@ export function App() {
                 <p className="text-sm sm:text-base text-[var(--bun-text-secondary)] max-w-2xl mx-auto leading-relaxed">
                   Edit PDFs, strip EXIF GPS, blur secrets, convert HEIC, and create media — right inside your browser.
                 </p>
-              </div>
 
-              {/* Clean Centered Drop Card */}
-              <div className="max-w-2xl mx-auto rounded-2xl border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] p-4 sm:p-6 shadow-sm text-left">
-                <UniversalDropCard
-                  onSelectTool={handleSelectTool}
-                  fileInputRef={dropFileInputRef}
-                  externalFile={droppedGlobalFile}
-                />
-              </div>
-
-              {/* Simple Actions & Popular Pills */}
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => {
@@ -449,31 +442,47 @@ export function App() {
                     )}
                   </a>
                 </div>
+              </div>
 
-                <div className="hidden sm:flex flex-wrap items-center justify-center gap-2">
-                  <span className="text-xs font-semibold text-[var(--bun-text-secondary)] mr-1">
-                    Popular:
-                  </span>
+              {/* Most Used & Searched Tools */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-display font-bold text-sm sm:text-base text-[var(--bun-text)]">
+                    Most Used Tools
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveView('all');
+                      handleNavigateSection('tools-grid');
+                    }}
+                    className="text-xs font-semibold text-[#059669] hover:underline cursor-pointer"
+                  >
+                    View all {TOOL_REGISTRY.length} →
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   {[
-                    { id: 'secret-sanitizer', label: 'Secret Sanitizer' },
-                    { id: 'pdf-unlock', label: 'Unlock PDF' },
-                    { id: 'heic-converter', label: 'HEIC to JPG' },
-                    { id: 'exif-metadata-remover', label: 'Strip EXIF GPS' },
-                    { id: 'merge-pdf', label: 'Merge PDF' },
-                  ].map((quick) => {
-                    const t = TOOL_REGISTRY.find((x) => x.id === quick.id);
-                    if (!t) return null;
-                    return (
-                      <button
-                        key={quick.id}
-                        type="button"
-                        onClick={() => handleSelectTool(t)}
-                        className="px-3 py-1 rounded-full border border-[var(--bun-border)] bg-[var(--bun-surface-solid)] hover:border-[#059669] hover:text-[#059669] text-xs font-medium transition-colors cursor-pointer"
-                      >
-                        {quick.label}
-                      </button>
-                    );
-                  })}
+                    'merge-pdf',
+                    'compress-pdf',
+                    'pdf-unlock',
+                    'local-ocr',
+                    'heic-converter',
+                    'background-remover',
+                    'secret-sanitizer',
+                    'exif-metadata-remover',
+                  ]
+                    .map((id) => TOOL_REGISTRY.find((t) => t.id === id))
+                    .filter((t): t is ToolDefinition => Boolean(t))
+                    .map((tool) => (
+                      <ToolCard
+                        key={tool.id}
+                        tool={tool}
+                        isFavorite={favorites.includes(tool.id)}
+                        onToggleFavorite={handleToggleFavorite}
+                        onSelect={handleSelectTool}
+                      />
+                    ))}
                 </div>
               </div>
             </div>
