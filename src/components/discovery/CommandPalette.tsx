@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, X, ArrowRight, CornerDownLeft } from 'lucide-react';
-import { searchTools, CATEGORIES } from '@/data/toolRegistry';
+import { searchTools, CATEGORIES, TOOL_REGISTRY } from '@/data/toolRegistry';
 import type { ToolDefinition } from '@/types/tool';
 import { ToolIcon } from '@/components/ui/ToolIcon';
 
@@ -129,17 +129,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onSelectTool(tool);
                     onClose();
                   }}
-                  className={`w-full flex items-center gap-3 p-2.5 text-left transition-colors ${
+                  className={`w-full flex items-center gap-3 p-2.5 rounded-xl text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#059669] text-white border-[1.5px] border-[#059669]'
-                      : 'border-[1.5px] border-transparent hover:bg-[var(--bun-surface-muted)]'
+                      ? 'bg-[#059669] text-white border border-[#059669]'
+                      : 'border border-transparent hover:bg-[var(--bun-surface-muted)]'
                   }`}
                 >
                   <span
-                    className={`w-8 h-8 border flex items-center justify-center shrink-0 ${
+                    className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${
                       isSelected
                         ? 'border-white/40 bg-white/15 text-white'
-                        : 'border-[var(--bun-border)]/30 bg-[var(--bun-surface-muted)] text-[var(--bun-text)]'
+                        : 'border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text)]'
                     }`}
                   >
                     <ToolIcon name={tool.icon} className="w-4 h-4" />
@@ -156,10 +156,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span
-                      className={`font-mono text-[10px] font-bold px-2 py-0.5 border ${
+                      className={`rounded-md font-mono text-[10px] font-bold px-2 py-0.5 border ${
                         isSelected
                           ? 'border-white/40 bg-white/15 text-white'
-                          : 'border-[var(--bun-border)]/30 bg-[var(--bun-surface-muted)] text-[var(--bun-text-secondary)]'
+                          : 'border-[var(--bun-border)] bg-[var(--bun-surface-muted)] text-[var(--bun-text-secondary)]'
                       }`}
                     >
                       {tool.outputFormats[0]}
@@ -173,7 +173,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer hints */}
-        <div className="px-4 py-2 bg-[var(--bun-surface-muted)] border-t-[1.5px] border-[var(--bun-border)] flex items-center justify-between font-mono text-[10px] text-[var(--bun-text-secondary)]">
+        <div className="px-4 py-2 bg-[var(--bun-surface-muted)] border-t border-[var(--bun-border)] flex items-center justify-between font-mono text-[10px] text-[var(--bun-text-secondary)]">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1">
               <CornerDownLeft className="w-3 h-3" /> OPEN
@@ -181,7 +181,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <span>↑↓ NAVIGATE</span>
             <span>ESC CLOSE</span>
           </div>
-          <span className="font-bold uppercase">144 LOCAL TOOLS</span>
+          <span className="font-bold uppercase">{TOOL_REGISTRY.length} LOCAL TOOLS</span>
         </div>
       </div>
     </div>
