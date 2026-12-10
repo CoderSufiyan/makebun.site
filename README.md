@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://makebun.site">
-    <img src="./.github/assets/banner.svg" alt="Makebun — 144+ Free Browser-Local Creative & Document Tools" width="100%" />
+    <img src="./.github/assets/banner.svg" alt="makebun — 170+ Free Browser-Local Creative & Document Tools" width="100%" />
   </a>
 
   <br /><br />
@@ -21,7 +21,7 @@ Ever needed to merge a PDF, run OCR on a scan, strip EXIF location data from a p
 
 Yeah, same. So we built **Makebun**.
 
-It's a fast, open-source creative studio with **144+ browser-local tools** for PDFs, OCR, image privacy, video, audio, 3D mockups, and on-device AI. Everything runs right inside your browser tab. **No accounts, no watermarks, no file-upload waits, and your files never leave your device.**
+It's a fast, open-source creative &amp; privacy studio with **170+ browser-local tools** for PDFs, OCR, image privacy, encryption, video, audio, 3D mockups, and on-device AI. Everything runs right inside your browser tab. **No accounts, no watermarks, no file-upload waits, and your files never leave your device.**
 
 ---
 
@@ -37,14 +37,14 @@ It's a fast, open-source creative studio with **144+ browser-local tools** for P
 
 ---
 
-## What's inside? (144+ Tools)
+## What's inside? (170+ Tools)
 
 | Category | Highlights |
 | :--- | :--- |
-| **PDF & OCR** | **Local OCR & Searchable PDF** (`Tesseract.js`), **Search & Blackout PDF Redactor** (Regex + 1-click PII presets), Merge PDF, Split PDF, Sign PDF, Watermark Stamper, Page Organizer, Invoice Generator, Markdown to PDF |
-| **Image & Privacy** | Batch Format Converter (PNG/JPEG/WebP + ZIP), EXIF Viewer & Stripper, Batch Photo Watermarker, Color Blindness Simulator, 2×/4× Upscaler, Smart Background Remover, Cropper |
-| **Video, Screen & Audio** | Timeline Video Editor Studio, Video Compressor, Trimmer/Cropper/Merger/Speed, Video to GIF/Audio, Screen & Webcam Recorder, Audio Trimmer, Voice Enhancer, Audiogram Maker |
-| **Mockups & Design** | 3D Device Showcase (`Three.js`), Phone/Laptop/Browser Mockups, Screenshot Beautifier, Blur & Annotations, Carousel Splitter, QR Studio, Favicon Pack, SVG Optimizer, Logo Maker |
+| **PDF & OCR** | **Local OCR & Searchable PDF** (`Tesseract.js`), **Search & Blackout PDF Redactor**, **PDF Password Protect & Unlock**, **Interactive Form Filler**, **PDF Flatten & Rasterize**, **Visual PDF Diff**, Merge/Split/Sign/Organize/Watermark/Metadata |
+| **Image & Privacy** | **HEIC & AVIF Converter**, **Secret & PII Sanitizer** (text + screenshot), **Auto Face & Plate Blur**, **Batch Sanitize & ZIP**, **AES-256 File Vault**, **CSV/JSON PII Scrubber**, **EXIF & GPS Inspector/Stripper**, **Image Steganography**, **Copy Redacted PNG** |
+| **Video, Screen & Audio** | Timeline Video Editor Studio, **Video Subtitle Burner**, **Video Frame Extractor**, **Audio Silence Remover**, **Voice Anonymizer**, Video Compressor/Trimmer/GIF, Screen & Webcam Recorder |
+| **Mockups, Branding & Dev** | 3D Device Showcase (`Three.js`), **Open Graph Card Studio**, **Local JWT Debugger**, **Text/JSON Diff**, **SHA-256 Hash Verifier**, **QR Safety Scanner**, **Passphrase Generator**, Screenshot Beautifier, SVG Optimizer |
 | **On-Device AI** | Neural Background Removal (`MODNet`), Whisper Speech-to-Text, Object Detection & Auto-Blur (`DETR`), Image Classifier (`ViT`) via `Transformers.js` |
 
 ---
