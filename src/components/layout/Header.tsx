@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-2 shrink-0 group"
         >
           <MakebunLogo className="w-7 h-7 shrink-0" />
-          <span className="font-brand text-2xl sm:text-[26px] leading-none lowercase tracking-normal group-hover:text-[#059669] transition-colors">
+          <span className="font-brand text-xl sm:text-[22px] leading-none lowercase group-hover:text-[#059669] transition-colors">
             makebun
           </span>
         </a>
