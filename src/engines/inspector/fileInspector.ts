@@ -109,7 +109,7 @@ export async function inspectFileLocally(file: File): Promise<FileInspection> {
       );
       if (metaFields.length > 0) {
         warnings.push(`PDF metadata found (${metaFields.join(', ')})`);
-        suggestedToolIds = ['pdf-metadata', 'pdf-protect', 'pdf-redact', 'pdf-unlock', 'batch-privacy-zip'];
+        suggestedToolIds = ['pdf-metadata', 'pdf-protect', 'pdf-flatten', 'pdf-diff', 'pdf-redact'];
       }
 
       if (doc.numPages > 0) {

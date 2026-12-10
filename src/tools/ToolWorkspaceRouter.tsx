@@ -114,6 +114,26 @@ const FileVaultTool = lazy(() =>
     default: m.FileVaultTool,
   }))
 );
+const DataPiiScrubberTool = lazy(() =>
+  import('@/tools/images/DataPiiScrubberTool').then((m) => ({
+    default: m.DataPiiScrubberTool,
+  }))
+);
+const PdfFlattenTool = lazy(() =>
+  import('@/tools/pdf/PdfFlattenTool').then((m) => ({
+    default: m.PdfFlattenTool,
+  }))
+);
+const PdfDiffTool = lazy(() =>
+  import('@/tools/pdf/PdfDiffTool').then((m) => ({
+    default: m.PdfDiffTool,
+  }))
+);
+const VoiceAnonymizerTool = lazy(() =>
+  import('@/tools/audio/VoiceAnonymizerTool').then((m) => ({
+    default: m.VoiceAnonymizerTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -839,6 +859,38 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
       case 'file-vault':
         return (
           <FileVaultTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'data-pii-scrubber':
+        return (
+          <DataPiiScrubberTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-flatten':
+        return (
+          <PdfFlattenTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-diff':
+        return (
+          <PdfDiffTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'voice-anonymizer':
+        return (
+          <VoiceAnonymizerTool
             tool={tool}
             initialFile={initialFile}
             onBack={onBack}

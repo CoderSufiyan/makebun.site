@@ -12,6 +12,21 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-10-privacy-diff-flatten-scrubber',
+    date: '2026-12-10',
+    version: 'v2.5',
+    title: 'CSV/JSON PII Scrubber, PDF Flatten, Visual PDF Diff & Voice Anonymizer (157 Tools)',
+    category: 'Privacy',
+    summary:
+      'Expanded Makebun to 157 local browser tools with structured data PII scrubbing, anti-copy PDF flattening, visual contract diffing, and Web Audio voice anonymization.',
+    details: [
+      'CSV / JSON PII Scrubber (/tools/data-pii-scrubber): Auto-detects & masks, SHA-256 hashes, or fake-replaces emails, phones, SSNs, cards, IPs & API keys before sharing with AI.',
+      'PDF Flatten & Rasterize (/tools/pdf-flatten): Permanently bakes form fields & annotations or rasterizes pages into image-only PDFs.',
+      'Visual PDF Compare & Diff (/tools/pdf-diff): Side-by-side, pixel overlay, and text diff for two PDF versions 100% locally.',
+      'Audio Voice Anonymizer (/tools/voice-anonymizer): Pitch & formant shifting, room-tone masking, and metadata-free WAV export via Web Audio API.',
+    ],
+  },
+  {
     id: '2026-12-10-privacy-vault-suite',
     date: '2026-12-10',
     version: 'v2.4',
