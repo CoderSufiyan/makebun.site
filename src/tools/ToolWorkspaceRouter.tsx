@@ -204,6 +204,31 @@ const OgPreviewGeneratorTool = lazy(() =>
     default: m.OgPreviewGeneratorTool,
   }))
 );
+const LatexResumeStudioTool = lazy(() =>
+  import('@/tools/pdf/LatexResumeStudioTool').then((m) => ({
+    default: m.LatexResumeStudioTool,
+  }))
+);
+const PdfTableExtractorTool = lazy(() =>
+  import('@/tools/pdf/PdfTableExtractorTool').then((m) => ({
+    default: m.PdfTableExtractorTool,
+  }))
+);
+const DocumentScannerTool = lazy(() =>
+  import('@/tools/images/DocumentScannerTool').then((m) => ({
+    default: m.DocumentScannerTool,
+  }))
+);
+const DocxConverterTool = lazy(() =>
+  import('@/tools/pdf/DocxConverterTool').then((m) => ({
+    default: m.DocxConverterTool,
+  }))
+);
+const DuplicatePhotoFinderTool = lazy(() =>
+  import('@/tools/images/DuplicatePhotoFinderTool').then((m) => ({
+    default: m.DuplicatePhotoFinderTool,
+  }))
+);
 const ImageFormatConverterTool = lazy(() =>
   import('@/tools/images/ImageFormatConverterTool').then((m) => ({
     default: m.ImageFormatConverterTool,
@@ -1070,6 +1095,46 @@ export const ToolWorkspaceRouter: React.FC<ToolWorkspaceRouterProps> = ({
         return (
           <OgPreviewGeneratorTool
             tool={tool}
+            onBack={onBack}
+          />
+        );
+      case 'latex-resume-studio':
+        return (
+          <LatexResumeStudioTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'pdf-table-extractor':
+        return (
+          <PdfTableExtractorTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'document-scanner':
+        return (
+          <DocumentScannerTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'docx-converter':
+        return (
+          <DocxConverterTool
+            tool={tool}
+            initialFile={initialFile}
+            onBack={onBack}
+          />
+        );
+      case 'duplicate-photo-finder':
+        return (
+          <DuplicatePhotoFinderTool
+            tool={tool}
+            initialFile={initialFile}
             onBack={onBack}
           />
         );

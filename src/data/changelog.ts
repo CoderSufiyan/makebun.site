@@ -12,6 +12,22 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-12-resume-table-scanner-docx-dup',
+    date: '2026-12-12',
+    version: 'v2.8',
+    title: 'LaTeX Resume Studio, PDF Table → CSV, Scan Enhancer, DOCX Converter & Duplicate Cleaner (175 Tools)',
+    category: 'Feature',
+    summary:
+      'Added 5 everyday power tools that almost no site runs 100% locally — bringing Makebun to 175 browser-local tools.',
+    details: [
+      'LaTeX & Markdown Resume Studio (/tools/latex-resume-studio): Overleaf-style local LaTeX/Markdown resume builder with Jake’s Resume templates, ATS keyword matcher & selectable vector PDF export.',
+      'PDF Table & Statement → CSV (/tools/pdf-table-extractor): Reconstructs tables from PDF text coordinates into editable CSV & JSON locally.',
+      'Document & Receipt Scan Enhancer (/tools/document-scanner): Removes camera shadows, boosts B&W/Magic Color contrast & exports multi-page PDFs.',
+      'Word (.docx) to PDF & Markdown (/tools/docx-converter): Parses .docx headings, lists, links & tables locally into PDF or Markdown.',
+      'Duplicate Photo Cleaner (/tools/duplicate-photo-finder): Perceptual dHash clustering to auto-keep highest-res photos and export a clean ZIP.',
+    ],
+  },
+  {
     id: '2026-12-10-top-10-category-expansion',
     date: '2026-12-10',
     version: 'v2.7',
