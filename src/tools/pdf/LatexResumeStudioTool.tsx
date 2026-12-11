@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import {
   AlertTriangle,
@@ -475,6 +475,7 @@ export const LatexResumeStudioTool: React.FC<{
   const [jobDescription, setJobDescription] = useState('');
   const [copiedSource, setCopiedSource] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     try {
@@ -536,7 +537,36 @@ export const LatexResumeStudioTool: React.FC<{
   }, [jobDescription, source]);
 
   const insertSnippet = (snippet: string) => {
-    setSource((prev) => `${prev.trimEnd()}\n\n${snippet}\n`);
+    const el = textareaRef.current;
+    if (!el) {
+      setSource((prev) => `${prev.trimEnd()}\n\n${snippet}\n`);
+      return;
+    }
+
+    const endDocIdx = source.lastIndexOf('\\end{document}');
+    const hasCursor =
+      document.activeElement === el ||
+      (el.selectionStart !== undefined && el.selectionStart > 0);
+    const insertAt = hasCursor
+      ? el.selectionStart
+      : endDocIdx !== -1
+      ? endDocIdx
+      : source.length;
+    const endAt = hasCursor ? el.selectionEnd : insertAt;
+
+    const prefix = source.slice(0, insertAt);
+    const suffix = source.slice(endAt);
+    const padBefore = prefix.length > 0 && !prefix.endsWith('\n') ? '\n\n' : prefix.length > 0 && !prefix.endsWith('\n\n') ? '\n' : '';
+    const padAfter = suffix.length > 0 && !suffix.startsWith('\n') ? '\n\n' : '';
+    const nextText = `${prefix}${padBefore}${snippet}${padAfter}${suffix}`;
+
+    setSource(nextText);
+    const newStart = prefix.length + padBefore.length;
+    const newEnd = newStart + snippet.length;
+    requestAnimationFrame(() => {
+      el.focus();
+      el.setSelectionRange(newStart, newEnd);
+    });
   };
 
   const handleExportPdf = async () => {
@@ -986,6 +1016,7 @@ export const LatexResumeStudioTool: React.FC<{
           </div>
 
           <textarea
+            ref={textareaRef}
             value={source}
             onChange={(e) => setSource(e.target.value)}
             rows={25}
